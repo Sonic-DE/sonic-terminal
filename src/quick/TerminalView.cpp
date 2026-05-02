@@ -723,10 +723,6 @@ void TerminalView::setScreenWindow(ScreenWindow* window)
 
         if (_screenWindow->screen()->urlExtractor()) {
             _screenWindow->screen()->urlExtractor()->setAllowedLinkSchema(profile->escapedLinksSchema());
-            connect(_sessionController->session()->emulation(),
-                &Emulation::toggleUrlExtractionRequest,
-                _screenWindow->screen()->urlExtractor(),
-                &EscapeSequenceUrlExtractor::toggleUrlInput);
         }
     }
 }
