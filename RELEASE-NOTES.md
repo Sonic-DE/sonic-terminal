@@ -42,13 +42,12 @@ SonicDE's terminal app, with tabs, split views and profiles for working on the c
 
 ## 26.08.2 (2026-10-20)
 
-- Behind the scenes: version number update.
+No SonicDE-specific changes in this release; it brings the package up to date with upstream.
 
 ## 26.08.0 (2026-09-12)
 
 - Fewer legacy compatibility packages are needed: the terminal no longer depends on the old Plasma and Qt 5 support libraries.
 - Streamlined for SonicDE's X11 desktop: Wayland support has been removed.
-- Behind the scenes: version number update.
 
 ## 26.04.3.2 (2026-08-26)
 
