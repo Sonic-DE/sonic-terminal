@@ -301,12 +301,12 @@ void QmlWindowTest::testChromeFollowsTheCompatWindow()
     QVERIFY(qmlTabBar);
     QTRY_COMPARE(qmlTabBar->property("count").toInt(), 3);
     QTRY_VERIFY(qmlTabBar->isVisible());
-    const QPoint tabBarInWindow = tabBar->mapTo(_compatWindow, QPoint(0, 0));
     for (int i = 0; i < 3; ++i) {
         QQuickItem* tab = nullptr;
         QMetaObject::invokeMethod(qmlTabBar, "itemAt", Q_RETURN_ARG(QQuickItem*, tab), Q_ARG(int, i));
         QVERIFY(tab);
-        QTRY_COMPARE(tab->mapRectToScene(tab->boundingRect()).toRect(), tabBar->tabRect(i).translated(tabBarInWindow));
+        // Within the bar: the QML window places the bar itself (up to the terminals).
+        QTRY_COMPARE(tab->mapRectToItem(qmlTabBar, tab->boundingRect()).toRect(), tabBar->tabRect(i));
         // The titles fit their tabs here, so nothing is elided.
         QString label = tabBar->tabText(i);
         label.remove(QRegularExpression(QStringLiteral("&(?!&)")));
@@ -316,7 +316,10 @@ void QmlWindowTest::testChromeFollowsTheCompatWindow()
     // Clicking a QML tab switches the real one.
     QVERIFY(QTest::qWaitForWindowExposed(qml));
     QTRY_COMPARE(tabBar->currentIndex(), 2);
-    const QPoint first = tabBar->tabRect(0).translated(tabBarInWindow).center();
+    QQuickItem* firstTab = nullptr;
+    QMetaObject::invokeMethod(qmlTabBar, "itemAt", Q_RETURN_ARG(QQuickItem*, firstTab), Q_ARG(int, 0));
+    QVERIFY(firstTab);
+    const QPoint first = firstTab->mapRectToScene(firstTab->boundingRect()).toRect().center();
     QTest::mouseClick(qml, Qt::LeftButton, Qt::NoModifier, first);
     QTRY_COMPARE(tabBar->currentIndex(), 0);
     QTRY_COMPARE(qmlTabBar->property("currentIndex").toInt(), 0);
