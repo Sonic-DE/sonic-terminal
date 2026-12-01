@@ -82,7 +82,7 @@ void QmlWindowDBusTest::initTestCase()
     QVERIFY(QDBusConnection::sessionBus().isConnected());
     QVERIFY(_home.isValid());
     _xvfb.start(QStringLiteral(XVFB_EXECUTABLE),
-        {QStringLiteral("-displayfd"), QStringLiteral("1"), QStringLiteral("-screen"), QStringLiteral("0"), QStringLiteral("1024x768x24"), QStringLiteral("-ac"),
+        {QStringLiteral("-displayfd"), QStringLiteral("1"), QStringLiteral("-screen"), QStringLiteral("0"), QStringLiteral("1280x1024x24"), QStringLiteral("-ac"),
             QStringLiteral("-nolisten"), QStringLiteral("tcp")});
     QVERIFY2(_xvfb.waitForStarted(), qPrintable(_xvfb.errorString()));
     QVERIFY2(_xvfb.waitForReadyRead(10000), qPrintable(QString::fromLocal8Bit(_xvfb.readAllStandardError())));
