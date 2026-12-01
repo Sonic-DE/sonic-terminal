@@ -338,8 +338,10 @@ void QmlWindowTest::testKeys()
         const QStringList lines = session->getAllDisplayedTextList(true);
         return lines.isEmpty() ? QString() : lines.last();
     };
-    session->sendTextToTerminal(QStringLiteral("stty -ixon -echo; exec cat -v"), QLatin1Char('\r'));
-    QTest::qWait(500);
+    // "ready" is printed (the command line shows re""ady) once echo is off, just before cat
+    // starts; keys typed from then on reach cat.
+    session->sendTextToTerminal(QStringLiteral("stty -ixon -echo; echo re\"\"ady; exec cat -v"), QLatin1Char('\r'));
+    QTRY_VERIFY(session->getAllDisplayedTextList(true).contains(QStringLiteral("ready")));
     QTest::keyClick(qml, Qt::Key_Q, Qt::ControlModifier);
     QTest::keyClick(qml, Qt::Key_Left, Qt::AltModifier);
     QTest::keyClick(qml, Qt::Key_Right, Qt::AltModifier);
@@ -362,8 +364,9 @@ void QmlWindowTest::testKeys()
     chrome->popupMenu(0);
     QTRY_VERIFY(chrome->openMenu() && chrome->openMenu()->isVisible());
     QTRY_VERIFY(QGuiApplication::focusWindow() != qml);
+    QSignalSpy added(qobject_cast<TabbedViewContainer*>(_compatWindow->centralWidget()), &TabbedViewContainer::viewAdded);
     QTest::keyClick(QGuiApplication::focusWindow(), Qt::Key_T, Qt::ControlModifier | Qt::ShiftModifier);
-    QTest::qWait(300);
+    QVERIFY(!added.wait(300));
     QCOMPARE(tabBar->count(), tabs + 1);
     chrome->openMenu()->hide();
 }
@@ -463,6 +466,13 @@ void QmlWindowTest::testShortcutsOutsideCollections()
     qml->requestActivate();
     QVERIFY(QTest::qWaitForWindowActive(qml));
     KXMLGUIFactory* factory = _compatWindow->guiFactory();
+    // The QML window rebuilds its shortcuts after an event-loop turn.
+    const auto bound = [qml](const QKeySequence& keys) {
+        const QList<QShortcut*> shortcuts = qml->findChildren<QShortcut*>();
+        return std::any_of(shortcuts.cbegin(), shortcuts.cend(), [&keys](QShortcut* shortcut) {
+            return shortcut->keys().contains(keys);
+        });
+    };
 
     // On the active view, as the plugins' quick access.
     QAction onView;
@@ -470,8 +480,7 @@ void QmlWindowTest::testShortcutsOutsideCollections()
     QSignalSpy viewTriggered(&onView, &QAction::triggered);
     displayOf(_compatWindow)->addAction(&onView);
     Q_EMIT factory->shortcutsSaved();
-    QTRY_VERIFY(qml->findChildren<QShortcut*>().size() > 0);
-    QTest::qWait(50);
+    QTRY_VERIFY(bound(onView.shortcut()));
     QTest::keyClick(qml, Qt::Key_F9, Qt::ControlModifier | Qt::AltModifier);
     QTRY_COMPARE(viewTriggered.count(), 1);
     displayOf(_compatWindow)->removeAction(&onView);
@@ -483,15 +492,15 @@ void QmlWindowTest::testShortcutsOutsideCollections()
     _compatWindow->setPluginsActions({&inMenu});
     _compatWindow->menuBar()->setVisible(true);
     Q_EMIT factory->shortcutsSaved();
-    QTest::qWait(50);
+    QTRY_VERIFY(bound(inMenu.shortcut()));
     QTest::keyClick(qml, Qt::Key_F10, Qt::ControlModifier | Qt::AltModifier);
     QTRY_COMPARE(menuTriggered.count(), 1);
 
     _compatWindow->menuBar()->setVisible(false);
     Q_EMIT factory->shortcutsSaved();
-    QTest::qWait(50);
+    QTRY_VERIFY(!bound(inMenu.shortcut()));
     QTest::keyClick(qml, Qt::Key_F10, Qt::ControlModifier | Qt::AltModifier);
-    QTest::qWait(50);
+    QVERIFY(!menuTriggered.wait(300));
     QCOMPARE(menuTriggered.count(), 1);
     _compatWindow->setPluginsActions({});
 }
@@ -558,7 +567,9 @@ void QmlWindowTest::testClosedDockRoomIsRepainted()
     TerminalView* view = TerminalViewRegistry::view(display);
     QWidget* compatCentral = _compatWindow->centralWidget();
     QTRY_VERIFY(compatCentral->width() < _compatWindow->width() - 50);
-    QTest::qWait(500);
+    // The terminal has made room for the dock before it closes.
+    QTRY_VERIFY(display->width() <= compatCentral->width());
+    QTRY_COMPARE(qRound(view->width()), display->width());
     dock->close();
     QTRY_COMPARE(compatCentral->width(), _compatWindow->width());
     QTRY_COMPARE(qRound(view->width()), display->width());
