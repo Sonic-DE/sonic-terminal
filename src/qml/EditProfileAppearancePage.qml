@@ -71,7 +71,7 @@ DialogPage {
             text: KI18n.i18n("Complex Text Layout")
             QQC2.ToolTip.text: KI18n.i18n("<html><head/><body><p>Complex Text Layout</p></body></html>")
             QQC2.ToolTip.visible: hovered
-            QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
+            QQC2.ToolTip.delay: Application.styleHints.mousePressAndHoldInterval
         }
     }
 
@@ -198,7 +198,7 @@ DialogPage {
                     onClicked: root.editor.editColorScheme(root.selectedScheme, true, this)
                     QQC2.ToolTip.text: KI18n.i18n("Create a new color scheme based upon the selected scheme")
                     QQC2.ToolTip.visible: hovered
-                    QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
+                    QQC2.ToolTip.delay: Application.styleHints.mousePressAndHoldInterval
                 }
                 QQC2.Button {
                     objectName: "editColorSchemeButton"
@@ -209,7 +209,7 @@ DialogPage {
                     onClicked: root.editor.editColorScheme(root.selectedScheme, false, this)
                     QQC2.ToolTip.text: KI18n.i18n("Edit the selected color scheme")
                     QQC2.ToolTip.visible: hovered
-                    QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
+                    QQC2.ToolTip.delay: Application.styleHints.mousePressAndHoldInterval
                 }
                 QQC2.Button {
                     objectName: "removeColorSchemeButton"
@@ -221,7 +221,7 @@ DialogPage {
                     onClicked: root.editor.removeColorScheme(root.selectedScheme)
                     QQC2.ToolTip.text: KI18n.i18n("Delete the selected color scheme")
                     QQC2.ToolTip.visible: hovered
-                    QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
+                    QQC2.ToolTip.delay: Application.styleHints.mousePressAndHoldInterval
                 }
                 QQC2.Button {
                     objectName: "resetColorSchemeButton"
@@ -232,7 +232,7 @@ DialogPage {
                     onClicked: root.editor.resetColorScheme(root.selectedScheme)
                     QQC2.ToolTip.text: KI18n.i18n("Reset the selected color scheme settings to the default values")
                     QQC2.ToolTip.visible: hovered
-                    QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
+                    QQC2.ToolTip.delay: Application.styleHints.mousePressAndHoldInterval
                 }
                 // KNSWidgets::Button.
                 QQC2.Button {
@@ -396,7 +396,7 @@ DialogPage {
                         }
                         QQC2.ToolTip.text: KI18n.i18n("Select the color used to draw the cursor")
                         QQC2.ToolTip.visible: hovered
-                        QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
+                        QQC2.ToolTip.delay: Application.styleHints.mousePressAndHoldInterval
                     }
                     MnemonicLabel {
                         Layout.alignment: Qt.AlignRight
@@ -414,7 +414,7 @@ DialogPage {
                         }
                         QQC2.ToolTip.text: KI18n.i18n("Select the color used to draw the character underneath the cursor")
                         QQC2.ToolTip.visible: hovered
-                        QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
+                        QQC2.ToolTip.delay: Application.styleHints.mousePressAndHoldInterval
                     }
                 }
             }
@@ -483,7 +483,7 @@ DialogPage {
                         onValueModified: root.editor.setValue("LineSpacing", value, true)
                         QQC2.ToolTip.text: KI18n.i18n("The number of pixels between two lines")
                         QQC2.ToolTip.visible: hovered
-                        QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
+                        QQC2.ToolTip.delay: Application.styleHints.mousePressAndHoldInterval
                     }
                     MnemonicLabel {
                         Layout.alignment: Qt.AlignRight
@@ -611,7 +611,7 @@ DialogPage {
                         onColorEdited: color => root.editor.setValue("FocusBorderColor", color)
                         QQC2.ToolTip.text: KI18n.i18n("Select the color used to draw the border")
                         QQC2.ToolTip.visible: hovered
-                        QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
+                        QQC2.ToolTip.delay: Application.styleHints.mousePressAndHoldInterval
                     }
                 }
 

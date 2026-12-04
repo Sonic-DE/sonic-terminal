@@ -28,7 +28,7 @@ DialogPage {
     component PageButton: QQC2.Button {
         Layout.fillWidth: true
         QQC2.ToolTip.visible: hovered
-        QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
+        QQC2.ToolTip.delay: Application.styleHints.mousePressAndHoldInterval
     }
 
     RowLayout {
@@ -129,7 +129,7 @@ DialogPage {
                     }
                     QQC2.ToolTip.text: profileToolTip
                     QQC2.ToolTip.visible: hovered && profileToolTip.length > 0
-                    QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
+                    QQC2.ToolTip.delay: Application.styleHints.mousePressAndHoldInterval
 
                     // alternatingRowColors
                     background: Rectangle {

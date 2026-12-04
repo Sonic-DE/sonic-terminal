@@ -57,7 +57,7 @@ GridLayout {
         Layout.fillWidth: true
         QQC2.ToolTip.text: KI18n.i18n("Normal tab title format")
         QQC2.ToolTip.visible: hovered
-        QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
+        QQC2.ToolTip.delay: Application.styleHints.mousePressAndHoldInterval
         onTextChanged: root.tabTitleFormatEdited(text)
     }
     QQC2.Button {
@@ -65,7 +65,7 @@ GridLayout {
         text: KI18n.i18n("Insert")
         QQC2.ToolTip.text: KI18n.i18nc("@info:tooltip", "Insert title format")
         QQC2.ToolTip.visible: hovered
-        QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
+        QQC2.ToolTip.delay: Application.styleHints.mousePressAndHoldInterval
         // Session::LocalTabTitle
         onClicked: root.insert(tabTitleEdit, 0, this)
     }
@@ -82,7 +82,7 @@ GridLayout {
         Layout.fillWidth: true
         QQC2.ToolTip.text: KI18n.i18n("Tab title format used when a remote command (e.g. connection to another computer via SSH) is being executed")
         QQC2.ToolTip.visible: hovered
-        QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
+        QQC2.ToolTip.delay: Application.styleHints.mousePressAndHoldInterval
         onTextChanged: root.remoteTabTitleFormatEdited(text)
     }
     QQC2.Button {
@@ -90,7 +90,7 @@ GridLayout {
         text: KI18n.i18n("Insert")
         QQC2.ToolTip.text: KI18n.i18nc("@info:tooltip", "Insert remote title format")
         QQC2.ToolTip.visible: hovered
-        QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
+        QQC2.ToolTip.delay: Application.styleHints.mousePressAndHoldInterval
         // Session::RemoteTabTitle
         onClicked: root.insert(remoteTabTitleEdit, 1, this)
     }

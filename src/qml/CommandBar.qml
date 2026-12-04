@@ -119,7 +119,7 @@ QQC2.Popup {
                 anchors.right: parent.right
                 anchors.verticalCenter: parent.verticalCenter
                 visible: field.text.length > 0
-                icon.name: Qt.application.layoutDirection === Qt.RightToLeft ? "edit-clear-locationbar-ltr" : "edit-clear-locationbar-rtl"
+                icon.name: Application.layoutDirection === Qt.RightToLeft ? "edit-clear-locationbar-ltr" : "edit-clear-locationbar-rtl"
                 onClicked: field.text = ""
             }
         }

@@ -116,7 +116,7 @@ DialogPage {
                 }
                 QQC2.ToolTip.text: KI18n.i18nd("kio6", "Open file dialog")
                 QQC2.ToolTip.visible: hovered
-                QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
+                QQC2.ToolTip.delay: Application.styleHints.mousePressAndHoldInterval
             }
         }
     }

@@ -54,7 +54,7 @@ ColumnLayout {
 
         QQC2.ButtonGroup.group: modeGroup
         QQC2.ToolTip.visible: hovered && QQC2.ToolTip.text.length > 0
-        QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
+        QQC2.ToolTip.delay: Application.styleHints.mousePressAndHoldInterval
     }
 
     component WarningButton: QQC2.ToolButton {
@@ -111,7 +111,7 @@ ColumnLayout {
             valueFromText: (text, locale) => Number.fromLocaleString(locale, text.replace(/[^\d.,\s-]/g, "").trim())
             QQC2.ToolTip.text: KI18n.i18n("Number of lines of output to remember")
             QQC2.ToolTip.visible: hovered
-            QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
+            QQC2.ToolTip.delay: Application.styleHints.mousePressAndHoldInterval
             onValueModified: root.historySizeChanged(value)
         }
         WarningButton {

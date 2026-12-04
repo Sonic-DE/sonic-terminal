@@ -26,7 +26,7 @@ QQC2.CheckBox {
     Component.onCompleted: sync()
     QQC2.ToolTip.text: toolTip
     QQC2.ToolTip.visible: hovered && toolTip.length > 0
-    QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
+    QQC2.ToolTip.delay: Application.styleHints.mousePressAndHoldInterval
 
     Connections {
         target: root.settings

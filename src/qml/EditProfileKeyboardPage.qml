@@ -112,7 +112,7 @@ DialogPage {
                     }
                     QQC2.ToolTip.text: modelData.path
                     QQC2.ToolTip.visible: hovered
-                    QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
+                    QQC2.ToolTip.delay: Application.styleHints.mousePressAndHoldInterval
                 }
             }
         }
@@ -130,7 +130,7 @@ DialogPage {
                 onClicked: root.editor.editKeyBindings(root.selectedBindings, true, this)
                 QQC2.ToolTip.text: KI18n.i18n("Create a new key bindings scheme based upon the selected bindings")
                 QQC2.ToolTip.visible: hovered
-                QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
+                QQC2.ToolTip.delay: Application.styleHints.mousePressAndHoldInterval
             }
             QQC2.Button {
                 objectName: "editKeyBindingsButton"
@@ -141,7 +141,7 @@ DialogPage {
                 onClicked: root.editor.editKeyBindings(root.selectedBindings, false, this)
                 QQC2.ToolTip.text: KI18n.i18n("Edit the selected key bindings scheme")
                 QQC2.ToolTip.visible: hovered
-                QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
+                QQC2.ToolTip.delay: Application.styleHints.mousePressAndHoldInterval
             }
             QQC2.Button {
                 objectName: "removeKeyBindingsButton"
@@ -153,7 +153,7 @@ DialogPage {
                 onClicked: root.editor.removeKeyBindings(root.selectedBindings)
                 QQC2.ToolTip.text: KI18n.i18n("Delete the selected key bindings scheme")
                 QQC2.ToolTip.visible: hovered
-                QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
+                QQC2.ToolTip.delay: Application.styleHints.mousePressAndHoldInterval
             }
             QQC2.Button {
                 objectName: "resetKeyBindingsButton"
@@ -164,7 +164,7 @@ DialogPage {
                 onClicked: root.editor.resetKeyBindings(root.selectedBindings)
                 QQC2.ToolTip.text: KI18n.i18n("Reset the selected key bindings scheme to its default values")
                 QQC2.ToolTip.visible: hovered
-                QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
+                QQC2.ToolTip.delay: Application.styleHints.mousePressAndHoldInterval
             }
         }
     }

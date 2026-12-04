@@ -165,7 +165,7 @@ DialogWindow {
                             KI18n.i18nc("@info:tooltip", "Click to choose intense color"),
                             KI18n.i18nc("@info:tooltip", "Click to choose Faint color")][column]
                         QQC2.ToolTip.visible: cellMouse.containsMouse
-                        QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
+                        QQC2.ToolTip.delay: Application.styleHints.mousePressAndHoldInterval
                     }
                 }
 
@@ -192,7 +192,7 @@ DialogWindow {
         onToggled: root.editor.randomizedBackground = checked
         QQC2.ToolTip.text: KI18n.i18n("Hue and saturation values of default foreground and background colors are randomized by default. Some color schemes might use different randomization settings.\nTo see any effect, set colors with saturation value greater than 0.")
         QQC2.ToolTip.visible: hovered
-        QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
+        QQC2.ToolTip.delay: Application.styleHints.mousePressAndHoldInterval
     }
     QQC2.CheckBox {
         objectName: "blurCheckBox"
@@ -277,7 +277,7 @@ DialogWindow {
             onTextChanged: root.editor.wallpaperPath = text
             QQC2.ToolTip.text: KI18n.i18n("Edit the path of the background image")
             QQC2.ToolTip.visible: hovered
-            QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
+            QQC2.ToolTip.delay: Application.styleHints.mousePressAndHoldInterval
         }
         QQC2.ToolButton {
             id: wallpaperSelectButton
@@ -292,7 +292,7 @@ DialogWindow {
             }
             QQC2.ToolTip.text: KI18n.i18n("Choose the background image")
             QQC2.ToolTip.visible: hovered
-            QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
+            QQC2.ToolTip.delay: Application.styleHints.mousePressAndHoldInterval
         }
     }
 

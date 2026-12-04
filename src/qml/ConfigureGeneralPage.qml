@@ -138,7 +138,7 @@ DialogPage {
             onClicked: DialogHelpers.enableAllMessages()
             QQC2.ToolTip.text: KI18n.i18n("All dialogs will be shown again")
             QQC2.ToolTip.visible: hovered
-            QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
+            QQC2.ToolTip.delay: Application.styleHints.mousePressAndHoldInterval
         }
     }
 

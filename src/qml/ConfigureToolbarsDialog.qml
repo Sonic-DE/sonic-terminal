@@ -118,7 +118,7 @@ DialogWindow {
             [standardButton(QQC2.DialogButtonBox.RestoreDefaults), qsTranslate("KStandardGuiItem", "Reset all items to their default values")]];
         for (const [button, text] of tooltips) {
             button.QQC2.ToolTip.text = text;
-            button.QQC2.ToolTip.delay = Qt.styleHints.mousePressAndHoldInterval;
+            button.QQC2.ToolTip.delay = Application.styleHints.mousePressAndHoldInterval;
             button.QQC2.ToolTip.visible = Qt.binding(() => button.hovered);
         }
         // setMinimumSize(sizeHint())
@@ -367,7 +367,7 @@ DialogWindow {
                     objectName: "removeButton"
                     Layout.row: 2
                     Layout.column: 0
-                    icon.name: Qt.application.layoutDirection === Qt.RightToLeft ? "go-next" : "go-previous"
+                    icon.name: Application.layoutDirection === Qt.RightToLeft ? "go-next" : "go-previous"
                     display: QQC2.AbstractButton.IconOnly
                     flat: false
                     focusPolicy: Qt.TabFocus
@@ -378,7 +378,7 @@ DialogWindow {
                     objectName: "insertButton"
                     Layout.row: 2
                     Layout.column: 2
-                    icon.name: Qt.application.layoutDirection === Qt.RightToLeft ? "go-previous" : "go-next"
+                    icon.name: Application.layoutDirection === Qt.RightToLeft ? "go-previous" : "go-next"
                     display: QQC2.AbstractButton.IconOnly
                     flat: false
                     focusPolicy: Qt.TabFocus

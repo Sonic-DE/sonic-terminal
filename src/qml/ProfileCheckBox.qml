@@ -20,5 +20,5 @@ QQC2.CheckBox {
     onToggled: editor.setValue(profileProperty, checked, preview)
     QQC2.ToolTip.text: toolTip
     QQC2.ToolTip.visible: hovered && toolTip.length > 0
-    QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
+    QQC2.ToolTip.delay: Application.styleHints.mousePressAndHoldInterval
 }

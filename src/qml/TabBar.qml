@@ -230,7 +230,7 @@ Item {
                 MouseArea {
                     id: press
                     anchors.fill: parent
-                    pressAndHoldInterval: Qt.styleHints.mousePressAndHoldInterval
+                    pressAndHoldInterval: Application.styleHints.mousePressAndHoldInterval
                     onPressed: mouse => buttons.press(cornerButton.index, Qt.point(mouse.x, mouse.y))
                     onPressAndHold: buttons.holdPress(cornerButton.index)
                     onReleased: mouse => buttons.release(cornerButton.index, Qt.point(mouse.x, mouse.y), containsMouse)

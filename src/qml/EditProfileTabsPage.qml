@@ -75,7 +75,7 @@ DialogPage {
                 onValueModified: root.editor.setValue("SilenceSeconds", value)
                 QQC2.ToolTip.text: KI18n.i18n("The threshold for continuous silence to be detected by Konsole")
                 QQC2.ToolTip.visible: hovered
-                QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
+                QQC2.ToolTip.delay: Application.styleHints.mousePressAndHoldInterval
             }
             Item {
                 Layout.fillWidth: true

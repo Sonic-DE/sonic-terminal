@@ -75,7 +75,7 @@ DialogPage {
                 onTextEdited: root.editor.setValue("WordCharacters", text)
                 QQC2.ToolTip.text: KI18n.i18nc("@info:tooltip", "Characters which are considered part of a word when double-clicking to select whole words in the terminal.")
                 QQC2.ToolTip.visible: hovered
-                QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
+                QQC2.ToolTip.delay: Application.styleHints.mousePressAndHoldInterval
             }
 
             Gap {}
@@ -190,7 +190,7 @@ DialogPage {
                     onActivated: index => root.editor.setValue("TextEditorCmd", index)
                     QQC2.ToolTip.text: KI18n.i18nc("@info:tooltip", "Text editor to use when opening text file URLs at a given line/column.")
                     QQC2.ToolTip.visible: hovered
-                    QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
+                    QQC2.ToolTip.delay: Application.styleHints.mousePressAndHoldInterval
 
                     // Editors not installed look disabled, as the widget's model items.
                     delegate: QQC2.ItemDelegate {
@@ -256,7 +256,7 @@ DialogPage {
                     onTextEdited: root.editor.setValue("EscapedLinksSchema", text)
                     QQC2.ToolTip.text: KI18n.i18n("The formats of possible links, like http://, https:// and file://")
                     QQC2.ToolTip.visible: hovered
-                    QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
+                    QQC2.ToolTip.delay: Application.styleHints.mousePressAndHoldInterval
                 }
             }
 

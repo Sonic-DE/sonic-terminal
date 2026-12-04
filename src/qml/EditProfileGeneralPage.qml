@@ -130,7 +130,7 @@ DialogPage {
                 display: QQC2.AbstractButton.IconOnly
                 QQC2.ToolTip.text: KI18n.i18n("Select the icon displayed on tabs using this profile")
                 QQC2.ToolTip.visible: hovered
-                QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
+                QQC2.ToolTip.delay: Application.styleHints.mousePressAndHoldInterval
                 onClicked: {
                     root.editor.chooseIcon(iconSelectButton);
                     icon.name = root.editor.value("Icon");
@@ -150,7 +150,7 @@ DialogPage {
                     text: root.editor.nameEditable ? root.editor.value("Name") : root.editor.groupNames()
                     QQC2.ToolTip.text: KI18n.i18n("A descriptive name for the profile")
                     QQC2.ToolTip.visible: hovered
-                    QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
+                    QQC2.ToolTip.delay: Application.styleHints.mousePressAndHoldInterval
                     // As QLineEdit::textChanged: also the clear button.
                     onTextChanged: {
                         if (root.editor.nameEditable && text !== root.editor.value("Name")) {
@@ -183,7 +183,7 @@ DialogPage {
                 text: root.editor.commandLine()
                 QQC2.ToolTip.text: KI18n.i18n("The command to execute when new terminal sessions are created using this profile")
                 QQC2.ToolTip.visible: hovered
-                QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
+                QQC2.ToolTip.delay: Application.styleHints.mousePressAndHoldInterval
                 onTextEdited: root.editor.setCommandLine(text)
             }
 
@@ -201,7 +201,7 @@ DialogPage {
                 text: root.editor.value("Directory")
                 QQC2.ToolTip.text: KI18n.i18n("The initial working directory for new terminal sessions using this profile")
                 QQC2.ToolTip.visible: hovered
-                QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
+                QQC2.ToolTip.delay: Application.styleHints.mousePressAndHoldInterval
                 onTextChanged: {
                     if (text !== root.editor.value("Directory")) {
                         root.editor.setValue("Directory", text);
@@ -217,7 +217,7 @@ DialogPage {
                 display: QQC2.AbstractButton.IconOnly
                 QQC2.ToolTip.text: KI18n.i18n("Choose the initial directory")
                 QQC2.ToolTip.visible: hovered
-                QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
+                QQC2.ToolTip.delay: Application.styleHints.mousePressAndHoldInterval
                 onClicked: {
                     root.editor.chooseInitialDirectory(dirSelectButton);
                     initialDirEdit.text = root.editor.value("Directory");
@@ -278,7 +278,7 @@ DialogPage {
                 onActivated: index => root.editor.setValue("ContainerName", model[index].key)
                 QQC2.ToolTip.text: KI18n.i18n("Always start new sessions using this profile inside the selected container")
                 QQC2.ToolTip.visible: hovered
-                QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
+                QQC2.ToolTip.delay: Application.styleHints.mousePressAndHoldInterval
             }
 
             SectionLabel {
@@ -293,7 +293,7 @@ DialogPage {
                 icon.name: "document-edit"
                 QQC2.ToolTip.text: KI18n.i18n("Edit the list of environment variables and associated values")
                 QQC2.ToolTip.visible: hovered
-                QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
+                QQC2.ToolTip.delay: Application.styleHints.mousePressAndHoldInterval
                 onClicked: root.editor.editEnvironment(environmentEditButton)
             }
 
