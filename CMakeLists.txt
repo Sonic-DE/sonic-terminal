@@ -57,6 +57,8 @@ if (Qt6_VERSION VERSION_GREATER_EQUAL "6.10.0")
 endif()
 # QML modules load from qrc:/qt/qml (QQmlEngine's default import path).
 qt_policy(SET QTP0001 NEW)
+# A qmldir in each QML subdirectory, so its files see the whole module.
+qt_policy(SET QTP0004 NEW)
 
 # Run-time QML imports of the terminal pane.
 include(ECMFindQmlModule)
