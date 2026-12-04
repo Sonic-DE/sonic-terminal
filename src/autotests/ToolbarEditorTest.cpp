@@ -312,6 +312,10 @@ void ToolbarEditorTest::testChangeText()
     QVERIFY(!changeText->isEnabled());
     const int row = int(names(editor->currentActions()).indexOf(QStringLiteral("edit_copy")));
     current->setProperty("currentIndex", row);
+    // The selected element's help text, below the lists.
+    QCOMPARE(item(dialog, QStringLiteral("helpArea"))->property("text").toString(),
+        editor->currentActions()->index(row, 0).data(KToolBarEditor::StatusTextRole).toString());
+    QVERIFY(!item(dialog, QStringLiteral("helpArea"))->property("text").toString().isEmpty());
     click(changeText);
 
     QQuickWindow* textDialog = nullptr;

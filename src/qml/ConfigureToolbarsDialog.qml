@@ -5,6 +5,7 @@
 
 pragma ComponentBehavior: Bound
 
+import QtQml.Models
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
@@ -62,14 +63,13 @@ DialogWindow {
     }
 
     function changeText() {
-        const item = currentList.view.currentItem;
-        if (!item) {
+        const row = currentList.view.currentIndex;
+        if (row < 0) {
             return;
         }
-        const row = currentList.view.currentIndex;
         const dialog = iconTextDialog.createObject(root, {
-            iconText: item.model.text,
-            textAlongsideIconHidden: item.model.textAlongsideIconHidden,
+            iconText: currentList.roleData(row, Qt.DisplayRole),
+            textAlongsideIconHidden: currentList.roleData(row, KToolBarEditor.TextAlongsideIconHiddenRole),
             transientParent: root
         });
         dialog.accepted.connect(() => root.editor.setActionIconText(row, dialog.iconText, dialog.textAlongsideIconHidden));
@@ -146,7 +146,7 @@ DialogWindow {
     component ActionList: ColumnLayout {
         id: list
 
-        required property QtObject model
+        required property AbstractItemModel model
         required property string label
         required property bool isCurrentList
         property alias view: listView
@@ -154,6 +154,10 @@ DialogWindow {
         property string filter
 
         signal activated
+
+        function roleData(row, role) {
+            return model.data(model.index(row, 0), role);
+        }
 
         Layout.fillWidth: true
         Layout.fillHeight: true
@@ -197,7 +201,7 @@ DialogWindow {
                     model: list.model
                     currentIndex: -1
                     clip: true
-                    onCurrentIndexChanged: root.helpText = currentItem ? currentItem.model.statusText : ""
+                    onCurrentIndexChanged: root.helpText = currentIndex >= 0 ? list.roleData(currentIndex, KToolBarEditor.StatusTextRole) : ""
 
                     // A reload clears the selection, as clearing a QListWidget does.
                     Connections {
@@ -284,7 +288,7 @@ DialogWindow {
                 anchors.fill: parent
                 keys: ["application/x-kde-action-list"]
                 // no internal drag in the available list
-                onEntered: drag => drag.accepted = list.isCurrentList || drag.source.fromCurrentList
+                onEntered: drag => drag.accepted = drag.source === dragProxy && (list.isCurrentList || dragProxy.fromCurrentList)
                 onDropped: drop => {
                     const position = mapToItem(listView.contentItem, drop.x, drop.y);
                     // Between rows, as onto an item that takes no drops: above or below its middle.
@@ -295,7 +299,7 @@ DialogWindow {
                         ++index;
                     }
                     drop.accept(Qt.MoveAction);
-                    root.dropped(list.isCurrentList, index, drop.source.fromCurrentList, drop.source.row);
+                    root.dropped(list.isCurrentList, index, dragProxy.fromCurrentList, dragProxy.row);
                 }
             }
         }
@@ -417,7 +421,8 @@ DialogWindow {
                     onActivated: root.editor.removeAction(view.currentIndex)
                 }
                 RowLayout {
-                    readonly property bool actionSelected: currentList.view.currentItem !== null && currentList.view.currentItem.model.tag === "Action"
+                    readonly property bool actionSelected: currentList.view.currentItem !== null
+                        && currentList.roleData(currentList.view.currentIndex, KToolBarEditor.TagRole) === "Action"
 
                     Layout.fillWidth: true
 
