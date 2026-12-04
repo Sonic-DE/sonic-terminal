@@ -79,7 +79,7 @@ namespace {
         if (button->popupMode() == QToolButton::DelayedPopup) {
             option.features |= QStyleOptionToolButton::PopupDelay;
         }
-        if (button->menu() || !button->actions().isEmpty() && button->defaultAction() && button->defaultAction()->menu()) {
+        if (button->menu() || (!button->actions().isEmpty() && button->defaultAction() && button->defaultAction()->menu())) {
             option.features |= QStyleOptionToolButton::HasMenu;
         }
         option.toolButtonStyle = button->toolButtonStyle();
