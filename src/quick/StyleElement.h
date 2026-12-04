@@ -14,6 +14,13 @@
 #include <QtQml/qqmlregistration.h>
 
 namespace Konsole {
+// Makes QPalette a known (anonymous) value type, so QML tooling can check stylePalette.
+struct ForeignPalette {
+    Q_GADGET
+    QML_FOREIGN(QPalette)
+    QML_ANONYMOUS
+};
+
 /**
  * A style element the desktop style's StyleItem doesn't offer, or can't give the widget's
  * palette, drawn with QApplication::style() from an option built from these properties.
