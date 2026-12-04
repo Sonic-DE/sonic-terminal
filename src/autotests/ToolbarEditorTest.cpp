@@ -29,6 +29,7 @@
 #include <QPushButton>
 #include <QQuickItem>
 #include <QQuickWindow>
+#include <QRegularExpression>
 #include <QTest>
 #include <QTimer>
 
@@ -49,6 +50,7 @@ private Q_SLOTS:
     void cleanup();
     void testListsAreTheEditors();
     void testButtonsEditTheToolBar();
+    void testToolBarComboAndDrop();
     void testChangeText();
     void testOkAndApply();
     void testDefaults();
@@ -268,6 +270,31 @@ void ToolbarEditorTest::testButtonsEditTheToolBar()
     shown = shownToolBar(_window);
     QVERIFY(!shown.contains(added));
     QCOMPARE(shown.mid(0, 2), (QStringList{QStringLiteral("new-tab"), QStringLiteral("split-view")}));
+}
+
+void ToolbarEditorTest::testToolBarComboAndDrop()
+{
+    // The dialog's script must only call what the editor offers to QML.
+    QTest::failOnWarning(QRegularExpression(QStringLiteral("TypeError|ReferenceError")));
+    QQuickWindow* dialog = openDialog();
+    QVERIFY(dialog);
+    KToolBarEditor* editor = editorOf(dialog);
+    QVERIFY(editor->toolBars().size() > 1);
+
+    // Choosing a toolbar in the combo box shows that toolbar.
+    QQuickItem* combo = item(dialog, QStringLiteral("toolBarCombo"));
+    const int other = editor->currentToolBar() == 0 ? 1 : 0;
+    QVERIFY(QMetaObject::invokeMethod(combo, "activated", Q_ARG(int, other)));
+    QCOMPARE(editor->currentToolBar(), other);
+    QCOMPARE(combo->property("currentIndex").toInt(), other);
+
+    // Dropping an available action on the toolbar's list inserts it.
+    chooseSessionToolBar(dialog);
+    const int availableRow = 2;
+    const QString added = names(editor->availableActions()).at(availableRow);
+    QVERIFY(QMetaObject::invokeMethod(dialog, "dropped", Q_ARG(QVariant, true), Q_ARG(QVariant, 0), Q_ARG(QVariant, false), Q_ARG(QVariant, availableRow)));
+    QVERIFY(names(editor->currentActions()).contains(added));
+    QCOMPARE(item(dialog, QStringLiteral("currentList"))->property("count").toInt(), editor->currentActions()->rowCount());
 }
 
 void ToolbarEditorTest::testChangeText()

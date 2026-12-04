@@ -4,6 +4,8 @@ SonicDE's terminal app, with tabs, split views and profiles for working on the c
 
 ## Unreleased
 
+- In Configure Toolbars, picking another toolbar from the list shows that toolbar again, and
+  the lists update after you drag an action onto a toolbar.
 - Behind the scenes: the terminal builds without compiler warnings.
 
 ## 26.08.3.2 (2026-11-29)

@@ -57,7 +57,8 @@ DialogWindow {
             editor.removeAction(row);
         }
         changed();
-        editor.setCurrentToolBar(editor.currentToolBar);
+        // The setter reloads the lists even when the index is unchanged.
+        editor.currentToolBar = editor.currentToolBar;
     }
 
     function changeText() {
@@ -318,7 +319,7 @@ DialogWindow {
             visible: count > 1
             model: root.editor.toolBars
             currentIndex: root.editor.currentToolBar
-            onActivated: index => root.editor.setCurrentToolBar(index)
+            onActivated: index => root.editor.currentToolBar = index
         }
         Kirigami.Separator {
             Layout.fillWidth: true
