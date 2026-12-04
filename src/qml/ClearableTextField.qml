@@ -11,7 +11,7 @@ Kirigami.ActionTextField {
     id: root
 
     rightActions: Kirigami.Action {
-        icon.name: root.mirrored ? "edit-clear-locationbar-ltr" : "edit-clear-locationbar-rtl"
+        icon.name: Application.layoutDirection === Qt.RightToLeft ? "edit-clear-locationbar-ltr" : "edit-clear-locationbar-rtl"
         visible: root.text.length > 0 && root.enabled && !root.readOnly
         onTriggered: root.clear()
     }

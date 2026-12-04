@@ -14,6 +14,7 @@
 #include "../quick/WindowController.h"
 
 #include <QDir>
+#include <QGuiApplication>
 #include <QPointer>
 #include <QQmlComponent>
 #include <QQuickItem>
@@ -39,6 +40,7 @@ private Q_SLOTS:
     void testButtonsAndKeys_data();
     void testButtonsAndKeys();
     void testPageSearch();
+    void testClearButtonFollowsLayoutDirection();
 
 private:
     static QQuickItem* findButton(QQuickItem* item, const QString& text);
@@ -183,6 +185,27 @@ void QmlDialogsTest::testPageSearch()
     // Cleared: every page again.
     search->setProperty("text", QString());
     QTRY_VERIFY(hidden().isEmpty());
+}
+
+void QmlDialogsTest::testClearButtonFollowsLayoutDirection()
+{
+    // QLineEdit's clear button: the -rtl icon left to right, the -ltr one right to left.
+    QQmlComponent component(QmlDialogs::engine());
+    component.setData(R"(
+        import org.sonicde.terminal
+        ClearableTextField {
+            id: field
+            readonly property string clearIcon: field.rightActions[0].icon.name
+        }
+    )",
+        QUrl::fromLocalFile(QDir::temp().filePath(QStringLiteral("ClearIcon.qml"))));
+    std::unique_ptr<QObject> field(component.create());
+    QVERIFY2(field, qPrintable(component.errorString()));
+    QCOMPARE(field->property("clearIcon").toString(), QStringLiteral("edit-clear-locationbar-rtl"));
+    QGuiApplication::setLayoutDirection(Qt::RightToLeft);
+    const QString rightToLeft = field->property("clearIcon").toString();
+    QGuiApplication::setLayoutDirection(Qt::LeftToRight);
+    QCOMPARE(rightToLeft, QStringLiteral("edit-clear-locationbar-ltr"));
 }
 
 QTEST_MAIN(QmlDialogsTest)
