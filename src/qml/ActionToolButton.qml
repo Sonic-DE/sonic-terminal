@@ -16,7 +16,7 @@ QQC2.ToolButton {
 
     required property ChromeAdapter chrome
     // A QAction ("action" is AbstractButton's own, final).
-    required property QtObject qAction
+    required property QAction qAction
     property string iconName
     // QToolButton::ToolButtonPopupMode: 0 delayed, 1 menu button, 2 instant; -1 no menu.
     property int popupMode: -1

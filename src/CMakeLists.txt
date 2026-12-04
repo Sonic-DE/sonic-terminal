@@ -266,6 +266,7 @@ set(konsoleprivate_SRCS ${windowadaptors_SRCS}
                         quick/FrameworkDialogScope.cpp
                         quick/CopyInputModel.cpp
                         quick/DialogHelpers.cpp
+                        quick/ActionForeign.h
                         quick/ToolBarEditorForeign.h
                         quick/ColorSchemeEditorBackend.cpp
                         quick/KeyBindingEditorBackend.cpp
