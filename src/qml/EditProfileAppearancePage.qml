@@ -7,6 +7,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import org.kde.desktop as QQC2
+import org.kde.ki18n
 import org.kde.kirigami as Kirigami
 import org.sonicde.terminal
 
@@ -28,7 +29,7 @@ DialogPage {
         return editor.colorSchemes.findIndex(scheme => scheme.name === name);
     }
 
-    title: i18n("Appearance")
+    title: KI18n.i18n("Appearance")
     iconName: "kcolorchooser"
 
     component SectionLabel: QQC2.Label {
@@ -56,17 +57,17 @@ DialogPage {
         Layout.fillWidth: true
 
         QQC2.TabButton {
-            text: i18n("Color scheme && font")
+            text: KI18n.i18n("Color scheme && font")
         }
         QQC2.TabButton {
-            text: i18n("Cursor")
+            text: KI18n.i18n("Cursor")
         }
         QQC2.TabButton {
-            text: i18nc("Items that do not fit in other categories", "Miscellaneous")
+            text: KI18n.i18nc("Items that do not fit in other categories", "Miscellaneous")
         }
         QQC2.TabButton {
-            text: i18n("Complex Text Layout")
-            QQC2.ToolTip.text: i18n("<html><head/><body><p>Complex Text Layout</p></body></html>")
+            text: KI18n.i18n("Complex Text Layout")
+            QQC2.ToolTip.text: KI18n.i18n("<html><head/><body><p>Complex Text Layout</p></body></html>")
             QQC2.ToolTip.visible: hovered
             QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
         }
@@ -166,7 +167,7 @@ DialogPage {
                                     id: sample
 
                                     anchors.centerIn: parent
-                                    text: i18n("AaZz09...")
+                                    text: KI18n.i18n("AaZz09...")
                                     font: root.editor.previewFont
                                     color: schemeRow.modelData.foreground
                                 }
@@ -190,44 +191,44 @@ DialogPage {
                 QQC2.Button {
                     objectName: "newColorSchemeButton"
                     Layout.fillWidth: true
-                    text: i18nc("@action:button Create an alternate color scheme", "New...")
+                    text: KI18n.i18nc("@action:button Create an alternate color scheme", "New...")
                     icon.name: "list-add"
                     onClicked: root.editor.editColorScheme(root.selectedScheme, true, this)
-                    QQC2.ToolTip.text: i18n("Create a new color scheme based upon the selected scheme")
+                    QQC2.ToolTip.text: KI18n.i18n("Create a new color scheme based upon the selected scheme")
                     QQC2.ToolTip.visible: hovered
                     QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
                 }
                 QQC2.Button {
                     objectName: "editColorSchemeButton"
                     Layout.fillWidth: true
-                    text: i18n("Edit...")
+                    text: KI18n.i18n("Edit...")
                     icon.name: "document-edit"
                     enabled: colorSchemeList.currentIndex >= 0
                     onClicked: root.editor.editColorScheme(root.selectedScheme, false, this)
-                    QQC2.ToolTip.text: i18n("Edit the selected color scheme")
+                    QQC2.ToolTip.text: KI18n.i18n("Edit the selected color scheme")
                     QQC2.ToolTip.visible: hovered
                     QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
                 }
                 QQC2.Button {
                     objectName: "removeColorSchemeButton"
                     Layout.fillWidth: true
-                    text: i18n("Remove")
+                    text: KI18n.i18n("Remove")
                     icon.name: "edit-delete"
                     // A scheme that can be reset can't be deleted.
                     enabled: colorSchemeList.currentIndex >= 0 && root.schemeDeletable && !root.schemeResettable
                     onClicked: root.editor.removeColorScheme(root.selectedScheme)
-                    QQC2.ToolTip.text: i18n("Delete the selected color scheme")
+                    QQC2.ToolTip.text: KI18n.i18n("Delete the selected color scheme")
                     QQC2.ToolTip.visible: hovered
                     QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
                 }
                 QQC2.Button {
                     objectName: "resetColorSchemeButton"
                     Layout.fillWidth: true
-                    text: i18n("Defaults")
+                    text: KI18n.i18n("Defaults")
                     icon.name: "edit-undo"
                     enabled: colorSchemeList.currentIndex >= 0 && root.schemeResettable
                     onClicked: root.editor.resetColorScheme(root.selectedScheme)
-                    QQC2.ToolTip.text: i18n("Reset the selected color scheme settings to the default values")
+                    QQC2.ToolTip.text: KI18n.i18n("Reset the selected color scheme settings to the default values")
                     QQC2.ToolTip.visible: hovered
                     QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
                 }
@@ -235,7 +236,7 @@ DialogPage {
                 QQC2.Button {
                     objectName: "getNewColorSchemesButton"
                     Layout.fillWidth: true
-                    text: i18n("Get New...")
+                    text: KI18n.i18n("Get New...")
                     icon.name: "get-hot-new-stuff"
                     onClicked: root.editor.getNewColorSchemes(this)
                 }
@@ -252,7 +253,7 @@ DialogPage {
             }
 
             SectionLabel {
-                text: i18n("Font:")
+                text: KI18n.i18n("Font:")
             }
             QQC2.Label {
                 objectName: "fontPreview"
@@ -268,7 +269,7 @@ DialogPage {
                 // expanding list beside them does.
                 Layout.fillWidth: true
                 Layout.horizontalStretchFactor: 0
-                text: i18nc("@action:button open a dialog with list of fonts", "Choose...")
+                text: KI18n.i18nc("@action:button open a dialog with list of fonts", "Choose...")
                 icon.name: "preferences-desktop-font"
                 onClicked: root.editor.chooseFont(this)
             }
@@ -279,7 +280,7 @@ DialogPage {
                 Layout.columnSpan: 2
                 profileProperty: "AntiAliasFonts"
                 preview: true
-                text: i18n("Smooth fonts")
+                text: KI18n.i18n("Smooth fonts")
             }
             Item {}
             Setting {
@@ -287,7 +288,7 @@ DialogPage {
                 Layout.columnSpan: 2
                 profileProperty: "BoldIntense"
                 preview: true
-                text: i18n("Draw intense colors in bold font")
+                text: KI18n.i18n("Draw intense colors in bold font")
             }
             Item {}
             Setting {
@@ -298,8 +299,8 @@ DialogPage {
                 // Profile files' key, misspelled.
                 profileProperty: "UseFontLineChararacters"
                 preview: true
-                text: i18nc("Characters for drawing lines for a frame or box in TUI programs. Not a row of characters.", "Use line characters contained in font")
-                toolTip: i18nc("Characters for drawing lines for a frame or box in TUI programs. Not a row of characters.", "Use the selected font for line characters instead of the builtin code")
+                text: KI18n.i18nc("Characters for drawing lines for a frame or box in TUI programs. Not a row of characters.", "Use line characters contained in font")
+                toolTip: KI18n.i18nc("Characters for drawing lines for a frame or box in TUI programs. Not a row of characters.", "Use the selected font for line characters instead of the builtin code")
             }
             Item {}
             Setting {
@@ -308,8 +309,8 @@ DialogPage {
                 profileProperty: "UseFontBrailleChararacters"
                 preview: true
                 enabled: !useFontLineCharactersButton.checked
-                text: i18n("Use unicode Braille characters contained in font")
-                toolTip: i18n("Use the selected font for unicode Braille characters instead of the builtin code")
+                text: KI18n.i18n("Use unicode Braille characters contained in font")
+                toolTip: KI18n.i18n("Use the selected font for unicode Braille characters instead of the builtin code")
             }
         }
 
@@ -319,7 +320,7 @@ DialogPage {
 
             SectionLabel {
                 Layout.alignment: Qt.AlignRight | Qt.AlignTop
-                text: i18n("Shape:")
+                text: KI18n.i18n("Shape:")
             }
             ColumnLayout {
                 spacing: 0
@@ -329,27 +330,27 @@ DialogPage {
                     profileProperty: "CursorShape"
                     value: 0
                     preview: true
-                    text: i18nc("A solid rectangular", "Block")
+                    text: KI18n.i18nc("A solid rectangular", "Block")
                 }
                 Choice {
                     objectName: "cursorShapeIBeam"
                     profileProperty: "CursorShape"
                     value: 1
                     preview: true
-                    text: i18nc("A vertical line on the left edge", "I-Beam")
+                    text: KI18n.i18nc("A vertical line on the left edge", "I-Beam")
                 }
                 Choice {
                     objectName: "cursorShapeUnderline"
                     profileProperty: "CursorShape"
                     value: 2
                     preview: true
-                    text: i18nc("A hortizonal line on the bottom edge", "Underline")
+                    text: KI18n.i18nc("A hortizonal line on the bottom edge", "Underline")
                 }
             }
 
             SectionLabel {
                 Layout.alignment: Qt.AlignRight | Qt.AlignTop
-                text: i18nc("Cursor color options", "Color:")
+                text: KI18n.i18nc("Cursor color options", "Color:")
             }
             ColumnLayout {
                 spacing: 0
@@ -359,8 +360,8 @@ DialogPage {
                     profileProperty: "UseCustomCursorColor"
                     value: false
                     preview: true
-                    text: i18n("Match current character")
-                    toolTip: i18n("Set the cursor to match the color of the character underneath it.")
+                    text: KI18n.i18n("Match current character")
+                    toolTip: KI18n.i18n("Set the cursor to match the color of the character underneath it.")
                 }
                 Choice {
                     id: customCursorColorButton
@@ -369,8 +370,8 @@ DialogPage {
                     profileProperty: "UseCustomCursorColor"
                     value: true
                     preview: true
-                    text: i18n("Custom cursor color")
-                    toolTip: i18n("Use a custom, fixed color for the cursor")
+                    text: KI18n.i18n("Custom cursor color")
+                    toolTip: KI18n.i18n("Use a custom, fixed color for the cursor")
                 }
                 GridLayout {
                     Layout.leftMargin: Kirigami.Units.gridUnit * 2
@@ -378,7 +379,7 @@ DialogPage {
 
                     MnemonicLabel {
                         Layout.alignment: Qt.AlignRight
-                        label: i18n("Cursor:")
+                        label: KI18n.i18n("Cursor:")
                         buddy: customColorSelectButton
                     }
                     ColorButton {
@@ -391,13 +392,13 @@ DialogPage {
                             root.editor.setValue("CustomCursorColor", color, true);
                             customCursorColorButton.click();
                         }
-                        QQC2.ToolTip.text: i18n("Select the color used to draw the cursor")
+                        QQC2.ToolTip.text: KI18n.i18n("Select the color used to draw the cursor")
                         QQC2.ToolTip.visible: hovered
                         QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
                     }
                     MnemonicLabel {
                         Layout.alignment: Qt.AlignRight
-                        label: i18n("Text:")
+                        label: KI18n.i18n("Text:")
                         buddy: customTextColorSelectButton
                     }
                     ColorButton {
@@ -409,7 +410,7 @@ DialogPage {
                             root.editor.setValue("CustomCursorTextColor", color, true);
                             customCursorColorButton.click();
                         }
-                        QQC2.ToolTip.text: i18n("Select the color used to draw the character underneath the cursor")
+                        QQC2.ToolTip.text: KI18n.i18n("Select the color used to draw the character underneath the cursor")
                         QQC2.ToolTip.visible: hovered
                         QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
                     }
@@ -418,7 +419,7 @@ DialogPage {
 
             MnemonicLabel {
                 Layout.alignment: Qt.AlignRight
-                label: i18n("Blinking:")
+                label: KI18n.i18n("Blinking:")
                 buddy: enableBlinkingCursorButton
             }
             Setting {
@@ -427,11 +428,11 @@ DialogPage {
                 objectName: "enableBlinkingCursorButton"
                 profileProperty: "BlinkingCursorEnabled"
                 preview: true
-                text: i18n("Enabled")
-                toolTip: i18n("Make the cursor blink regularly")
+                text: KI18n.i18n("Enabled")
+                toolTip: KI18n.i18n("Make the cursor blink regularly")
             }
             MnemonicLabel {
-                label: i18n("Animation:")
+                label: KI18n.i18n("Animation:")
                 buddy: enableAnimatingCursorButton
             }
             Setting {
@@ -440,8 +441,8 @@ DialogPage {
                 objectName: "enableAnimatingCursorButton"
                 profileProperty: "AnimatingCursorEnabled"
                 preview: true
-                text: i18n("Enabled")
-                toolTip: i18n("Make the cursor animate smoothly")
+                text: KI18n.i18n("Enabled")
+                toolTip: KI18n.i18n("Make the cursor animate smoothly")
             }
 
             Item {
@@ -454,7 +455,7 @@ DialogPage {
 
             QQC2.GroupBox {
                 Layout.fillWidth: true
-                title: i18nc("@title:group", "Terminal contents")
+                title: KI18n.i18nc("@title:group", "Terminal contents")
 
                 GridLayout {
                     anchors.fill: parent
@@ -462,13 +463,13 @@ DialogPage {
 
                     MnemonicLabel {
                         Layout.alignment: Qt.AlignRight
-                        label: i18n("Line spacing:")
+                        label: KI18n.i18n("Line spacing:")
                         buddy: lineSpacingSpinner
                     }
                     QQC2.SpinBox {
                         id: lineSpacingSpinner
 
-                        readonly property string suffix: i18nc("(pixels) visual size unit", " px")
+                        readonly property string suffix: KI18n.i18nc("(pixels) visual size unit", " px")
 
                         objectName: "lineSpacingSpinner"
                         editable: true
@@ -478,19 +479,19 @@ DialogPage {
                         valueFromText: (text, locale) => Number.fromLocaleString(locale, text.replace(suffix, "").trim())
                         Component.onCompleted: value = root.editor.value("LineSpacing")
                         onValueModified: root.editor.setValue("LineSpacing", value, true)
-                        QQC2.ToolTip.text: i18n("The number of pixels between two lines")
+                        QQC2.ToolTip.text: KI18n.i18n("The number of pixels between two lines")
                         QQC2.ToolTip.visible: hovered
                         QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
                     }
                     MnemonicLabel {
                         Layout.alignment: Qt.AlignRight
-                        label: i18n("Margins:")
+                        label: KI18n.i18n("Margins:")
                         buddy: marginsSpinner
                     }
                     QQC2.SpinBox {
                         id: marginsSpinner
 
-                        readonly property string suffix: i18nc("(pixels) visual size unit", " px")
+                        readonly property string suffix: KI18n.i18nc("(pixels) visual size unit", " px")
 
                         objectName: "marginsSpinner"
                         editable: true
@@ -503,7 +504,7 @@ DialogPage {
                     }
                     MnemonicLabel {
                         Layout.alignment: Qt.AlignRight
-                        label: i18n("Align to center:")
+                        label: KI18n.i18n("Align to center:")
                         buddy: alignToCenterButton
                     }
                     Setting {
@@ -512,7 +513,7 @@ DialogPage {
                         objectName: "alignToCenterButton"
                         profileProperty: "TerminalCenter"
                         preview: true
-                        text: i18n("Enabled")
+                        text: KI18n.i18n("Enabled")
                     }
                 }
             }
@@ -523,13 +524,13 @@ DialogPage {
 
                 QQC2.Label {
                     Layout.alignment: Qt.AlignRight
-                    text: i18n("Window:")
+                    text: KI18n.i18n("Window:")
                 }
                 Setting {
                     objectName: "showTerminalSizeHintButton"
                     profileProperty: "ShowTerminalSizeHint"
-                    text: i18n("Show hint for terminal size after resizing")
-                    toolTip: i18n("Show terminal size in columns and lines in the center of window after resizing")
+                    text: KI18n.i18n("Show hint for terminal size after resizing")
+                    toolTip: KI18n.i18n("Show terminal size in columns and lines in the center of window after resizing")
                 }
 
                 Item {}
@@ -537,7 +538,7 @@ DialogPage {
                     Setting {
                         objectName: "displayVerticalLine"
                         profileProperty: "VerticalLine"
-                        text: i18n("Display Vertical line at column:")
+                        text: KI18n.i18n("Display Vertical line at column:")
                     }
                     QQC2.SpinBox {
                         objectName: "displayVerticalLineAtColumn"
@@ -550,22 +551,22 @@ DialogPage {
                 }
 
                 SectionLabel {
-                    text: i18n("Inactive Terminals:")
+                    text: KI18n.i18n("Inactive Terminals:")
                 }
                 Setting {
                     id: dimWhenInactiveCheckbox
 
                     objectName: "dimWhenInactiveCheckbox"
                     profileProperty: "DimWhenInactive"
-                    text: i18n("Darken")
-                    toolTip: i18n("Indicate whether the window is active by dimming the colors")
+                    text: KI18n.i18n("Darken")
+                    toolTip: KI18n.i18n("Indicate whether the window is active by dimming the colors")
                 }
                 Item {}
                 RowLayout {
                     QQC2.Label {
                         objectName: "dimLabel"
                         enabled: dimWhenInactiveCheckbox.checked
-                        text: i18n("Darkening strength:")
+                        text: KI18n.i18n("Darkening strength:")
                     }
                     QQC2.Slider {
                         objectName: "dimValue"
@@ -581,22 +582,22 @@ DialogPage {
                 }
 
                 SectionLabel {
-                    text: i18n("Active Terminals:")
+                    text: KI18n.i18n("Active Terminals:")
                 }
                 Setting {
                     id: borderWhenActiveCheckbox
 
                     objectName: "borderWhenActiveCheckbox"
                     profileProperty: "BorderWhenActive"
-                    text: i18n("Border")
-                    toolTip: i18n("Indicate whether the window is active by drawing a border")
+                    text: KI18n.i18n("Border")
+                    toolTip: KI18n.i18n("Indicate whether the window is active by drawing a border")
                 }
                 Item {}
                 RowLayout {
                     MnemonicLabel {
                         objectName: "borderLabel"
                         enabled: borderWhenActiveCheckbox.checked
-                        label: i18nc("Border color options", "Color:")
+                        label: KI18n.i18nc("Border color options", "Color:")
                         buddy: focusBorderColor
                     }
                     ColorButton {
@@ -606,7 +607,7 @@ DialogPage {
                         enabled: borderWhenActiveCheckbox.checked
                         Component.onCompleted: color = root.editor.value("FocusBorderColor")
                         onColorEdited: color => root.editor.setValue("FocusBorderColor", color)
-                        QQC2.ToolTip.text: i18n("Select the color used to draw the border")
+                        QQC2.ToolTip.text: KI18n.i18n("Select the color used to draw the border")
                         QQC2.ToolTip.visible: hovered
                         QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
                     }
@@ -616,7 +617,7 @@ DialogPage {
                     objectName: "invertSelectionColorsCheckbox"
                     Layout.columnSpan: 2
                     profileProperty: "InvertSelectionColors"
-                    text: i18n("Always invert the colors of selected text")
+                    text: KI18n.i18n("Always invert the colors of selected text")
                 }
             }
 
@@ -635,36 +636,36 @@ DialogPage {
 
                 objectName: "wordMode"
                 profileProperty: "WordMode"
-                text: i18n("Word mode")
-                toolTip: i18n("Enable word mode text rendering")
+                text: KI18n.i18n("Word mode")
+                toolTip: KI18n.i18n("Enable word mode text rendering")
             }
             Item {}
             Setting {
                 objectName: "wordModeAttr"
                 profileProperty: "WordModeAttr"
                 enabled: wordMode.checked
-                text: i18n("Use the same attributes for whole word")
-                toolTip: i18n("Ignore attribute changes mid-word (otherwise, attribute changes break word when rendering)")
+                text: KI18n.i18n("Use the same attributes for whole word")
+                toolTip: KI18n.i18n("Ignore attribute changes mid-word (otherwise, attribute changes break word when rendering)")
             }
             Item {}
             Setting {
                 objectName: "wordModeAscii"
                 profileProperty: "WordModeAscii"
                 enabled: wordMode.checked
-                text: i18n("ASCII characters ")
-                toolTip: i18n("Render words of ASCII characters together")
+                text: KI18n.i18n("ASCII characters ")
+                toolTip: KI18n.i18n("Render words of ASCII characters together")
             }
             Item {}
             Setting {
                 objectName: "wordModeBrahmic"
                 profileProperty: "WordModeBrahmic"
                 enabled: wordMode.checked
-                text: i18n("Brahmic scripts characters")
-                toolTip: i18n("Render words of Brahmic scripts characters together")
+                text: KI18n.i18n("Brahmic scripts characters")
+                toolTip: KI18n.i18n("Render words of Brahmic scripts characters together")
             }
 
             SectionLabel {
-                text: i18n("Emoji Font:")
+                text: KI18n.i18n("Emoji Font:")
             }
             QQC2.Button {
                 objectName: "emojiFontPreview"
@@ -680,31 +681,31 @@ DialogPage {
 
                 objectName: "enableBidiRenderingButton"
                 profileProperty: "BidiRenderingEnabled"
-                text: i18n("Bi-Directional text rendering")
-                toolTip: i18n("Enable Bi-Directional display on terminals (valid for Arabic, Farsi or Hebrew only)")
+                text: KI18n.i18n("Bi-Directional text rendering")
+                toolTip: KI18n.i18n("Enable Bi-Directional display on terminals (valid for Arabic, Farsi or Hebrew only)")
             }
             Item {}
             Setting {
                 objectName: "bidiLineLTR"
                 profileProperty: "BidiLineLTR"
                 enabled: enableBidiRenderingButton.checked
-                text: i18n("force LTR line direction")
-                toolTip: i18n("Lines are always LTR, rather than determined by first strong character")
+                text: KI18n.i18n("force LTR line direction")
+                toolTip: KI18n.i18n("Lines are always LTR, rather than determined by first strong character")
             }
             Item {}
             Setting {
                 objectName: "enableBidiTableDirOverrideButton"
                 profileProperty: "BidiTableDirOverride"
                 enabled: enableBidiRenderingButton.checked
-                text: i18n("Table characters BiDi mode override")
-                toolTip: i18n("Treat table drawing characters as strong LTR.")
+                text: KI18n.i18n("Table characters BiDi mode override")
+                toolTip: KI18n.i18n("Treat table drawing characters as strong LTR.")
             }
             Item {}
             Setting {
                 objectName: "ignoreWcWidth"
                 profileProperty: "IgnoreWcWidth"
-                text: i18n("Override wcwidth")
-                toolTip: i18n("Ignore wcwidth of problematic characters")
+                text: KI18n.i18n("Override wcwidth")
+                toolTip: KI18n.i18n("Ignore wcwidth of problematic characters")
             }
 
             Item {

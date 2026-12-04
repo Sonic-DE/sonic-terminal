@@ -7,6 +7,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import org.kde.desktop as QQC2
+import org.kde.ki18n
 import org.kde.kirigami as Kirigami
 
 // HistorySizeWidget: no, fixed size or unlimited scrollback (Enum::HistoryModeEnum).
@@ -84,8 +85,8 @@ ColumnLayout {
 
             objectName: "fixedSizeHistoryButton"
             mode: 1
-            text: i18n("Fi&xed size:")
-            QQC2.ToolTip.text: i18n("Limit the remembered output to a fixed number of lines")
+            text: KI18n.i18n("Fi&xed size:")
+            QQC2.ToolTip.text: KI18n.i18n("Limit the remembered output to a fixed number of lines")
             // Once the spinner is enabled by the new mode.
             onClicked: Qt.callLater(() => {
                 spinner.forceActiveFocus();
@@ -97,23 +98,23 @@ ColumnLayout {
 
             objectName: "historyLineSpinner"
             // KPluralHandlingSpinBox's suffix, for the current value.
-            readonly property string suffix: i18ncp("@label:textbox Unit of scrollback", " line", " lines", value)
+            readonly property string suffix: KI18n.i18ncp("@label:textbox Unit of scrollback", " line", " lines", value)
 
             enabled: fixedButton.checked
             editable: true
             from: 1
             to: 1000000
             value: 1000
-            textFromValue: (value, locale) => Number(value).toLocaleString(locale, "f", 0) + i18ncp("@label:textbox Unit of scrollback", " line", " lines", value)
+            textFromValue: (value, locale) => Number(value).toLocaleString(locale, "f", 0) + KI18n.i18ncp("@label:textbox Unit of scrollback", " line", " lines", value)
             valueFromText: (text, locale) => Number.fromLocaleString(locale, text.replace(/[^\d.,\s-]/g, "").trim())
-            QQC2.ToolTip.text: i18n("Number of lines of output to remember")
+            QQC2.ToolTip.text: KI18n.i18n("Number of lines of output to remember")
             QQC2.ToolTip.visible: hovered
             QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
             onValueModified: root.historySizeChanged(value)
         }
         WarningButton {
             shown: fixedButton.checked
-            message: i18nc("@info:whatsthis", "When using this option, the scrollback data will be saved to RAM. If you choose a huge value, your system may run out of free RAM and cause serious issues with your system.")
+            message: KI18n.i18nc("@info:whatsthis", "When using this option, the scrollback data will be saved to RAM. If you choose a huge value, your system may run out of free RAM and cause serious issues with your system.")
         }
         Item {
             Layout.fillWidth: true
@@ -126,12 +127,12 @@ ColumnLayout {
 
             objectName: "unlimitedHistoryButton"
             mode: 2
-            text: i18nc("Save all lines to the scrollback history", "&Unlimited")
-            QQC2.ToolTip.text: i18n("Remember all output produced by the terminal")
+            text: KI18n.i18nc("Save all lines to the scrollback history", "&Unlimited")
+            QQC2.ToolTip.text: KI18n.i18n("Remember all output produced by the terminal")
         }
         WarningButton {
             shown: unlimitedButton.checked
-            message: xi18nc("@info:tooltip", "When using this option, the scrollback data will be written unencrypted to temporary files. Those temporary files will be deleted automatically when Konsole is closed in a normal manner.<nl/>Use <emphasis>Settings → Configure Konsole → Temporary Files</emphasis> to select the location of the temporary files.")
+            message: KI18n.xi18nc("@info:tooltip", "When using this option, the scrollback data will be written unencrypted to temporary files. Those temporary files will be deleted automatically when Konsole is closed in a normal manner.<nl/>Use <emphasis>Settings → Configure Konsole → Temporary Files</emphasis> to select the location of the temporary files.")
         }
         Item {
             Layout.fillWidth: true
@@ -141,7 +142,7 @@ ColumnLayout {
     ModeButton {
         objectName: "noHistoryButton"
         mode: 0
-        text: i18nc("Do not save any lines to the scrollback history", "&None")
-        QQC2.ToolTip.text: i18n("Do not remember previous output")
+        text: KI18n.i18nc("Do not save any lines to the scrollback history", "&None")
+        QQC2.ToolTip.text: KI18n.i18n("Do not remember previous output")
     }
 }

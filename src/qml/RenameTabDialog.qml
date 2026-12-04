@@ -6,6 +6,7 @@
 import QtQuick
 import QtQuick.Controls as QQC2
 import org.kde.desktop as QQC2
+import org.kde.ki18n
 
 // RenameTabDialog ("Tab Properties"; SessionController::renameSession()).
 DialogWindow {
@@ -20,7 +21,7 @@ DialogWindow {
     // The field focused first: the remote one for a remote session.
     property bool focusRemote: false
 
-    title: i18n("Tab Properties")
+    title: KI18n.i18n("Tab Properties")
     standardButtons: QQC2.DialogButtonBox.Ok | QQC2.DialogButtonBox.Cancel
 
     TabTitleFields {

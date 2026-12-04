@@ -7,6 +7,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import org.kde.desktop as QQC2
+import org.kde.ki18n
 import org.kde.kirigami as Kirigami
 import org.sonicde.terminal
 
@@ -22,8 +23,8 @@ DialogPage {
     readonly property bool bindingsResettable: editor.keyBindings && editor.canResetKeyBindings(selectedBindings)
     readonly property bool bindingsDeletable: editor.keyBindings && editor.isKeyBindingsDeletable(selectedBindings)
 
-    title: i18n("Keyboard")
-    header: i18n("Key bindings")
+    title: KI18n.i18n("Keyboard")
+    header: KI18n.i18n("Key bindings")
     iconName: "input-keyboard"
 
     Connections {
@@ -40,7 +41,7 @@ DialogPage {
         // Wrapped: its one-line width mustn't widen the dialog.
         Layout.preferredWidth: Kirigami.Units.gridUnit * 20
         wrapMode: Text.WordWrap
-        text: i18nc("@info", "Key bindings control how combinations of keystrokes in the terminal window are converted into the stream of characters that is then sent to the current terminal program. For more information on how to customize the key bindings check the Konsole Handbook.")
+        text: KI18n.i18nc("@info", "Key bindings control how combinations of keystrokes in the terminal window are converted into the stream of characters that is then sent to the current terminal program. For more information on how to customize the key bindings check the Konsole Handbook.")
     }
 
     RowLayout {
@@ -122,44 +123,44 @@ DialogPage {
             QQC2.Button {
                 objectName: "newKeyBindingsButton"
                 Layout.fillWidth: true
-                text: i18nc("@action:button Create an alternate key binding", "New...")
+                text: KI18n.i18nc("@action:button Create an alternate key binding", "New...")
                 icon.name: "list-add"
                 onClicked: root.editor.editKeyBindings(root.selectedBindings, true, this)
-                QQC2.ToolTip.text: i18n("Create a new key bindings scheme based upon the selected bindings")
+                QQC2.ToolTip.text: KI18n.i18n("Create a new key bindings scheme based upon the selected bindings")
                 QQC2.ToolTip.visible: hovered
                 QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
             }
             QQC2.Button {
                 objectName: "editKeyBindingsButton"
                 Layout.fillWidth: true
-                text: i18n("Edit...")
+                text: KI18n.i18n("Edit...")
                 icon.name: "document-edit"
                 enabled: keyBindingList.currentIndex >= 0
                 onClicked: root.editor.editKeyBindings(root.selectedBindings, false, this)
-                QQC2.ToolTip.text: i18n("Edit the selected key bindings scheme")
+                QQC2.ToolTip.text: KI18n.i18n("Edit the selected key bindings scheme")
                 QQC2.ToolTip.visible: hovered
                 QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
             }
             QQC2.Button {
                 objectName: "removeKeyBindingsButton"
                 Layout.fillWidth: true
-                text: i18n("Remove")
+                text: KI18n.i18n("Remove")
                 icon.name: "edit-delete"
                 // A scheme that can be reset can't be deleted.
                 enabled: keyBindingList.currentIndex >= 0 && root.bindingsDeletable && !root.bindingsResettable
                 onClicked: root.editor.removeKeyBindings(root.selectedBindings)
-                QQC2.ToolTip.text: i18n("Delete the selected key bindings scheme")
+                QQC2.ToolTip.text: KI18n.i18n("Delete the selected key bindings scheme")
                 QQC2.ToolTip.visible: hovered
                 QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
             }
             QQC2.Button {
                 objectName: "resetKeyBindingsButton"
                 Layout.fillWidth: true
-                text: i18n("Defaults")
+                text: KI18n.i18n("Defaults")
                 icon.name: "edit-undo"
                 enabled: keyBindingList.currentIndex >= 0 && root.bindingsResettable
                 onClicked: root.editor.resetKeyBindings(root.selectedBindings)
-                QQC2.ToolTip.text: i18n("Reset the selected key bindings scheme to its default values")
+                QQC2.ToolTip.text: KI18n.i18n("Reset the selected key bindings scheme to its default values")
                 QQC2.ToolTip.visible: hovered
                 QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
             }

@@ -7,6 +7,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import org.kde.desktop as QQC2
+import org.kde.ki18n
 import org.sonicde.terminal
 
 // RenameTabWidget: the tab title formats with their Insert menus, and the tab colours.
@@ -46,7 +47,7 @@ GridLayout {
 
     MnemonicLabel {
         Layout.alignment: Qt.AlignRight
-        label: i18n("&Tab title format:")
+        label: KI18n.i18n("&Tab title format:")
         buddy: tabTitleEdit
     }
     ClearableTextField {
@@ -54,15 +55,15 @@ GridLayout {
 
         objectName: "tabTitleEdit"
         Layout.fillWidth: true
-        QQC2.ToolTip.text: i18n("Normal tab title format")
+        QQC2.ToolTip.text: KI18n.i18n("Normal tab title format")
         QQC2.ToolTip.visible: hovered
         QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
         onTextChanged: root.tabTitleFormatEdited(text)
     }
     QQC2.Button {
         objectName: "tabTitleFormatButton"
-        text: i18n("Insert")
-        QQC2.ToolTip.text: i18nc("@info:tooltip", "Insert title format")
+        text: KI18n.i18n("Insert")
+        QQC2.ToolTip.text: KI18n.i18nc("@info:tooltip", "Insert title format")
         QQC2.ToolTip.visible: hovered
         QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
         // Session::LocalTabTitle
@@ -71,7 +72,7 @@ GridLayout {
 
     MnemonicLabel {
         Layout.alignment: Qt.AlignRight
-        label: i18n("Remote tab title format:")
+        label: KI18n.i18n("Remote tab title format:")
         buddy: remoteTabTitleEdit
     }
     ClearableTextField {
@@ -79,15 +80,15 @@ GridLayout {
 
         objectName: "remoteTabTitleEdit"
         Layout.fillWidth: true
-        QQC2.ToolTip.text: i18n("Tab title format used when a remote command (e.g. connection to another computer via SSH) is being executed")
+        QQC2.ToolTip.text: KI18n.i18n("Tab title format used when a remote command (e.g. connection to another computer via SSH) is being executed")
         QQC2.ToolTip.visible: hovered
         QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
         onTextChanged: root.remoteTabTitleFormatEdited(text)
     }
     QQC2.Button {
         objectName: "remoteTabTitleFormatButton"
-        text: i18n("Insert")
-        QQC2.ToolTip.text: i18nc("@info:tooltip", "Insert remote title format")
+        text: KI18n.i18n("Insert")
+        QQC2.ToolTip.text: KI18n.i18nc("@info:tooltip", "Insert remote title format")
         QQC2.ToolTip.visible: hovered
         QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
         // Session::RemoteTabTitle
@@ -96,7 +97,7 @@ GridLayout {
 
     MnemonicLabel {
         Layout.alignment: Qt.AlignRight
-        label: i18n("Tab Co&lor:")
+        label: KI18n.i18n("Tab Co&lor:")
         buddy: tabColorCombo
     }
     ColorComboBox {
@@ -110,7 +111,7 @@ GridLayout {
 
     MnemonicLabel {
         Layout.alignment: Qt.AlignRight
-        label: i18n("&Activity Tab Color:")
+        label: KI18n.i18n("&Activity Tab Color:")
         buddy: tabActivityColorCombo
     }
     ColorComboBox {

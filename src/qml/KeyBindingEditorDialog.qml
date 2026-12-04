@@ -7,6 +7,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import org.kde.desktop as QQC2
+import org.kde.ki18n
 import org.kde.kirigami as Kirigami
 import org.sonicde.terminal
 
@@ -50,19 +51,19 @@ DialogWindow {
 
         QQC2.Label {
             Layout.alignment: Qt.AlignRight
-            text: i18n("Description:")
+            text: KI18n.i18n("Description:")
         }
         ClearableTextField {
             objectName: "descriptionEdit"
             Layout.fillWidth: true
-            placeholderText: i18nc("@label:textbox", "Enter descriptive label")
+            placeholderText: KI18n.i18nc("@label:textbox", "Enter descriptive label")
             // Set once: a binding would be written back from its own change.
             Component.onCompleted: text = root.editor.description
             onTextChanged: root.editor.description = text
         }
         QQC2.Label {
             Layout.alignment: Qt.AlignRight
-            text: i18n("Filter:")
+            text: KI18n.i18n("Filter:")
         }
         ClearableTextField {
             id: filterEdit
@@ -99,7 +100,7 @@ DialogWindow {
                 spacing: 0
 
                 Repeater {
-                    model: [i18n("Key Combination"), i18n("Output")]
+                    model: [KI18n.i18n("Key Combination"), KI18n.i18n("Output")]
                     delegate: QQC2.Label {
                         required property string modelData
 
@@ -262,7 +263,7 @@ DialogWindow {
         QQC2.Button {
             objectName: "addEntryButton"
             Layout.fillWidth: true
-            text: i18n("Add")
+            text: KI18n.i18n("Add")
             icon.name: "list-add"
             onClicked: {
                 root.editor.addEntry();
@@ -273,7 +274,7 @@ DialogWindow {
         QQC2.Button {
             objectName: "removeEntryButton"
             Layout.fillWidth: true
-            text: i18n("Remove")
+            text: KI18n.i18n("Remove")
             icon.name: "list-remove"
             onClicked: {
                 root.editor.removeEntries(root.selectedRows);
@@ -292,7 +293,7 @@ DialogWindow {
         id: testArea
 
         Layout.fillWidth: true
-        title: i18nc("Title of the area where you test your keys are properly configured", "Test Area")
+        title: KI18n.i18nc("Title of the area where you test your keys are properly configured", "Test Area")
         padding: 0
         topPadding: label.implicitHeight + spacing
         background: null
@@ -309,7 +310,7 @@ DialogWindow {
 
             QQC2.Label {
                 Layout.alignment: Qt.AlignRight
-                text: i18n("Input:")
+                text: KI18n.i18n("Input:")
             }
             QQC2.TextField {
                 id: testAreaInputEdit
@@ -326,7 +327,7 @@ DialogWindow {
             }
             QQC2.Label {
                 Layout.alignment: Qt.AlignRight
-                text: i18n("Output:")
+                text: KI18n.i18n("Output:")
             }
             QQC2.TextField {
                 id: testAreaOutputEdit

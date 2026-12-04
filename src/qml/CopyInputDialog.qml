@@ -7,6 +7,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import org.kde.desktop as QQC2
+import org.kde.ki18n
 import org.kde.kirigami as Kirigami
 import org.sonicde.terminal
 
@@ -38,14 +39,14 @@ DialogWindow {
         sessionList.currentIndex = row;
     }
 
-    title: i18n("Copy Input")
+    title: KI18n.i18n("Copy Input")
     standardButtons: QQC2.DialogButtonBox.Ok | QQC2.DialogButtonBox.Cancel
 
     RowLayout {
         Layout.fillWidth: true
 
         MnemonicLabel {
-            label: i18n("Filter:")
+            label: KI18n.i18n("Filter:")
             buddy: filterEdit
         }
         ClearableTextField {
@@ -138,12 +139,12 @@ DialogWindow {
 
         QQC2.Button {
             objectName: "selectAllButton"
-            text: i18n("Select All")
+            text: KI18n.i18n("Select All")
             onClicked: root.sessions.setSelectionChecked(root.selectedRows, true)
         }
         QQC2.Button {
             objectName: "deselectAllButton"
-            text: i18n("Deselect All")
+            text: KI18n.i18n("Deselect All")
             onClicked: root.sessions.setSelectionChecked(root.selectedRows, false)
         }
         Item {

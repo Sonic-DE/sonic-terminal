@@ -7,6 +7,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import org.kde.desktop as QQC2
+import org.kde.ki18n
 import org.kde.kirigami as Kirigami
 import org.sonicde.terminal
 
@@ -16,7 +17,7 @@ DialogPage {
 
     required property SettingsEditor settings
 
-    title: i18nc("@title Preferences page name", "Thumbnails")
+    title: KI18n.i18nc("@title Preferences page name", "Thumbnails")
     iconName: "image-jpeg"
 
     component Setting: SettingCheckBox {
@@ -30,18 +31,18 @@ DialogPage {
         Setting {
             Layout.columnSpan: 2
             setting: "EnableThumbnails"
-            text: i18n("Enable thumbnails generation")
+            text: KI18n.i18n("Enable thumbnails generation")
         }
         QQC2.Label {
             Layout.alignment: Qt.AlignRight
-            text: i18n("Size:")
+            text: KI18n.i18n("Size:")
         }
         SettingSpinBox {
             settings: root.settings
             setting: "ThumbnailSize"
             from: 16
             to: 1024
-            suffix: i18n("px")
+            suffix: KI18n.i18n("px")
         }
         QQC2.Label {
             Layout.columnSpan: 2
@@ -49,29 +50,29 @@ DialogPage {
             Layout.preferredWidth: Kirigami.Units.gridUnit * 20
             wrapMode: Text.WordWrap
             textFormat: Text.RichText
-            text: i18n("<html><head/><body><p>To use this feature, enable <span style=\" font-weight:600;\">Mouse-&gt;Miscellaneous-&gt;Underline files</span> in your profile settings.</p></body></html>")
+            text: KI18n.i18n("<html><head/><body><p>To use this feature, enable <span style=\" font-weight:600;\">Mouse-&gt;Miscellaneous-&gt;Underline files</span> in your profile settings.</p></body></html>")
         }
         QQC2.Label {
             Layout.alignment: Qt.AlignRight
-            text: i18n("Activation:")
+            text: KI18n.i18n("Activation:")
         }
         QQC2.Label {
-            text: i18n("Mouse hover plus")
+            text: KI18n.i18n("Mouse hover plus")
         }
         Item {}
         Setting {
             setting: "ThumbnailShift"
-            text: i18n("Shift")
+            text: KI18n.i18n("Shift")
         }
         Item {}
         Setting {
             setting: "ThumbnailAlt"
-            text: i18n("Alt")
+            text: KI18n.i18n("Alt")
         }
         Item {}
         Setting {
             setting: "ThumbnailCtrl"
-            text: i18n("Ctrl")
+            text: KI18n.i18n("Ctrl")
         }
     }
 

@@ -7,6 +7,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import org.kde.desktop as QQC2
+import org.kde.ki18n
 import org.kde.kirigami as Kirigami
 import org.sonicde.terminal
 
@@ -19,7 +20,7 @@ DialogPage {
     readonly property int currentRow: profileList.currentIndex
     readonly property var current: profileList.currentItem
 
-    title: i18nc("@title Preferences page name", "Profiles")
+    title: KI18n.i18nc("@title Preferences page name", "Profiles")
     iconName: "preferences-desktop-theme"
 
     component PageButton: QQC2.Button {
@@ -52,7 +53,7 @@ DialogPage {
                 TextMetrics {
                     id: shortcutTitleMetrics
 
-                    text: i18nc("@title:column Profile keyboard shortcut", "Shortcut")
+                    text: KI18n.i18nc("@title:column Profile keyboard shortcut", "Shortcut")
                 }
 
                 objectName: "profileListView"
@@ -81,7 +82,7 @@ DialogPage {
                         QQC2.Label {
                             Layout.fillWidth: true
                             padding: Kirigami.Units.smallSpacing
-                            text: i18nc("@title:column Profile name", "Name")
+                            text: KI18n.i18nc("@title:column Profile name", "Name")
                         }
                         Kirigami.Separator {
                             Layout.fillHeight: true
@@ -89,7 +90,7 @@ DialogPage {
                         QQC2.Label {
                             Layout.preferredWidth: profileList.shortcutWidth
                             padding: Kirigami.Units.smallSpacing
-                            text: i18nc("@title:column Profile keyboard shortcut", "Shortcut")
+                            text: KI18n.i18nc("@title:column Profile keyboard shortcut", "Shortcut")
                         }
                     }
                     Kirigami.Separator {
@@ -253,34 +254,34 @@ DialogPage {
 
             PageButton {
                 objectName: "newProfileButton"
-                text: i18n("&New...")
+                text: KI18n.i18n("&New...")
                 icon.name: "list-add"
                 onClicked: root.profiles.createProfile(root.currentRow)
-                QQC2.ToolTip.text: i18n("Create a new profile based on the selected profile")
+                QQC2.ToolTip.text: KI18n.i18n("Create a new profile based on the selected profile")
             }
             PageButton {
                 objectName: "editProfileButton"
-                text: i18n("&Edit...")
+                text: KI18n.i18n("&Edit...")
                 icon.name: "document-edit"
                 enabled: root.current !== null && root.current.editable
                 onClicked: root.profiles.editProfile(root.currentRow)
-                QQC2.ToolTip.text: i18n("Edit the selected profile (this button is disabled for read-only profiles)")
+                QQC2.ToolTip.text: KI18n.i18n("Edit the selected profile (this button is disabled for read-only profiles)")
             }
             PageButton {
                 objectName: "deleteProfileButton"
-                text: i18n("&Remove")
+                text: KI18n.i18n("&Remove")
                 icon.name: "edit-delete"
                 enabled: root.current !== null && root.current.deletable && !root.current.isDefault
                 onClicked: root.profiles.deleteProfile(root.currentRow)
-                QQC2.ToolTip.text: i18n("Delete the selected profile")
+                QQC2.ToolTip.text: KI18n.i18n("Delete the selected profile")
             }
             PageButton {
                 objectName: "setAsDefaultButton"
-                text: i18n("&Set as Default")
+                text: KI18n.i18n("&Set as Default")
                 icon.name: "dialog-ok-apply"
                 enabled: root.current !== null && !root.current.isDefault
                 onClicked: root.profiles.setDefault(root.currentRow)
-                QQC2.ToolTip.text: i18n("Set the selected profile as the default for new terminal sessions")
+                QQC2.ToolTip.text: KI18n.i18n("Set the selected profile as the default for new terminal sessions")
             }
         }
     }

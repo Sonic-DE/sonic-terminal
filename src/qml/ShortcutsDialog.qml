@@ -7,6 +7,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import org.kde.desktop as QQC2
+import org.kde.ki18n
 import org.kde.kirigami as Kirigami
 import org.kde.kquickcontrols as KQuickControls
 import org.sonicde.terminal
@@ -42,7 +43,7 @@ DialogWindow {
         textsRevision;
         const texts = editor.columnTexts(column);
         const depths = editor.depths();
-        let width = metrics.advanceWidth(column === 0 ? i18ndc("kxmlgui6", "@title:column", "Action") : i18ndc("kxmlgui6", "@title:column", "Shortcut"));
+        let width = metrics.advanceWidth(column === 0 ? KI18n.i18ndc("kxmlgui6", "@title:column", "Action") : KI18n.i18ndc("kxmlgui6", "@title:column", "Shortcut"));
         for (let row = 0; row < texts.length; ++row) {
             let cell = metrics.advanceWidth(texts[row]);
             if (column === 0) {
@@ -55,7 +56,7 @@ DialogWindow {
         return Math.ceil(width) + 2 * cellPadding + 1;
     }
 
-    title: i18ndc("kxmlgui6", "@title:window", "Configure Keyboard Shortcuts")
+    title: KI18n.i18ndc("kxmlgui6", "@title:window", "Configure Keyboard Shortcuts")
     standardButtons: QQC2.DialogButtonBox.RestoreDefaults | QQC2.DialogButtonBox.Ok | QQC2.DialogButtonBox.Cancel
     width: editor.dialogSize().width
     height: editor.dialogSize().height
@@ -79,7 +80,7 @@ DialogWindow {
     actionButtons: [
         QQC2.Button {
             objectName: "manageSchemesButton"
-            text: i18nd("kxmlgui6", "Manage &Schemes") + (schemesBox.visible ? " <<" : " >>")
+            text: KI18n.i18nd("kxmlgui6", "Manage &Schemes") + (schemesBox.visible ? " <<" : " >>")
             onClicked: schemesBox.visible = !schemesBox.visible
         },
         QQC2.Button {
@@ -111,7 +112,7 @@ DialogWindow {
         Layout.fillWidth: true
         placeholderText: qsTranslate("KTreeWidgetSearchLine", "Search…", "@info:placeholder")
         focus: true
-        QQC2.ToolTip.text: i18nd("kxmlgui6", "Search interactively for shortcut names (e.g. Copy) or combination of keys (e.g. Ctrl+C) by typing them here.")
+        QQC2.ToolTip.text: KI18n.i18nd("kxmlgui6", "Search interactively for shortcut names (e.g. Copy) or combination of keys (e.g. Ctrl+C) by typing them here.")
         QQC2.ToolTip.visible: hovered && QQC2.ToolTip.text.length > 0
         onTextChanged: root.editor.filterText = text
     }
@@ -143,7 +144,7 @@ DialogWindow {
                 Layout.fillWidth: true
 
                 Repeater {
-                    model: [i18ndc("kxmlgui6", "@title:column", "Action"), i18ndc("kxmlgui6", "@title:column", "Shortcut"), i18ndc("kxmlgui6", "@title:column", "Alternate")]
+                    model: [KI18n.i18ndc("kxmlgui6", "@title:column", "Action"), KI18n.i18ndc("kxmlgui6", "@title:column", "Shortcut"), KI18n.i18ndc("kxmlgui6", "@title:column", "Alternate")]
                     delegate: Rectangle {
                         required property int index
                         required property string modelData
@@ -351,7 +352,7 @@ DialogWindow {
 
                                 QQC2.RadioButton {
                                     objectName: "defaultRadio"
-                                    text: i18ndc("kxmlgui6", "@option:radio", "Default:")
+                                    text: KI18n.i18ndc("kxmlgui6", "@option:radio", "Default:")
                                     checked: editorArea.isDefault
                                     onToggled: {
                                         if (checked && !root.editor.setShortcut(entry.index, root.editingColumn, editorArea.defaultSequence, root.contentItem)) {
@@ -360,14 +361,14 @@ DialogWindow {
                                     }
                                 }
                                 QQC2.Label {
-                                    text: editorArea.defaultText.length > 0 ? editorArea.defaultText : i18ndc("kxmlgui6", "No shortcut defined", "None")
+                                    text: editorArea.defaultText.length > 0 ? editorArea.defaultText : KI18n.i18ndc("kxmlgui6", "No shortcut defined", "None")
                                 }
                                 Item {
                                     Layout.fillWidth: true
                                 }
                                 QQC2.RadioButton {
                                     objectName: "customRadio"
-                                    text: i18ndc("kxmlgui6", "@option:radio", "Custom:")
+                                    text: KI18n.i18ndc("kxmlgui6", "@option:radio", "Custom:")
                                     checked: !editorArea.isDefault
                                 }
                                 KQuickControls.KeySequenceItem {
@@ -402,13 +403,13 @@ DialogWindow {
         objectName: "schemesBox"
         Layout.fillWidth: true
         visible: false
-        title: i18ndc("kxmlgui6", "@title:group", "Shortcut Schemes")
+        title: KI18n.i18ndc("kxmlgui6", "@title:group", "Shortcut Schemes")
 
         RowLayout {
             anchors.fill: parent
 
             QQC2.Label {
-                text: i18nd("kxmlgui6", "Current scheme:")
+                text: KI18n.i18nd("kxmlgui6", "Current scheme:")
             }
             QQC2.ComboBox {
                 objectName: "schemesList"
@@ -419,13 +420,13 @@ DialogWindow {
             QQC2.Button {
                 objectName: "newScheme"
                 icon.name: "document-new"
-                text: i18ndc("kxmlgui6", "@action:button", "New…")
+                text: KI18n.i18ndc("kxmlgui6", "@action:button", "New…")
                 onClicked: root.editor.newScheme(root.contentItem)
             }
             QQC2.Button {
                 objectName: "deleteScheme"
                 icon.name: "edit-delete"
-                text: i18ndc("kxmlgui6", "@action:button", "Delete")
+                text: KI18n.i18ndc("kxmlgui6", "@action:button", "Delete")
                 enabled: root.editor.schemes.length >= 1
                 onClicked: root.editor.deleteScheme(root.contentItem)
             }
@@ -434,7 +435,7 @@ DialogWindow {
 
                 objectName: "moreActions"
                 icon.name: "view-more-symbolic"
-                text: i18ndc("kxmlgui6", "@action:button", "More Actions")
+                text: KI18n.i18ndc("kxmlgui6", "@action:button", "More Actions")
                 onClicked: moreMenu.popup(moreActions, 0, moreActions.height)
 
                 QQC2.Menu {
@@ -442,17 +443,17 @@ DialogWindow {
 
                     QQC2.MenuItem {
                         icon.name: "document-save"
-                        text: i18ndc("kxmlgui6", "@action:inmenu", "Save shortcuts to scheme")
+                        text: KI18n.i18ndc("kxmlgui6", "@action:inmenu", "Save shortcuts to scheme")
                         onTriggered: root.editor.saveToScheme(root.contentItem)
                     }
                     QQC2.MenuItem {
                         icon.name: "document-export"
-                        text: i18ndc("kxmlgui6", "@action:inmenu", "Export Scheme…")
+                        text: KI18n.i18ndc("kxmlgui6", "@action:inmenu", "Export Scheme…")
                         onTriggered: root.editor.exportScheme(root.contentItem)
                     }
                     QQC2.MenuItem {
                         icon.name: "document-import"
-                        text: i18ndc("kxmlgui6", "@action:inmenu", "Import Scheme…")
+                        text: KI18n.i18ndc("kxmlgui6", "@action:inmenu", "Import Scheme…")
                         onTriggered: root.editor.importScheme(root.contentItem)
                     }
                 }

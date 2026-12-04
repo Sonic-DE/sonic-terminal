@@ -7,6 +7,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import org.kde.desktop as QQC2
+import org.kde.ki18n
 import org.kde.kirigami as Kirigami
 import org.sonicde.terminal
 
@@ -17,7 +18,7 @@ DialogPage {
 
     required property ProfileEditor editor
 
-    title: i18n("Mouse")
+    title: KI18n.i18n("Mouse")
     iconName: "input-mouse"
 
     component SectionLabel: QQC2.Label {
@@ -41,10 +42,10 @@ DialogPage {
         Layout.fillWidth: true
 
         QQC2.TabButton {
-            text: i18n("Text interaction")
+            text: KI18n.i18n("Text interaction")
         }
         QQC2.TabButton {
-            text: i18nc("Items that do not fit in other categories", "Miscellaneous")
+            text: KI18n.i18nc("Items that do not fit in other categories", "Miscellaneous")
         }
     }
 
@@ -59,9 +60,9 @@ DialogPage {
 
             MnemonicLabel {
                 Layout.alignment: Qt.AlignRight
-                label: i18n("Word characters:")
+                label: KI18n.i18n("Word characters:")
                 buddy: wordCharacterEdit
-                QQC2.ToolTip.text: i18nc("@info:tooltip", "Characters which are considered part of a word when double-clicking to select whole words in the terminal.")
+                QQC2.ToolTip.text: KI18n.i18nc("@info:tooltip", "Characters which are considered part of a word when double-clicking to select whole words in the terminal.")
             }
             QQC2.TextField {
                 id: wordCharacterEdit
@@ -70,7 +71,7 @@ DialogPage {
                 Layout.fillWidth: true
                 text: root.editor.value("WordCharacters")
                 onTextEdited: root.editor.setValue("WordCharacters", text)
-                QQC2.ToolTip.text: i18nc("@info:tooltip", "Characters which are considered part of a word when double-clicking to select whole words in the terminal.")
+                QQC2.ToolTip.text: KI18n.i18nc("@info:tooltip", "Characters which are considered part of a word when double-clicking to select whole words in the terminal.")
                 QQC2.ToolTip.visible: hovered
                 QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
             }
@@ -78,72 +79,72 @@ DialogPage {
             Gap {}
 
             SectionLabel {
-                text: i18n("Triple-click selects:")
+                text: KI18n.i18n("Triple-click selects:")
             }
             Choice {
                 objectName: "tripleClickSelectsTheWholeLine"
                 profileProperty: "TripleClickMode"
                 value: 0
-                text: i18n("&The whole line")
+                text: KI18n.i18n("&The whole line")
             }
             Item {}
             Choice {
                 objectName: "tripleClickSelectsFromMousePosition"
                 profileProperty: "TripleClickMode"
                 value: 1
-                text: i18n("From mouse position to the end of &line")
+                text: KI18n.i18n("From mouse position to the end of &line")
             }
 
             Gap {}
 
             SectionLabel {
-                text: i18n("Middle-click pastes:")
+                text: KI18n.i18n("Middle-click pastes:")
             }
             Choice {
                 objectName: "pasteFromClipboardButton"
                 profileProperty: "MiddleClickPasteMode"
                 value: 1
-                text: i18n("From clipboard")
+                text: KI18n.i18n("From clipboard")
             }
             Item {}
             Choice {
                 objectName: "pasteFromX11SelectionButton"
                 profileProperty: "MiddleClickPasteMode"
                 value: 0
-                text: i18n("From selection")
+                text: KI18n.i18n("From selection")
             }
 
             Gap {}
 
             SectionLabel {
-                text: i18n("Copy options:")
+                text: KI18n.i18n("Copy options:")
             }
             Setting {
                 objectName: "copyTextToClipboardButton"
                 profileProperty: "AutoCopySelectedText"
-                text: i18n("Copy on select")
-                toolTip: i18n("Automatically copy selected text into clipboard")
+                text: KI18n.i18n("Copy on select")
+                toolTip: KI18n.i18n("Automatically copy selected text into clipboard")
             }
             Item {}
             Setting {
                 objectName: "copyTextAsHTMLButton"
                 profileProperty: "CopyTextAsHTML"
-                text: i18n("Copy text as HTML")
-                toolTip: i18n("Copy text as HTML (including formatting, font faces, colors... etc)")
+                text: KI18n.i18n("Copy text as HTML")
+                toolTip: KI18n.i18n("Copy text as HTML (including formatting, font faces, colors... etc)")
             }
             Item {}
             Setting {
                 objectName: "trimLeadingSpacesButton"
                 profileProperty: "TrimLeadingSpacesInSelectedText"
-                text: i18n("Trim leading spaces")
-                toolTip: i18n("Trim leading spaces in selected text, useful in some instances")
+                text: KI18n.i18n("Trim leading spaces")
+                toolTip: KI18n.i18n("Trim leading spaces in selected text, useful in some instances")
             }
             Item {}
             Setting {
                 objectName: "trimTrailingSpacesButton"
                 profileProperty: "TrimTrailingSpacesInSelectedText"
-                text: i18n("Trim trailing spaces")
-                toolTip: i18n("Trim trailing spaces in selected text, useful in some instances")
+                text: KI18n.i18n("Trim trailing spaces")
+                toolTip: KI18n.i18n("Trim trailing spaces in selected text, useful in some instances")
             }
 
             Item {
@@ -159,22 +160,22 @@ DialogPage {
 
                 objectName: "underlineLinksButton"
                 profileProperty: "UnderlineLinksEnabled"
-                text: i18n("Underline links")
-                toolTip: i18n("Text recognized as a link or an email address will be underlined when hovered by the mouse pointer.")
+                text: KI18n.i18n("Underline links")
+                toolTip: KI18n.i18n("Text recognized as a link or an email address will be underlined when hovered by the mouse pointer.")
             }
             Setting {
                 id: underlineFilesButton
 
                 objectName: "underlineFilesButton"
                 profileProperty: "UnderlineFilesEnabled"
-                text: i18n("Underline files")
-                toolTip: i18n("Text recognized as a file will be underlined when hovered by the mouse pointer.")
+                text: KI18n.i18n("Underline files")
+                toolTip: KI18n.i18n("Text recognized as a file will be underlined when hovered by the mouse pointer.")
             }
             RowLayout {
                 MnemonicLabel {
-                    label: i18n("Text Editor Command: ")
+                    label: KI18n.i18n("Text Editor Command: ")
                     buddy: textEditorCombo
-                    QQC2.ToolTip.text: i18nc("@info:tooltip", "Text editor to use when opening text file URLs at a given line/column.")
+                    QQC2.ToolTip.text: KI18n.i18nc("@info:tooltip", "Text editor to use when opening text file URLs at a given line/column.")
                 }
                 QQC2.ComboBox {
                     id: textEditorCombo
@@ -185,7 +186,7 @@ DialogPage {
                     textRole: "text"
                     Component.onCompleted: currentIndex = root.editor.value("TextEditorCmd")
                     onActivated: index => root.editor.setValue("TextEditorCmd", index)
-                    QQC2.ToolTip.text: i18nc("@info:tooltip", "Text editor to use when opening text file URLs at a given line/column.")
+                    QQC2.ToolTip.text: KI18n.i18nc("@info:tooltip", "Text editor to use when opening text file URLs at a given line/column.")
                     QQC2.ToolTip.visible: hovered
                     QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
 
@@ -205,7 +206,7 @@ DialogPage {
                     id: textEditorCustomBtn
 
                     objectName: "textEditorCustomBtn"
-                    text: i18n("Edit...")
+                    text: KI18n.i18n("Edit...")
                     icon.name: "document-edit"
                     // Enum::CustomTextEditor
                     enabled: textEditorCombo.currentIndex === 6
@@ -219,8 +220,8 @@ DialogPage {
                 objectName: "openLinksByDirectClickButton"
                 profileProperty: "OpenLinksByDirectClickEnabled"
                 enabled: underlineLinksButton.checked || underlineFilesButton.checked
-                text: i18n("Open files/links by direct click")
-                toolTip: i18n("Text recognized as a file, link or an email address can be opened by direct mouse click.")
+                text: KI18n.i18n("Open files/links by direct click")
+                toolTip: KI18n.i18n("Text recognized as a file, link or an email address can be opened by direct mouse click.")
             }
 
             Setting {
@@ -228,7 +229,7 @@ DialogPage {
 
                 objectName: "allowLinkEscapeSequenceButton"
                 profileProperty: "AllowEscapedLinks"
-                text: i18n("Allow escape sequences for links")
+                text: KI18n.i18n("Allow escape sequences for links")
             }
             QQC2.Label {
                 objectName: "allowLinkEscapeSequenceButtonWarning"
@@ -236,11 +237,11 @@ DialogPage {
                 // Wrapped: its one-line width mustn't widen the dialog.
                 Layout.preferredWidth: Kirigami.Units.gridUnit * 20
                 wrapMode: Text.WordWrap
-                text: i18n("<b>WARNING</b>: This has security implications as it allows malicious URLs to be shown as another URL or hidden.<br>Make sure you understand the implications before turning this on.")
+                text: KI18n.i18n("<b>WARNING</b>: This has security implications as it allows malicious URLs to be shown as another URL or hidden.<br>Make sure you understand the implications before turning this on.")
             }
             RowLayout {
                 QQC2.Label {
-                    text: i18n("Allowed link formats: ")
+                    text: KI18n.i18n("Allowed link formats: ")
                 }
                 QQC2.TextField {
                     objectName: "linkEscapeSequenceTexts"
@@ -251,7 +252,7 @@ DialogPage {
                         regularExpression: /(([a-z]*:\/\/;)*([A-Za-z*]:\/\/))/
                     }
                     onTextEdited: root.editor.setValue("EscapedLinksSchema", text)
-                    QQC2.ToolTip.text: i18n("The formats of possible links, like http://, https:// and file://")
+                    QQC2.ToolTip.text: KI18n.i18n("The formats of possible links, like http://, https:// and file://")
                     QQC2.ToolTip.visible: hovered
                     QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
                 }
@@ -260,32 +261,32 @@ DialogPage {
             Setting {
                 objectName: "ctrlRequiredForDragButton"
                 profileProperty: "CtrlRequiredForDrag"
-                text: i18n("Require Ctrl key for drag && drop")
-                toolTip: i18n("Selected text will require control key plus click to drag.")
+                text: KI18n.i18n("Require Ctrl key for drag && drop")
+                toolTip: KI18n.i18n("Selected text will require control key plus click to drag.")
             }
             Setting {
                 objectName: "enableAlternateScrollingButton"
                 profileProperty: "AlternateScrolling"
-                text: i18n("Enable Alternate Screen buffer scrolling")
-                toolTip: i18n("Mouse scroll wheel will emulate up/down key presses in programs that use the Alternate Screen buffer (e.g. less)")
+                text: KI18n.i18n("Enable Alternate Screen buffer scrolling")
+                toolTip: KI18n.i18n("Mouse scroll wheel will emulate up/down key presses in programs that use the Alternate Screen buffer (e.g. less)")
             }
             Setting {
                 objectName: "dropUrlsAsText"
                 profileProperty: "DropUrlsAsText"
-                text: i18n("Disable drag && drop menu for files && URLs")
-                toolTip: i18n("Always paste dropped files and URLs as text without offering move, copy and link actions.")
+                text: KI18n.i18n("Disable drag && drop menu for files && URLs")
+                toolTip: KI18n.i18n("Always paste dropped files and URLs as text without offering move, copy and link actions.")
             }
             Setting {
                 objectName: "enableMouseWheelZoomButton"
                 profileProperty: "MouseWheelZoomEnabled"
-                text: i18n("Allow Ctrl+scrollwheel to zoom text size")
-                toolTip: i18n("Pressing Ctrl+scrollwheel will increase/decrease the text size.")
+                text: KI18n.i18n("Allow Ctrl+scrollwheel to zoom text size")
+                toolTip: KI18n.i18n("Pressing Ctrl+scrollwheel will increase/decrease the text size.")
             }
             Setting {
                 objectName: "allowColorFilters"
                 profileProperty: "ColorFilterEnabled"
-                text: i18n("Preview Colors on hover")
-                toolTip: i18n("When positioning the mouse over a hexadecimal color it will be displayed in a frame next to the mouse pointer")
+                text: KI18n.i18n("Preview Colors on hover")
+                toolTip: KI18n.i18n("When positioning the mouse over a hexadecimal color it will be displayed in a frame next to the mouse pointer")
             }
             Item {
                 Layout.fillHeight: true
@@ -293,8 +294,8 @@ DialogPage {
             Setting {
                 objectName: "allowMouseTrackingButton"
                 profileProperty: "AllowMouseTracking"
-                text: i18n("Allow terminal applications to handle clicks and drags")
-                toolTip: i18n("Some terminal applications have mouse support, this allows them to get it by default. It can be toggled on/off while running as well.")
+                text: KI18n.i18n("Allow terminal applications to handle clicks and drags")
+                toolTip: KI18n.i18n("Some terminal applications have mouse support, this allows them to get it by default. It can be toggled on/off while running as well.")
             }
         }
     }

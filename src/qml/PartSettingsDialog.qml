@@ -6,6 +6,7 @@
 import QtQuick
 import QtQuick.Controls as QQC2
 import org.kde.desktop as QQC2
+import org.kde.ki18n
 import org.sonicde.terminal
 
 // The KPart's settings dialog (a KConfigDialog with the Tabbed face): Profiles and Part
@@ -15,7 +16,7 @@ TabbedPageDialog {
 
     required property ProfileListModel profiles
 
-    title: i18nc("@title:window", "Configure")
+    title: KI18n.i18nc("@title:window", "Configure")
     standardButtons: QQC2.DialogButtonBox.RestoreDefaults | QQC2.DialogButtonBox.Ok | QQC2.DialogButtonBox.Apply | QQC2.DialogButtonBox.Cancel | QQC2.DialogButtonBox.Help
 
     Component.onCompleted: {
@@ -26,7 +27,7 @@ TabbedPageDialog {
 
     ConfigureProfilesPage {
         profiles: root.profiles
-        title: i18nc("@title Preferences page name", "Profiles")
+        title: KI18n.i18nc("@title Preferences page name", "Profiles")
         iconName: "configure"
     }
     PartInfoPage {}

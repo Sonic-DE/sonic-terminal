@@ -7,6 +7,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import org.kde.desktop as QQC2
+import org.kde.ki18n
 import org.kde.kirigami as Kirigami
 import org.sonicde.terminal
 
@@ -16,7 +17,7 @@ DialogPage {
 
     required property ProfileEditor editor
 
-    title: i18n("Scrolling")
+    title: KI18n.i18n("Scrolling")
     iconName: "preferences-scroll"
 
     component SectionLabel: QQC2.Label {
@@ -40,7 +41,7 @@ DialogPage {
 
         SectionLabel {
             Layout.alignment: Qt.AlignRight | Qt.AlignTop
-            text: i18n("Scrollback:")
+            text: KI18n.i18n("Scrollback:")
         }
         HistorySizeFields {
             id: historySizeWidget
@@ -56,74 +57,74 @@ DialogPage {
         Gap {}
 
         SectionLabel {
-            text: i18n("Scroll Page Up/Down:")
+            text: KI18n.i18n("Scroll Page Up/Down:")
         }
         Choice {
             objectName: "scrollHalfPage"
             profileProperty: "ScrollFullPage"
             value: 0
-            text: i18n("Half screen heigh&t")
-            toolTip: i18n("Scroll the page the half height of window")
+            text: KI18n.i18n("Half screen heigh&t")
+            toolTip: KI18n.i18n("Scroll the page the half height of window")
         }
         Item {}
         Choice {
             objectName: "scrollFullPage"
             profileProperty: "ScrollFullPage"
             value: 1
-            text: i18n("F&ull screen height")
-            toolTip: i18n("Scroll the page the full height of window")
+            text: KI18n.i18n("F&ull screen height")
+            toolTip: KI18n.i18n("Scroll the page the full height of window")
         }
 
         Gap {}
 
         SectionLabel {
-            text: i18n("Scrollbar position:")
+            text: KI18n.i18n("Scrollbar position:")
         }
         Choice {
             objectName: "scrollBarRightButton"
             profileProperty: "ScrollBarPosition"
             value: 1
-            text: i18nc("@option:radio Show scrollbar on the right side", "Ri&ght side")
-            toolTip: i18n("Show the scroll bar on the right side of the terminal window")
+            text: KI18n.i18nc("@option:radio Show scrollbar on the right side", "Ri&ght side")
+            toolTip: KI18n.i18n("Show the scroll bar on the right side of the terminal window")
         }
         Item {}
         Choice {
             objectName: "scrollBarLeftButton"
             profileProperty: "ScrollBarPosition"
             value: 0
-            text: i18nc("@option:radio Show scrollbar on the left side", "&Left side")
-            toolTip: i18n("Show the scroll bar on the left side of the terminal window")
+            text: KI18n.i18nc("@option:radio Show scrollbar on the left side", "&Left side")
+            toolTip: KI18n.i18n("Show the scroll bar on the left side of the terminal window")
         }
         Item {}
         Choice {
             objectName: "scrollBarHiddenButton"
             profileProperty: "ScrollBarPosition"
             value: 2
-            text: i18nc("@option:radio Hide the scroll bar", "Hidden")
+            text: KI18n.i18nc("@option:radio Hide the scroll bar", "Hidden")
         }
 
         Gap {}
 
         SectionLabel {
-            text: i18n("Highlighting:")
+            text: KI18n.i18n("Highlighting:")
         }
         Setting {
             objectName: "highlightScrolledLinesButton"
             profileProperty: "HighlightScrolledLines"
-            text: i18n("Highlight the lines coming into view")
+            text: KI18n.i18n("Highlight the lines coming into view")
         }
 
         SectionLabel {
-            text: i18n("Reflow Lines:")
+            text: KI18n.i18n("Reflow Lines:")
         }
         Setting {
             objectName: "reflowLinesButton"
             profileProperty: "ReflowLines"
-            text: i18n("Reflow lines when terminal resizes")
+            text: KI18n.i18n("Reflow lines when terminal resizes")
         }
 
         SectionLabel {
-            text: i18n("Color of scrollbar markers:")
+            text: KI18n.i18n("Color of scrollbar markers:")
         }
         ColorButton {
             objectName: "markerColorButton"
@@ -133,7 +134,7 @@ DialogPage {
         }
 
         SectionLabel {
-            text: i18n("Size of each marker (as a percentage of scrollbar length):")
+            text: KI18n.i18n("Size of each marker (as a percentage of scrollbar length):")
         }
         // QDoubleSpinBox with one decimal: the value in tenths.
         QQC2.SpinBox {
@@ -141,7 +142,7 @@ DialogPage {
 
             readonly property real realFrom: 0
             readonly property real realTo: 100
-            readonly property string suffix: i18n(" %")
+            readonly property string suffix: KI18n.i18n(" %")
 
             objectName: "markerSizeWidget"
             Layout.fillWidth: true
@@ -160,7 +161,7 @@ DialogPage {
         }
 
         SectionLabel {
-            text: i18n("Color of scrollbar search highlighting lines:")
+            text: KI18n.i18n("Color of scrollbar search highlighting lines:")
         }
         ColorButton {
             objectName: "searchHighligheterColorButton"
@@ -170,7 +171,7 @@ DialogPage {
         }
 
         SectionLabel {
-            text: i18n("Search highlighting line opacity:")
+            text: KI18n.i18n("Search highlighting line opacity:")
         }
         QQC2.Slider {
             objectName: "labelSearchHighlighterOpacitySlider"

@@ -7,6 +7,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import org.kde.desktop as QQC2
+import org.kde.ki18n
 import org.kde.kirigami as Kirigami
 import org.sonicde.terminal
 
@@ -77,7 +78,7 @@ DialogWindow {
         dialog.show();
     }
 
-    title: i18ndc("kxmlgui6", "@title:window", "Configure Toolbars")
+    title: KI18n.i18ndc("kxmlgui6", "@title:window", "Configure Toolbars")
     standardButtons: QQC2.DialogButtonBox.RestoreDefaults | QQC2.DialogButtonBox.Ok | QQC2.DialogButtonBox.Apply | QQC2.DialogButtonBox.Cancel
     acceptCheck: () => {
         if (!root.accepting) {
@@ -163,7 +164,7 @@ DialogWindow {
 
             objectName: list.isCurrentList ? "currentFilter" : "availableFilter"
             Layout.fillWidth: true
-            placeholderText: i18nd("kxmlgui6", "Filter")
+            placeholderText: KI18n.i18nd("kxmlgui6", "Filter")
             onTextChanged: filterTimer.restart()
 
             Timer {
@@ -304,7 +305,7 @@ DialogWindow {
         // The toolbar, chosen only when there is more than one.
         MnemonicLabel {
             visible: toolBarCombo.visible
-            label: i18nd("kxmlgui6", "&Toolbar:")
+            label: KI18n.i18nd("kxmlgui6", "&Toolbar:")
             buddy: toolBarCombo
         }
         QQC2.ComboBox {
@@ -330,7 +331,7 @@ DialogWindow {
                 id: availableList
 
                 model: root.editor.availableActions
-                label: i18nd("kxmlgui6", "A&vailable actions:")
+                label: KI18n.i18nd("kxmlgui6", "A&vailable actions:")
                 isCurrentList: false
                 onActivated: root.insertSelected()
             }
@@ -408,7 +409,7 @@ DialogWindow {
                     id: currentList
 
                     model: root.editor.currentActions
-                    label: i18nd("kxmlgui6", "Curr&ent actions:")
+                    label: KI18n.i18nd("kxmlgui6", "Curr&ent actions:")
                     isCurrentList: true
                     onActivated: root.editor.removeAction(view.currentIndex)
                 }
@@ -419,7 +420,7 @@ DialogWindow {
 
                     QQC2.Button {
                         objectName: "changeIconButton"
-                        text: i18ndc("kxmlgui6", "@action:button", "Change &Icon…")
+                        text: KI18n.i18ndc("kxmlgui6", "@action:button", "Change &Icon…")
                         icon.name: "preferences-desktop-icons"
                         enabled: parent.actionSelected
                         onClicked: root.editor.setActionIcon(currentList.view.currentIndex, DialogHelpers.chooseToolBarIcon(root.contentItem))
@@ -429,7 +430,7 @@ DialogWindow {
                     }
                     QQC2.Button {
                         objectName: "changeTextButton"
-                        text: i18ndc("kxmlgui6", "@action:button", "Change Te&xt…")
+                        text: KI18n.i18ndc("kxmlgui6", "@action:button", "Change Te&xt…")
                         icon.name: "edit-rename"
                         enabled: parent.actionSelected
                         onClicked: root.changeText()

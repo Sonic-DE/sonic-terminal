@@ -7,6 +7,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import org.kde.desktop as QQC2
+import org.kde.ki18n
 import org.kde.kirigami as Kirigami
 import org.sonicde.terminal
 
@@ -43,7 +44,7 @@ DialogWindow {
         Layout.fillWidth: true
 
         RowLabel {
-            text: i18n("Description:")
+            text: KI18n.i18n("Description:")
         }
         ClearableTextField {
             objectName: "descriptionEdit"
@@ -86,10 +87,10 @@ DialogWindow {
             GridLayout {
                 id: table
 
-                readonly property var headers: [i18nc("@label:listbox Column header text for color names", "Name"),
-                    i18nc("@label:listbox Column header text for the actual colors", "Color"),
-                    i18nc("@label:listbox Column header text for the actual intense colors", "Intense color"),
-                    i18nc("@label:listbox Column header text for the actual faint colors", "Faint color")]
+                readonly property var headers: [KI18n.i18nc("@label:listbox Column header text for color names", "Name"),
+                    KI18n.i18nc("@label:listbox Column header text for the actual colors", "Color"),
+                    KI18n.i18nc("@label:listbox Column header text for the actual intense colors", "Intense color"),
+                    KI18n.i18nc("@label:listbox Column header text for the actual faint colors", "Faint color")]
                 // The three colour columns share one width, the widest header's, and grow equally.
                 readonly property real colorColumnWidth: Math.ceil(Math.max(...headers.slice(1).map(text => headerMetrics.advanceWidth(text))))
                     + 2 * Kirigami.Units.smallSpacing
@@ -158,9 +159,9 @@ DialogWindow {
                             hoverEnabled: true
                             onClicked: cell.choose()
                         }
-                        QQC2.ToolTip.text: [i18nc("@info:tooltip", "Click to choose color"),
-                            i18nc("@info:tooltip", "Click to choose intense color"),
-                            i18nc("@info:tooltip", "Click to choose Faint color")][column]
+                        QQC2.ToolTip.text: [KI18n.i18nc("@info:tooltip", "Click to choose color"),
+                            KI18n.i18nc("@info:tooltip", "Click to choose intense color"),
+                            KI18n.i18nc("@info:tooltip", "Click to choose Faint color")][column]
                         QQC2.ToolTip.visible: cellMouse.containsMouse
                         QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
                     }
@@ -184,16 +185,16 @@ DialogWindow {
 
     QQC2.CheckBox {
         objectName: "randomizedBackgroundCheck"
-        text: i18n("Randomly adjust colors for each session")
+        text: KI18n.i18n("Randomly adjust colors for each session")
         checked: root.editor.randomizedBackground
         onToggled: root.editor.randomizedBackground = checked
-        QQC2.ToolTip.text: i18n("Hue and saturation values of default foreground and background colors are randomized by default. Some color schemes might use different randomization settings.\nTo see any effect, set colors with saturation value greater than 0.")
+        QQC2.ToolTip.text: KI18n.i18n("Hue and saturation values of default foreground and background colors are randomized by default. Some color schemes might use different randomization settings.\nTo see any effect, set colors with saturation value greater than 0.")
         QQC2.ToolTip.visible: hovered
         QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
     }
     QQC2.CheckBox {
         objectName: "blurCheckBox"
-        text: i18n("Blur background")
+        text: KI18n.i18n("Blur background")
         checked: root.editor.blur
         onToggled: root.editor.blur = checked
     }
@@ -204,7 +205,7 @@ DialogWindow {
         Layout.fillWidth: true
 
         RowLabel {
-            text: i18n("Background color transparency:")
+            text: KI18n.i18n("Background color transparency:")
         }
         QQC2.Slider {
             id: transparencySlider
@@ -229,7 +230,7 @@ DialogWindow {
         Layout.fillWidth: true
 
         RowLabel {
-            text: i18n("Wallpaper transparency:")
+            text: KI18n.i18n("Wallpaper transparency:")
         }
         QQC2.Slider {
             id: wallpaperTransparencySlider
@@ -254,7 +255,7 @@ DialogWindow {
         Layout.fillWidth: true
 
         QQC2.Label {
-            text: i18n("Background image:")
+            text: KI18n.i18n("Background image:")
         }
         ClearableTextField {
             id: wallpaperPath
@@ -272,7 +273,7 @@ DialogWindow {
             }
             Component.onCompleted: text = root.editor.wallpaperPath
             onTextChanged: root.editor.wallpaperPath = text
-            QQC2.ToolTip.text: i18n("Edit the path of the background image")
+            QQC2.ToolTip.text: KI18n.i18n("Edit the path of the background image")
             QQC2.ToolTip.visible: hovered
             QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
         }
@@ -280,14 +281,14 @@ DialogWindow {
             id: wallpaperSelectButton
 
             objectName: "wallpaperSelectButton"
-            text: i18n("...")
+            text: KI18n.i18n("...")
             icon.name: "image-x-generic"
             display: QQC2.AbstractButton.IconOnly
             onClicked: {
                 root.editor.chooseWallpaper(wallpaperSelectButton);
                 wallpaperPath.text = root.editor.wallpaperPath;
             }
-            QQC2.ToolTip.text: i18n("Choose the background image")
+            QQC2.ToolTip.text: KI18n.i18n("Choose the background image")
             QQC2.ToolTip.visible: hovered
             QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
         }
@@ -298,13 +299,13 @@ DialogWindow {
 
         QQC2.Label {
             Layout.fillWidth: true
-            text: i18n("Wallpaper scaling:")
+            text: KI18n.i18n("Wallpaper scaling:")
         }
         QQC2.ComboBox {
             objectName: "wallpaperScalingType"
             Layout.fillWidth: true
             enabled: root.editor.wallpaperEnabled
-            model: [i18n("Tile"), i18n("Stretch"), i18n("Crop"), i18n("Adapt"), i18n("NoScaling")]
+            model: [KI18n.i18n("Tile"), KI18n.i18n("Stretch"), KI18n.i18n("Crop"), KI18n.i18n("Adapt"), KI18n.i18n("NoScaling")]
             currentIndex: root.editor.wallpaperScaling
             onActivated: index => root.editor.wallpaperScaling = index
         }
@@ -315,13 +316,13 @@ DialogWindow {
 
         QQC2.Label {
             Layout.fillWidth: true
-            text: i18n("Wallpaper flip:")
+            text: KI18n.i18n("Wallpaper flip:")
         }
         QQC2.ComboBox {
             objectName: "wallpaperFlipType"
             Layout.fillWidth: true
             enabled: root.editor.wallpaperEnabled
-            model: [i18n("NoFlip"), i18n("Horizontal"), i18n("Vertical"), i18n("Both")]
+            model: [KI18n.i18n("NoFlip"), KI18n.i18n("Horizontal"), KI18n.i18n("Vertical"), KI18n.i18n("Both")]
             currentIndex: root.editor.wallpaperFlip
             onActivated: index => root.editor.wallpaperFlip = index
         }
@@ -331,7 +332,7 @@ DialogWindow {
         Layout.fillWidth: true
 
         QQC2.Label {
-            text: i18n("Horizontal Anchor:")
+            text: KI18n.i18n("Horizontal Anchor:")
         }
         QQC2.Slider {
             id: horizontalAnchorSlider
@@ -356,7 +357,7 @@ DialogWindow {
         Layout.fillWidth: true
 
         QQC2.Label {
-            text: i18n("Vertical Anchor:")
+            text: KI18n.i18n("Vertical Anchor:")
         }
         QQC2.Slider {
             id: verticalAnchorSlider
@@ -383,7 +384,7 @@ DialogWindow {
         // Wrapped: its one-line width mustn't widen the dialog.
         Layout.preferredWidth: Kirigami.Units.gridUnit * 20
         type: Kirigami.MessageType.Warning
-        text: i18nc("@info:status", "The background transparency setting will not be used because your desktop does not appear to support transparent windows.")
+        text: KI18n.i18nc("@info:status", "The background transparency setting will not be used because your desktop does not appear to support transparent windows.")
         visible: !root.editor.supportsTransparency
     }
 }

@@ -7,6 +7,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import org.kde.desktop as QQC2
+import org.kde.ki18n
 import org.kde.kirigami as Kirigami
 import org.sonicde.terminal
 
@@ -45,7 +46,7 @@ QQC2.ComboBox {
         return index === 0 ? customColor : colors[index - 1];
     }
 
-    model: [qsTranslate("KColorCombo", "Custom…", "@item:inlistbox Custom color"), i18nc("@label:listbox No color selected", "None")]
+    model: [qsTranslate("KColorCombo", "Custom…", "@item:inlistbox Custom color"), KI18n.i18nc("@label:listbox No color selected", "None")]
         .concat(DialogHelpers.standardColors().map(() => ""))
     currentIndex: 1
 

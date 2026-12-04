@@ -7,6 +7,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import org.kde.desktop as QQC2
+import org.kde.ki18n
 import org.kde.kirigami as Kirigami
 import org.sonicde.terminal
 
@@ -28,7 +29,7 @@ DialogPage {
         }
     }
 
-    title: i18nc("@title Preferences page name", "Temporary Files")
+    title: KI18n.i18nc("@title Preferences page name", "Temporary Files")
     iconName: "folder-temp"
     Component.onCompleted: sync()
 
@@ -63,18 +64,18 @@ DialogPage {
 
         QQC2.Label {
             Layout.alignment: Qt.AlignRight
-            text: i18n("Scrollback file location:")
+            text: KI18n.i18n("Scrollback file location:")
         }
         Location {
             Layout.columnSpan: 2
             setting: "scrollbackUseSystemLocation"
-            text: i18nc("@option:radio File location; <filename>%1</filename>: path to directory placeholder", "System temporary directory (%1)", DialogHelpers.temporaryDirectory())
+            text: KI18n.i18nc("@option:radio File location; <filename>%1</filename>: path to directory placeholder", "System temporary directory (%1)", DialogHelpers.temporaryDirectory())
         }
         Item {}
         Location {
             Layout.columnSpan: 2
             setting: "scrollbackUseCacheLocation"
-            text: i18nc("@option:radio File location; <filename>%1</filename>: path to directory placeholder", "User cache directory (%1)", DialogHelpers.cacheDirectory())
+            text: KI18n.i18nc("@option:radio File location; <filename>%1</filename>: path to directory placeholder", "User cache directory (%1)", DialogHelpers.cacheDirectory())
         }
         Item {}
         Location {
@@ -82,7 +83,7 @@ DialogPage {
 
             Layout.columnSpan: 2
             setting: "scrollbackUseSpecifiedLocation"
-            text: i18nc("@option:radio Custom (file location); followed by text entry field", "Custom:")
+            text: KI18n.i18nc("@option:radio Custom (file location); followed by text entry field", "Custom:")
         }
         Item {}
         Item {
@@ -111,7 +112,7 @@ DialogPage {
                         root.settings.setValue(directoryEdit.setting, path);
                     }
                 }
-                QQC2.ToolTip.text: i18nd("kio6", "Open file dialog")
+                QQC2.ToolTip.text: KI18n.i18nd("kio6", "Open file dialog")
                 QQC2.ToolTip.visible: hovered
                 QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
             }

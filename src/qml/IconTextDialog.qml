@@ -7,6 +7,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import org.kde.desktop as QQC2
+import org.kde.ki18n
 import org.kde.kirigami as Kirigami
 
 // Configure Toolbars' Change Text (IconTextEditDialog): an action's icon text, never empty,
@@ -17,7 +18,7 @@ DialogWindow {
     property alias iconText: textField.text
     property alias textAlongsideIconHidden: hiddenCheck.checked
 
-    title: i18ndc("kxmlgui6", "@title:window", "Change Text")
+    title: KI18n.i18ndc("kxmlgui6", "@title:window", "Change Text")
     modality: Qt.ApplicationModal
     standardButtons: QQC2.DialogButtonBox.Ok | QQC2.DialogButtonBox.Cancel
     Component.onCompleted: {
@@ -33,7 +34,7 @@ DialogWindow {
         columns: 2
 
         MnemonicLabel {
-            label: i18nd("kxmlgui6", "Icon te&xt:")
+            label: KI18n.i18nd("kxmlgui6", "Icon te&xt:")
             buddy: textField
         }
         ClearableTextField {
@@ -47,7 +48,7 @@ DialogWindow {
             id: hiddenCheck
 
             objectName: "hiddenCheck"
-            text: i18ndc("kxmlgui6", "@option:check", "&Hide text when toolbar shows text alongside icons")
+            text: KI18n.i18ndc("kxmlgui6", "@option:check", "&Hide text when toolbar shows text alongside icons")
         }
     }
 }

@@ -7,6 +7,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import org.kde.desktop as QQC2
+import org.kde.ki18n
 import org.kde.kirigami as Kirigami
 import org.sonicde.terminal
 
@@ -18,7 +19,7 @@ DialogPage {
     // The progress check box needs D-Bus (HAVE_DBUS).
     property bool hasDBus: true
 
-    title: i18nc("@title Preferences page name", "General")
+    title: KI18n.i18nc("@title Preferences page name", "General")
     iconName: "utilities-terminal"
 
     component SectionLabel: QQC2.Label {
@@ -33,55 +34,55 @@ DialogPage {
         columns: 2
 
         SectionLabel {
-            text: i18n("Process and window:")
+            text: KI18n.i18n("Process and window:")
         }
         Setting {
             setting: "RememberWindowSize"
-            text: i18n("Remember window size")
-            toolTip: i18n("If enabled, profile settings will be ignored")
+            text: KI18n.i18n("Remember window size")
+            toolTip: KI18n.i18n("If enabled, profile settings will be ignored")
         }
         Item {}
         Setting {
             setting: "UseSingleInstance"
-            text: i18n("Run all Konsole windows in a single process")
-            toolTip: i18n("When launching Konsole re-use existing process if possible")
+            text: KI18n.i18n("Run all Konsole windows in a single process")
+            toolTip: KI18n.i18n("When launching Konsole re-use existing process if possible")
         }
         Item {}
         Setting {
             setting: "AllowMenuAccelerators"
-            text: i18n("Enable menu accelerators")
+            text: KI18n.i18n("Enable menu accelerators")
         }
         Item {}
         Setting {
             setting: "ShowWindowTitleOnTitleBar"
-            text: i18n("Show window title on the titlebar")
+            text: KI18n.i18n("Show window title on the titlebar")
         }
         Item {}
         Setting {
             setting: "RemoveWindowTitleBarAndFrame"
-            text: i18n("Remove window titlebar and frame")
+            text: KI18n.i18n("Remove window titlebar and frame")
         }
         Item {}
         Setting {
             setting: "FocusFollowsMouse"
-            text: i18n("Focus terminals when the mouse pointer is moved over them")
+            text: KI18n.i18n("Focus terminals when the mouse pointer is moved over them")
         }
         Item {}
         Setting {
             setting: "EnableSecuritySensitiveDBusAPI"
-            text: i18n("Enable the security sensitive parts of the DBus API")
+            text: KI18n.i18n("Enable the security sensitive parts of the DBus API")
         }
         Item {}
         Setting {
             setting: "ForceNewTabs"
-            text: i18n("Force new tabs")
+            text: KI18n.i18n("Force new tabs")
         }
         Item {
             visible: root.hasDBus
         }
         Setting {
             setting: "ShowProgressInTaskBar"
-            text: i18n("Show progress in taskbar")
+            text: KI18n.i18n("Show progress in taskbar")
             visible: root.hasDBus
         }
 
@@ -91,34 +92,34 @@ DialogPage {
         }
 
         SectionLabel {
-            text: i18nc("@item:intext Search options", "Search:")
+            text: KI18n.i18nc("@item:intext Search options", "Search:")
         }
         Setting {
             setting: "SearchCaseSensitive"
-            text: i18n("Case sensitive")
-            toolTip: i18n("Sets whether the search is case sensitive")
+            text: KI18n.i18n("Case sensitive")
+            toolTip: KI18n.i18n("Sets whether the search is case sensitive")
         }
         Item {}
         Setting {
             setting: "SearchRegExpression"
-            text: i18n("Match using regular expressions")
+            text: KI18n.i18n("Match using regular expressions")
         }
         Item {}
         Setting {
             setting: "SearchHighlightMatches"
-            text: i18n("Highlight all matches")
+            text: KI18n.i18n("Highlight all matches")
         }
         Item {}
         Setting {
             setting: "SearchReverseSearch"
-            text: i18n("Search backwards")
-            toolTip: i18n("Sets whether search should start from the bottom")
+            text: KI18n.i18n("Search backwards")
+            toolTip: KI18n.i18n("Sets whether search should start from the bottom")
         }
         Item {}
         Setting {
             setting: "SearchNoWrap"
-            text: i18n("No wrap")
-            toolTip: i18n("Sets whether search should stop instead of wrapping")
+            text: KI18n.i18n("No wrap")
+            toolTip: KI18n.i18n("Sets whether search should stop instead of wrapping")
         }
 
         Item {
@@ -127,13 +128,13 @@ DialogPage {
         }
 
         SectionLabel {
-            text: i18n("Notifications:")
+            text: KI18n.i18n("Notifications:")
         }
         QQC2.Button {
             objectName: "enableAllMessagesButton"
-            text: i18n("Enable all \"Don't Ask Again\" messages")
+            text: KI18n.i18n("Enable all \"Don't Ask Again\" messages")
             onClicked: DialogHelpers.enableAllMessages()
-            QQC2.ToolTip.text: i18n("All dialogs will be shown again")
+            QQC2.ToolTip.text: KI18n.i18n("All dialogs will be shown again")
             QQC2.ToolTip.visible: hovered
             QQC2.ToolTip.delay: Qt.styleHints.mousePressAndHoldInterval
         }

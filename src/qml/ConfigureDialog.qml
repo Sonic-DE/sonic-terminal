@@ -6,6 +6,7 @@
 import QtQuick
 import QtQuick.Controls as QQC2
 import org.kde.desktop as QQC2
+import org.kde.ki18n
 import org.sonicde.terminal
 
 // The main window's Configure dialog (ConfigurationDialog with MainWindow's pages):
@@ -34,7 +35,7 @@ PageDialog {
         return names;
     }
 
-    title: i18nc("@title:window", "Configure")
+    title: KI18n.i18nc("@title:window", "Configure")
     standardButtons: QQC2.DialogButtonBox.RestoreDefaults | QQC2.DialogButtonBox.Ok | QQC2.DialogButtonBox.Apply | QQC2.DialogButtonBox.Cancel
 
     onAccepted: {
