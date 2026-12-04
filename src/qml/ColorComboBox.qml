@@ -3,6 +3,8 @@
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
@@ -93,14 +95,16 @@ QQC2.ComboBox {
     }
 
     delegate: QQC2.ItemDelegate {
+        id: option
+
         required property int index
         required property string modelData
 
         width: ListView.view ? ListView.view.width : implicitWidth
         highlighted: root.highlightedIndex === index
         contentItem: Swatch {
-            entry: index
-            label: modelData
+            entry: option.index
+            label: option.modelData
         }
     }
 }

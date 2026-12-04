@@ -3,6 +3,8 @@
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
@@ -96,13 +98,15 @@ QQC2.Frame {
             currentIndex: tabs.currentIndex
             highlightMoveDuration: 0
             delegate: QQC2.ItemDelegate {
+                id: tabEntry
+
                 required property var modelData
                 required property int index
                 width: ListView.view.width
                 highlighted: index === tabs.currentIndex
                 // The title's end is kept visible (QTreeView::setTextElideMode(Qt::ElideLeft)).
                 contentItem: QQC2.Label {
-                    text: modelData.name
+                    text: tabEntry.modelData.name
                     elide: Text.ElideLeft
                     color: parent.highlighted ? Kirigami.Theme.highlightedTextColor : Kirigami.Theme.textColor
                 }

@@ -3,6 +3,8 @@
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
@@ -146,6 +148,8 @@ DialogWindow {
                 Repeater {
                     model: [KI18n.i18ndc("kxmlgui6", "@title:column", "Action"), KI18n.i18ndc("kxmlgui6", "@title:column", "Shortcut"), KI18n.i18ndc("kxmlgui6", "@title:column", "Alternate")]
                     delegate: Rectangle {
+                        id: headerCell
+
                         required property int index
                         required property string modelData
 
@@ -163,10 +167,10 @@ DialogWindow {
 
                                 Layout.fillWidth: true
                                 elide: Text.ElideRight
-                                text: modelData
+                                text: headerCell.modelData
                             }
                             Kirigami.Icon {
-                                visible: index === 0
+                                visible: headerCell.index === 0
                                 Layout.preferredWidth: Kirigami.Units.iconSizes.small / 2
                                 Layout.preferredHeight: Kirigami.Units.iconSizes.small / 2
                                 source: "arrow-down"
