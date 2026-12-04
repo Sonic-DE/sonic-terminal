@@ -28,6 +28,47 @@ DialogWindow {
     component RowLabel: QQC2.Label {
         Layout.alignment: Qt.AlignRight
     }
+    // One colour of the table (cells.itemAt() finds it for clickItem()).
+    component ColorCell: Item {
+        id: cell
+
+        required property ColorSchemeEditorBackend editor
+        required property int index
+        readonly property int row: Math.floor(index / 3)
+        readonly property int column: index % 3
+        property color color: editor.color(row, column)
+
+        function choose() {
+            const chosen = DialogHelpers.chooseColor(color, cell);
+            if (chosen) {
+                editor.setColor(row, column, chosen);
+                color = chosen;
+            }
+        }
+
+        Layout.row: row + 1
+        Layout.column: column + 1
+        Layout.fillWidth: true
+        Layout.horizontalStretchFactor: 1
+        implicitHeight: Kirigami.Units.gridUnit + Kirigami.Units.smallSpacing
+
+        Rectangle {
+            anchors.fill: parent
+            color: cell.color
+        }
+        MouseArea {
+            id: cellMouse
+
+            anchors.fill: parent
+            hoverEnabled: true
+            onClicked: cell.choose()
+        }
+        QQC2.ToolTip.text: [KI18n.i18nc("@info:tooltip", "Click to choose color"),
+            KI18n.i18nc("@info:tooltip", "Click to choose intense color"),
+            KI18n.i18nc("@info:tooltip", "Click to choose Faint color")][column]
+        QQC2.ToolTip.visible: cellMouse.containsMouse
+        QQC2.ToolTip.delay: Application.styleHints.mousePressAndHoldInterval
+    }
     component PercentLabel: QQC2.Label {
         required property int percent
 
@@ -65,7 +106,7 @@ DialogWindow {
         // The cell at row, column as a click on it (the parity hook's clickItem).
         function clickItem(row, column) {
             if (column > 0) {
-                cells.itemAt(row * 3 + column - 1).choose();
+                (cells.itemAt(row * 3 + column - 1) as ColorCell).choose();
             }
         }
 
@@ -127,45 +168,9 @@ DialogWindow {
 
                     // Each row: its name, then one cell per colour column.
                     model: root.editor.colorNames.length * 3
-                    delegate: Item {
-                        id: cell
-
-                        required property int index
-                        readonly property int row: Math.floor(index / 3)
-                        readonly property int column: index % 3
-                        property color color: root.editor.color(row, column)
-
-                        function choose() {
-                            const chosen = DialogHelpers.chooseColor(color, cell);
-                            if (chosen) {
-                                root.editor.setColor(row, column, chosen);
-                                color = chosen;
-                            }
-                        }
-
-                        Layout.row: row + 1
-                        Layout.column: column + 1
-                        Layout.fillWidth: true
+                    delegate: ColorCell {
+                        editor: root.editor
                         Layout.preferredWidth: table.colorColumnWidth
-                        Layout.horizontalStretchFactor: 1
-                        implicitHeight: Kirigami.Units.gridUnit + Kirigami.Units.smallSpacing
-
-                        Rectangle {
-                            anchors.fill: parent
-                            color: cell.color
-                        }
-                        MouseArea {
-                            id: cellMouse
-
-                            anchors.fill: parent
-                            hoverEnabled: true
-                            onClicked: cell.choose()
-                        }
-                        QQC2.ToolTip.text: [KI18n.i18nc("@info:tooltip", "Click to choose color"),
-                            KI18n.i18nc("@info:tooltip", "Click to choose intense color"),
-                            KI18n.i18nc("@info:tooltip", "Click to choose Faint color")][column]
-                        QQC2.ToolTip.visible: cellMouse.containsMouse
-                        QQC2.ToolTip.delay: Application.styleHints.mousePressAndHoldInterval
                     }
                 }
 

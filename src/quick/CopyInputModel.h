@@ -33,6 +33,7 @@ public:
         CheckedRole,
         CheckableRole,
     };
+    Q_ENUM(Roles)
 
     explicit CopyInputModel(QObject* parent = nullptr);
 

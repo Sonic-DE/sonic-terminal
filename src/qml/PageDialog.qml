@@ -20,7 +20,7 @@ DialogWindow {
 
     default property alias pages: stack.data
     property alias currentIndex: stack.currentIndex
-    readonly property Item currentPage: stack.children[stack.currentIndex] ?? null
+    readonly property DialogPage currentPage: stack.children[stack.currentIndex] as DialogPage
     property var hiddenPages: []
     property var outlines: []
 
@@ -154,7 +154,7 @@ DialogWindow {
                         delegate: QQC2.ItemDelegate {
                             id: pageDelegate
 
-                            required property Item modelData
+                            required property DialogPage modelData
                             required property int index
                             readonly property bool selected: ListView.isCurrentItem
                             // As the widget style draws a view's selection: in the inactive

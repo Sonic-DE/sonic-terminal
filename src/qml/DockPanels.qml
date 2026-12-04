@@ -87,8 +87,9 @@ Item {
                 id: panel
 
                 readonly property var panelSource: dock.modelData.source ?? null
-                readonly property size implicitPanelSize: item ? Qt.size(item.implicitWidth, item.implicitHeight) : Qt.size(0, 0)
-                readonly property size minimumPanelSize: item ? Qt.size(item.Layout.minimumWidth, item.Layout.minimumHeight) : Qt.size(0, 0)
+                readonly property Item panelItem: item as Item
+                readonly property size implicitPanelSize: panelItem ? Qt.size(panelItem.implicitWidth, panelItem.implicitHeight) : Qt.size(0, 0)
+                readonly property size minimumPanelSize: panelItem ? Qt.size(panelItem.Layout.minimumWidth, panelItem.Layout.minimumHeight) : Qt.size(0, 0)
 
                 function updateSize() {
                     if (item) {

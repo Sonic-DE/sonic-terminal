@@ -26,7 +26,7 @@ DialogWindow {
             model: stack.children
 
             QQC2.TabButton {
-                required property Item modelData
+                required property DialogPage modelData
 
                 text: modelData.title
                 icon.name: modelData.iconName

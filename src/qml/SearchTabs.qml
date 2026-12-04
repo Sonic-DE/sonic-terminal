@@ -108,7 +108,7 @@ QQC2.Frame {
                 contentItem: QQC2.Label {
                     text: tabEntry.modelData.name
                     elide: Text.ElideLeft
-                    color: parent.highlighted ? Kirigami.Theme.highlightedTextColor : Kirigami.Theme.textColor
+                    color: tabEntry.highlighted ? Kirigami.Theme.highlightedTextColor : Kirigami.Theme.textColor
                 }
                 // A press would take focus from the field, which closes the search first.
                 focusPolicy: Qt.NoFocus

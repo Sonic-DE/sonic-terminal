@@ -44,8 +44,8 @@ ColumnLayout {
         id: modeGroup
 
         onClicked: button => {
-            root.mode = button.mode;
-            root.historyModeChanged(button.mode);
+            root.mode = (button as ModeButton).mode;
+            root.historyModeChanged(root.mode);
         }
     }
 
@@ -92,7 +92,7 @@ ColumnLayout {
             // Once the spinner is enabled by the new mode.
             onClicked: Qt.callLater(() => {
                 spinner.forceActiveFocus();
-                spinner.contentItem.selectAll();
+                (spinner.contentItem as TextInput).selectAll();
             })
         }
         QQC2.SpinBox {

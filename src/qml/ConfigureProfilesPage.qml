@@ -177,7 +177,7 @@ DialogPage {
                             Loader {
                                 anchors.fill: parent
                                 active: row.editingShortcut
-                                onLoaded: item.forceActiveFocus()
+                                onLoaded: (item as Item).forceActiveFocus()
                                 sourceComponent: QQC2.TextField {
                                     id: recorder
 

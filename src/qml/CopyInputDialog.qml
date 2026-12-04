@@ -91,7 +91,7 @@ DialogWindow {
                 if (currentIndex >= 0) {
                     const item = itemAtIndex(currentIndex);
                     if (item && item.enabled) {
-                        root.sessions.setChecked(currentIndex, !item.model.checked);
+                        root.sessions.setChecked(currentIndex, !root.sessions.data(root.sessions.index(currentIndex, 0), CopyInputModel.CheckedRole));
                     }
                 }
             }

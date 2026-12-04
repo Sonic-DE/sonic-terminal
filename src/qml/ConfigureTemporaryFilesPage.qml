@@ -48,7 +48,7 @@ DialogPage {
 
         onClicked: button => {
             for (const setting of root.locations) {
-                root.settings.setValue(setting, setting === button.setting);
+                root.settings.setValue(setting, setting === (button as Location).setting);
             }
         }
     }
