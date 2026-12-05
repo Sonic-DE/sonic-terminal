@@ -1098,7 +1098,7 @@ void SessionController::renameSession()
     QmlDialogs::onAccepted(dialog, this, [=, this]() {
         const QString tabTitle = dialog->property("tabTitle").toString();
         const QString remoteTabTitle = dialog->property("remoteTabTitle").toString();
-        const QColor tabColor = dialog->property("color").value<QColor>();
+        const QColor tabColor = dialog->property("tabColor").value<QColor>();
         const QColor tabActivityColor = dialog->property("activityColor").value<QColor>();
 
         if (tabTitle != sessionLocalTabTitleFormat) {

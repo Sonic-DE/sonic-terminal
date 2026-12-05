@@ -16,7 +16,7 @@ DialogWindow {
     property alias remoteTabTitle: fields.remoteTabTitle
     property color initialColor
     property color initialActivityColor
-    readonly property alias color: fields.color
+    readonly property alias tabColor: fields.color
     readonly property alias activityColor: fields.activityColor
     // The field focused first: the remote one for a remote session.
     property bool focusRemote: false
