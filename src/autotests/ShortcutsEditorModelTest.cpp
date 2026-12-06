@@ -11,6 +11,7 @@
 #include <KSharedConfig>
 
 #include <QAction>
+#include <QLocale>
 #include <QStandardPaths>
 #include <QTest>
 
@@ -41,6 +42,8 @@ private:
 void ShortcutsEditorModelTest::initTestCase()
 {
     QStandardPaths::setTestModeEnabled(true);
+    // The rows' collator follows the default locale; the C locale has no numeric order.
+    QLocale::setDefault(QLocale(QLocale::English, QLocale::UnitedStates));
 }
 
 void ShortcutsEditorModelTest::init()
