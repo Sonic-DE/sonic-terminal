@@ -26,7 +26,7 @@ private Q_SLOTS:
         QVERIFY(m_configDir.isValid());
         m_xvfb.setProcessChannelMode(QProcess::SeparateChannels);
         m_xvfb.start(QStringLiteral(XVFB_EXECUTABLE),
-            {QStringLiteral("-displayfd"), QStringLiteral("1"), QStringLiteral("-screen"), QStringLiteral("0"), QStringLiteral("1024x768x24"), QStringLiteral("-nolisten"), QStringLiteral("tcp")});
+            {QStringLiteral("-displayfd"), QStringLiteral("1"), QStringLiteral("-screen"), QStringLiteral("0"), QStringLiteral("1280x1024x24"), QStringLiteral("-nolisten"), QStringLiteral("tcp")});
         QVERIFY2(m_xvfb.waitForStarted(), qPrintable(m_xvfb.errorString()));
         QVERIFY2(m_xvfb.waitForReadyRead(5000), qPrintable(QString::fromLocal8Bit(m_xvfb.readAllStandardError())));
         const QString display = QStringLiteral(":%1").arg(QString::fromLatin1(m_xvfb.readLine()).trimmed());
