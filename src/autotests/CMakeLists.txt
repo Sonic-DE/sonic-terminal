@@ -93,6 +93,9 @@ ecm_add_test(PanelOpenTest.cpp LINK_LIBRARIES ${KONSOLE_TEST_LIBS} Qt::Quick Qt:
 target_compile_definitions(PanelOpenTest PRIVATE TERMINAL_QML_DIR="${CMAKE_CURRENT_BINARY_DIR}/../qml")
 add_dependencies(PanelOpenTest konsoleprivateplugin konsoleappplugin)
 set_tests_properties(PanelOpenTest PROPERTIES ENVIRONMENT "QT_QUICK_CONTROLS_STYLE=Fusion")
+# Tests that need the keyboard focus take turns: on a shared X display one would take it from another.
+set_tests_properties(ConfigureDialogTest ProfileEditorTest QmlDialogsTest QmlWindowTest SmallDialogsTest
+    TerminalModuleTest TerminalPanelModuleTest TerminalViewTest PROPERTIES RESOURCE_LOCK x11-input-focus)
 # The widget settings pages ConfigureDialogTest lists the settings from aren't exported by konsoleapp.
 set(widget_settings_pages
     ../settings/GeneralSettings.cpp
