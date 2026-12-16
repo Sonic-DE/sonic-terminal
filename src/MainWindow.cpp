@@ -1203,13 +1203,13 @@ void MainWindow::setBlur(bool blur)
     }
     _blurEnabled = blur;
 
-    if (!_pluggedController->isKonsolePart()) {
-        // The visible window is the QML one.
-        if (WindowController* controller = WindowController::controllerOf(this)) {
-            controller->setBlur(blur);
-            return;
-        }
+    // The visible window is the QML one, also in another program (its host applies the blur).
+    if (WindowController* controller = WindowController::controllerOf(this)) {
+        controller->setBlur(blur);
+        return;
+    }
 
+    if (!_pluggedController->isKonsolePart()) {
         // Set a property so Silver's kstyle knows not to overwrite our
         // full-window blur with a scoped tools-area-only blur region.
         setProperty("_silver_skip_tools_blur", blur);

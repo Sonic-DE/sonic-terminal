@@ -8,6 +8,8 @@ SonicDE's terminal app, with tabs, split views and profiles for working on the c
   the lists update after you drag an action onto a toolbar.
 - In right-to-left languages, the clear button in the settings dialogs' text fields points the
   right way.
+- Terminals shown inside other programs, such as Ecco's terminal panel, blur what's behind them
+  again when your colour scheme turns blur on.
 - Behind the scenes: the terminal builds without compiler warnings.
 
 ## 26.08.3.2 (2026-11-29)
