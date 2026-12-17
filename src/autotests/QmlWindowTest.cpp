@@ -374,7 +374,7 @@ void QmlWindowTest::testKeys()
     QTRY_VERIFY(!chrome->menuBarItems().isEmpty());
     chrome->popupMenu(0);
     QTRY_VERIFY(chrome->openMenu() && chrome->openMenu()->isVisible());
-    QTRY_VERIFY(QGuiApplication::focusWindow() != qml);
+    QTRY_COMPARE(QGuiApplication::focusWindow(), chrome->openMenu()->windowHandle());
     QSignalSpy added(qobject_cast<TabbedViewContainer*>(_compatWindow->centralWidget()), &TabbedViewContainer::viewAdded);
     QTest::keyClick(QGuiApplication::focusWindow(), Qt::Key_T, Qt::ControlModifier | Qt::ShiftModifier);
     QVERIFY(!added.wait(300));
