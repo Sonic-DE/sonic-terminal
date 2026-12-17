@@ -105,6 +105,7 @@ private Q_SLOTS:
     void testCloseClosesTheCompatWindow();
     void testMinimizeKeepsTheWindow();
     void testStartsWithTheSavedWindowState();
+    void testDraggingATabMovesIt();
 
 private:
     static TerminalDisplay* displayOf(MainWindow* window);
@@ -931,6 +932,42 @@ void QmlWindowTest::testStartsWithTheSavedWindowState()
     QVERIFY(QTest::qWaitForWindowExposed(qml));
     QVERIFY(qml->flags().testFlag(Qt::FramelessWindowHint));
     QTRY_VERIFY(qml->windowStates().testFlag(Qt::WindowMaximized));
+}
+
+void QmlWindowTest::testDraggingATabMovesIt()
+{
+    for (int i = 0; i < 2; ++i) {
+        _compatWindow->createSession(ProfileManager::instance()->defaultProfile(), QDir::tempPath());
+    }
+    auto* container = qobject_cast<QTabWidget*>(_compatWindow->centralWidget());
+    QQuickWindow* qml = _controller->qmlWindow();
+    auto* qmlTabBar = qml->findChild<QQuickItem*>(QStringLiteral("tabBarControl"));
+    QVERIFY(qmlTabBar);
+    QTRY_COMPARE(qmlTabBar->property("count").toInt(), 3);
+    const auto tabRect = [qmlTabBar](int index) {
+        QQuickItem* tab = nullptr;
+        QMetaObject::invokeMethod(qmlTabBar, "itemAt", Q_RETURN_ARG(QQuickItem*, tab), Q_ARG(int, index));
+        return tab ? tab->mapRectToScene(tab->boundingRect()).toRect() : QRect();
+    };
+    QTRY_VERIFY(tabRect(1).isValid() && tabRect(0).right() < tabRect(1).left());
+    QWidget* dragged = container->widget(0);
+    const QRect target = tabRect(1);
+
+    auto* indicator = qmlTabBar->parentItem()->findChild<QQuickItem*>(QStringLiteral("tabDropIndicator"));
+    QVERIFY(indicator);
+
+    // Past the middle of the next tab, as a user drags along the bar: an indicator shows where
+    // the tab would land, and the tabs stay in place until the button is released.
+    const QPoint drop = target.topLeft() + QPoint(target.width() * 3 / 4, target.height() / 2);
+    QTest::mousePress(qml, Qt::LeftButton, Qt::NoModifier, tabRect(0).center());
+    QTest::mouseMove(qml, target.topLeft() + QPoint(target.width() / 4, target.height() / 2));
+    QTest::mouseMove(qml, drop);
+    QTRY_VERIFY(indicator->isVisible());
+    QCOMPARE(container->widget(0), dragged);
+    QTest::mouseRelease(qml, Qt::LeftButton, Qt::NoModifier, drop);
+    QTRY_COMPARE(container->widget(1), dragged);
+    QCOMPARE(container->currentWidget(), dragged);
+    QVERIFY(!indicator->isVisible());
 }
 
 QTEST_MAIN(QmlWindowTest)

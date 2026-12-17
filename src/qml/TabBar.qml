@@ -133,9 +133,13 @@ Item {
     // Presses, drags, the context menu and the wheel go through the hidden bar's handlers;
     // hover passes on to the tabs.
     MouseArea {
+        id: mouseArea
         anchors.fill: parent
         acceptedButtons: Qt.LeftButton | Qt.MiddleButton | Qt.RightButton
         property int pressedIndex: -1
+        property point pressPoint
+        // While a tab is dragged: where it would land; it moves there on release.
+        property int dropIndex: -1
         onPressed: mouse => {
             if (mouse.button === Qt.RightButton) {
                 tabs.contextMenu(Qt.point(mouse.x, mouse.y));
@@ -143,15 +147,47 @@ Item {
             }
             if (mouse.button === Qt.LeftButton) {
                 pressedIndex = tabs.tabAt(Qt.point(mouse.x, mouse.y));
+                pressPoint = Qt.point(mouse.x, mouse.y);
             }
             tabs.press(Qt.point(mouse.x, mouse.y), mouse.button);
         }
+        onPositionChanged: mouse => {
+            if (pressedIndex < 0 || !(mouse.buttons & Qt.LeftButton)) {
+                return;
+            }
+            if (dropIndex < 0 && Math.abs(mouse.x - pressPoint.x) + Math.abs(mouse.y - pressPoint.y) <= Application.styleHints.startDragDistance) {
+                return;
+            }
+            dropIndex = tabs.dropIndex(Qt.point(mouse.x, mouse.y), pressedIndex);
+        }
         onReleased: mouse => {
+            if (mouse.button === Qt.LeftButton && dropIndex >= 0 && dropIndex !== pressedIndex) {
+                tabs.drop(pressedIndex, dropIndex);
+                pressedIndex = dropIndex;
+            }
+            dropIndex = -1;
             tabs.release(Qt.point(mouse.x, mouse.y), mouse.button, pressedIndex);
+            pressedIndex = -1;
+        }
+        onCanceled: {
+            dropIndex = -1;
             pressedIndex = -1;
         }
         onDoubleClicked: mouse => tabs.doubleClick(Qt.point(mouse.x, mouse.y), mouse.button)
         onWheel: wheel => tabs.wheel(wheel.angleDelta)
+    }
+
+    // The drop indicator: at the edge of the tab the dragged one would land beside.
+    Rectangle {
+        objectName: "tabDropIndicator"
+        readonly property var target: mouseArea.dropIndex >= 0 && mouseArea.dropIndex !== mouseArea.pressedIndex ? tabs.tabs[mouseArea.dropIndex]?.rect : undefined
+        readonly property var source: tabs.tabs[mouseArea.pressedIndex]?.rect
+        visible: target !== undefined && source !== undefined
+        x: visible ? (target.x > source.x ? target.x + target.width : target.x) - width / 2 : 0
+        y: visible ? target.y : 0
+        width: 2
+        height: visible ? target.height : 0
+        color: Kirigami.Theme.highlightColor
     }
 
     // Close buttons, then scroll buttons (TabBarAdapter's button order).

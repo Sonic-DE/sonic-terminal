@@ -59,6 +59,9 @@ public:
     Q_INVOKABLE int tabAt(QPointF position) const;
     Q_INVOKABLE void press(QPointF position, int button);
     Q_INVOKABLE void release(QPointF position, int button, int pressedIndex);
+    // Where a dragged tab would land (pressedIndex when it stays), and moving it there.
+    Q_INVOKABLE int dropIndex(QPointF position, int pressedIndex) const;
+    Q_INVOKABLE void drop(int pressedIndex, int dropIndex);
     Q_INVOKABLE void doubleClick(QPointF position, int button);
     Q_INVOKABLE void wheel(QPointF angleDelta);
     Q_INVOKABLE void contextMenu(QPointF position);

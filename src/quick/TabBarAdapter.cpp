@@ -284,6 +284,31 @@ void TabBarAdapter::release(QPointF position, int button, int pressedIndex)
     }
 }
 
+int TabBarAdapter::dropIndex(QPointF position, int pressedIndex) const
+{
+    if (!_tabBar || !_tabBar->isMovable() || pressedIndex < 0) {
+        return pressedIndex;
+    }
+    // As QTabBar's drag: a tab is passed once the pointer is past its middle.
+    const QPoint point = position.toPoint();
+    const int over = _tabBar->tabAt(point);
+    if (over < 0 || over == pressedIndex) {
+        return pressedIndex;
+    }
+    const int middle = _tabBar->tabRect(over).center().x();
+    const bool toTheRight = middle > _tabBar->tabRect(pressedIndex).center().x();
+    const bool passed = toTheRight ? point.x() > middle : point.x() < middle;
+    return passed ? over : over + (over > pressedIndex ? -1 : 1);
+}
+
+void TabBarAdapter::drop(int pressedIndex, int dropIndex)
+{
+    if (_tabBar && _tabBar->isMovable() && pressedIndex != dropIndex && pressedIndex >= 0 && dropIndex >= 0 && pressedIndex < _tabBar->count()
+        && dropIndex < _tabBar->count()) {
+        _tabBar->moveTab(pressedIndex, dropIndex);
+    }
+}
+
 void TabBarAdapter::doubleClick(QPointF position, int button)
 {
     // DetachableTabBar::mouseDoubleClickEvent() takes the left button only.
