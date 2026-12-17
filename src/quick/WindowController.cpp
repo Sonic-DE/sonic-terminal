@@ -220,8 +220,15 @@ WindowController::WindowController(MainWindow* window)
         window->setGeometry(QRect(handle->position(), window->size()));
         sonicDebug() << "saved position" << handle->position();
     }
+    // The same for the saved maximized state.
+    if (QWindow* handle = window->windowHandle(); handle && handle->windowStates() != window->windowState()) {
+        window->setWindowState(handle->windowStates() & ~Qt::WindowMinimized);
+        sonicDebug() << "saved window state" << window->windowState();
+    }
     setUpCompatWindow();
     createQmlWindow();
+    // MainWindow applied "Remove window titlebar and frame" to itself before this existed.
+    setFrameless(window->windowFlags().testFlag(Qt::FramelessWindowHint));
     CompatWindows::setShownWindow(window, _qmlWindow);
 }
 

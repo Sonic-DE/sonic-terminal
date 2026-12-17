@@ -10,6 +10,8 @@ SonicDE's terminal app, with tabs, split views and profiles for working on the c
   right way.
 - Terminals shown inside other programs, such as Ecco's terminal panel, blur what's behind them
   again when your colour scheme turns blur on.
+- The terminal opens maximized again if you closed it maximized with "Remember window size" on,
+  and without a title bar and frame when "Remove window titlebar and frame" is on.
 - Behind the scenes: the terminal builds without compiler warnings.
 
 ## 26.08.3.2 (2026-11-29)

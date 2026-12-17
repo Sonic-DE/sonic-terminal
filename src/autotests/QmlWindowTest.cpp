@@ -8,6 +8,8 @@
 
 #include "TestTheme.h"
 
+#include "KonsoleSettings.h"
+
 #include "../MainWindow.h"
 #include "../ShortcutStore.h"
 #include "../ViewManager.h"
@@ -27,7 +29,10 @@
 #include "../widgets/ViewContainer.h"
 
 #include <KActionCollection>
+#include <KConfigGroup>
+#include <KSharedConfig>
 #include <KToolBar>
+#include <KWindowConfig>
 #include <KXMLGUIClient>
 #include <KXMLGUIFactory>
 
@@ -40,6 +45,7 @@
 #include <QQuickItem>
 #include <QQuickWindow>
 #include <QRegularExpression>
+#include <QScopeGuard>
 #include <QShortcut>
 #include <QSignalSpy>
 #include <QTabBar>
@@ -98,6 +104,7 @@ private Q_SLOTS:
     void testShortcutClientsAreDistinct();
     void testCloseClosesTheCompatWindow();
     void testMinimizeKeepsTheWindow();
+    void testStartsWithTheSavedWindowState();
 
 private:
     static TerminalDisplay* displayOf(MainWindow* window);
@@ -897,6 +904,33 @@ void QmlWindowTest::testMinimizeKeepsTheWindow()
     QTRY_VERIFY(!_compatWindow->isMaximized());
     QVERIFY(qml->isVisible());
     QVERIFY(_compatWindow->isVisible());
+}
+
+void QmlWindowTest::testStartsWithTheSavedWindowState()
+{
+    // A new start with "Remember window size" and "Remove window titlebar and frame" after
+    // closing a maximized window, as Application::newMainWindow() creates it.
+    KConfigGroup group = KSharedConfig::openStateConfig()->group(QStringLiteral("MainWindow"));
+    QWindow saved;
+    saved.setWindowStates(Qt::WindowMaximized);
+    KWindowConfig::saveWindowSize(&saved, group);
+    KonsoleSettings::setRememberWindowSize(true);
+    KonsoleSettings::setRemoveWindowTitleBarAndFrame(true);
+    QPointer<MainWindow> window;
+    const auto restore = qScopeGuard([&window, &group] {
+        delete window;
+        KonsoleSettings::setRemoveWindowTitleBarAndFrame(false);
+        group.deleteGroup();
+    });
+
+    window = new MainWindow();
+    auto* controller = new WindowController(window);
+    window->createSession(ProfileManager::instance()->defaultProfile(), QDir::tempPath());
+    window->show();
+    QQuickWindow* qml = controller->qmlWindow();
+    QVERIFY(QTest::qWaitForWindowExposed(qml));
+    QVERIFY(qml->flags().testFlag(Qt::FramelessWindowHint));
+    QTRY_VERIFY(qml->windowStates().testFlag(Qt::WindowMaximized));
 }
 
 QTEST_MAIN(QmlWindowTest)
