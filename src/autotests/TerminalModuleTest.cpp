@@ -14,6 +14,7 @@
 
 #include <QAction>
 #include <QApplication>
+#include <QDir>
 #include <QDirIterator>
 #include <QFile>
 #include <QFileInfo>
@@ -52,6 +53,7 @@ private Q_SLOTS:
     void testFollowsTheItem();
     void testMenusAreTransientForTheHost();
     void testShortcutsNeedTheFocus();
+    void testControlKeysGoToTheShell();
     void testShortcutsSaveInTheTerminalsConfig();
     void testShellRunsAndEnds();
     void testHostSettingsAreLeftAlone();
@@ -164,6 +166,40 @@ void TerminalModuleTest::testShortcutsNeedTheFocus()
     QTest::keyClick(_host->windowHandle(), Qt::Key_F9, Qt::ControlModifier | Qt::AltModifier);
     QTest::qWait(50);
     QCOMPARE(triggered.count(), 1);
+}
+
+// Ctrl+C is Copy in most hosts: with the focus in the terminal, it interrupts what runs there.
+void TerminalModuleTest::testControlKeysGoToTheShell()
+{
+    QAction copy;
+    copy.setShortcut(QKeySequence(Qt::CTRL | Qt::Key_C));
+    QAction panel;
+    panel.setShortcut(QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_F4));
+    _host->addActions({&copy, &panel});
+    QSignalSpy copied(&copy, &QAction::triggered);
+    QSignalSpy panelToggled(&panel, &QAction::triggered);
+    const auto running = [this] {
+        int pid = -1;
+        QMetaObject::invokeMethod(root(), "foregroundProcessId", Q_RETURN_ARG(int, pid));
+        return pid != -1;
+    };
+
+    QVERIFY(QMetaObject::invokeMethod(root(), "showShellInDir", Q_ARG(QString, QDir::tempPath())));
+    QVERIFY(QMetaObject::invokeMethod(root(), "sendInput", Q_ARG(QString, QStringLiteral("sleep 60\n"))));
+    QTRY_VERIFY_WITH_TIMEOUT(running(), 10000);
+    // With the text a real Ctrl+C has; keyClick() sends "c".
+    QTest::sendKeyEvent(QTest::Click, _host->windowHandle(), Qt::Key_C, QStringLiteral("\x03"), Qt::ControlModifier);
+    QTRY_VERIFY(!running());
+    QCOMPARE(copied.count(), 0);
+
+    // The host's shortcuts with more modifiers stay its own, such as the one to leave the terminal.
+    QTest::keyClick(_host->windowHandle(), Qt::Key_F4, Qt::ControlModifier | Qt::ShiftModifier);
+    QTRY_COMPARE(panelToggled.count(), 1);
+
+    _quick->clearFocus();
+    QTRY_VERIFY(!root()->property("activeFocus").toBool());
+    QTest::keyClick(_host->windowHandle(), Qt::Key_C, Qt::ControlModifier);
+    QTRY_COMPARE(copied.count(), 1);
 }
 
 void TerminalModuleTest::testShortcutsSaveInTheTerminalsConfig()

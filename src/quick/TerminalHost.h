@@ -12,6 +12,7 @@
 #include <QtQml/qqmlregistration.h>
 
 class QAction;
+class QKeyEvent;
 
 namespace Sonic::Ipc {
 class Server;
@@ -102,6 +103,7 @@ protected:
 private:
     Session* activeSession() const;
     void activeViewChanged(SessionController* controller);
+    void overrideHostShortcut(const QKeyEvent* event, bool& override);
     void setUpFullTerminal();
     void placeToolBars();
     void updateServer();
