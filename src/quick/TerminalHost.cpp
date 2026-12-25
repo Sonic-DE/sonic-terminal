@@ -15,6 +15,7 @@
 #include "profile/ProfileManager.h"
 #include "session/Session.h"
 #include "session/SessionController.h"
+#include "terminalDisplay/TerminalDisplay.h"
 
 #include <Sonic/Ipc/Connection>
 #include <Sonic/Ipc/Server>
@@ -25,6 +26,7 @@
 #include <KX11Extras>
 
 #include <QApplication>
+#include <QKeyEvent>
 #include <QMenuBar>
 #include <QQuickWindow>
 #include <QToolBar>
@@ -314,7 +316,18 @@ void TerminalHost::activeViewChanged(SessionController* controller)
     _controller = controller;
     if (controller) {
         connect(controller, &SessionController::currentDirectoryChanged, this, &TerminalHost::currentDirectoryChanged);
+        // A full terminal's own shortcuts, such as Shift+Left for the previous tab, would lose too.
+        if (!_fullTerminal) {
+            connect(controller->view(), &TerminalDisplay::overrideShortcutCheck, this, &TerminalHost::overrideHostShortcut, Qt::UniqueConnection);
+        }
     }
+}
+
+void TerminalHost::overrideHostShortcut(const QKeyEvent* event, bool& override)
+{
+    // As the KPart: keys with one modifier are the shell's (Ctrl+C is Copy in most hosts), but
+    // Shift+Insert is the terminal's own Paste.
+    override = event->key() != Qt::Key_Insert || !event->modifiers().testFlag(Qt::ShiftModifier);
 }
 
 Session* TerminalHost::activeSession() const
