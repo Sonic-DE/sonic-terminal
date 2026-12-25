@@ -7,7 +7,7 @@
 // Own
 #include "ExtendedCharTable.h"
 
-#include "charactersdebug.h"
+#include <Sonic/Logging/Log>
 
 using namespace Konsole;
 
@@ -61,7 +61,7 @@ char32_t ExtendedCharTable::createExtendedChar(const char32_t *unicodePoints, us
                     }
                 }
             } else {
-                qCDebug(CharactersDebug) << "Using all the extended char hashes, going to miss this extended character";
+                sonicDebug() << "Using all the extended char hashes, going to miss this extended character";
                 return 0;
             }
         }

@@ -9,6 +9,7 @@
 
 #include <QApplication>
 #include <QTextStream>
+#include <Sonic/Logging/Log>
 
 #include "../decoders/PlainTextDecoder.h"
 #include "Emulation.h"
@@ -209,7 +210,7 @@ void SearchHistoryTask::highlightResult(const ScreenWindowPtr &window, int findP
     // work out how many lines into the current block of text the search result was found
     //- looks a little painful, but it only has to be done once per search.
 
-    ////qDebug() << "Found result at line " << findPos;
+    ////sonicDebug() << "Found result at line " << findPos;
 
     // update display to show area of history containing selection
     if ((findPos < window->currentLine()) || (findPos >= (window->currentLine() + window->windowLines()))) {

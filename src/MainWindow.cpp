@@ -81,7 +81,7 @@
 #include <QPointer>
 #include <QQuickWindow>
 
-#include <konsoledebug.h>
+#include <Sonic/Logging/Log>
 
 using namespace Konsole;
 
@@ -1217,7 +1217,7 @@ void MainWindow::setBlur(bool blur)
         if (QWindow *window = windowHandle()) {
             KWindowEffects::enableBlurBehind(window, blur);
         } else {
-            qCWarning(KonsoleDebug) << "Blur effect couldn't be enabled.";
+            sonicWarning() << "Blur effect couldn't be enabled.";
         }
     }
 }

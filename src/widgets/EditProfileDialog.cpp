@@ -23,6 +23,7 @@
 #include <QStringListModel>
 #include <QTimer>
 #include <QUrl>
+#include <Sonic/Logging/Log>
 
 // KDE
 #include <KCodecAction>
@@ -1404,7 +1405,7 @@ void EditProfileDialog::gotNewColorSchemes(const QList<KNSCore::Entry> &changedE
                 if (ColorSchemeManager::instance()->loadColorScheme(file)) {
                     continue;
                 }
-                qWarning() << "Failed to load file" << file;
+                sonicWarning() << "Failed to load file" << file;
                 ++failures;
             }
             if (failures == entry.installedFiles().size()) {
@@ -1420,7 +1421,7 @@ void EditProfileDialog::gotNewColorSchemes(const QList<KNSCore::Entry> &changedE
                 if (ColorSchemeManager::instance()->unloadColorScheme(file)) {
                     continue;
                 }
-                qWarning() << "Failed to unload file" << file;
+                sonicWarning() << "Failed to unload file" << file;
                 // If unloading fails we do not care. If the scheme failed here
                 // it either wasn't loaded or was invalid to begin with.
             }

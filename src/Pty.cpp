@@ -7,7 +7,7 @@
 // Own
 #include "Pty.h"
 
-#include "konsoledebug.h"
+#include <Sonic/Logging/Log>
 
 // Qt
 #include <QStringList>
@@ -30,7 +30,7 @@ using Konsole::Pty;
 static int getShellProcessId(QLatin1String tty)
 {
     if (!KSandbox::isFlatpak()) {
-        qFatal("Shouldn't be called in non flatpak world");
+        sonicFatal().noquote() << QString::asprintf("Shouldn't be called in non flatpak world");
     }
     QProcess proc;
     proc.setProgram(QStringLiteral("ps"));
@@ -47,7 +47,7 @@ static int getShellProcessId(QLatin1String tty)
             return pid;
         }
     }
-    qWarning("Unable to get shell process id");
+    sonicWarning().noquote() << QString::asprintf("Unable to get shell process id");
     return 0;
 }
 
@@ -108,7 +108,7 @@ void Pty::sendData(const QByteArray &data)
     }
 
     if (pty()->write(data) == -1) {
-        qCDebug(KonsoleDebug) << "Could not send input data to terminal process.";
+        sonicDebug() << "Could not send input data to terminal process.";
         return;
     }
 }
@@ -162,7 +162,7 @@ void Pty::setFlowControlEnabled(bool enable)
         }
 
         if (!pty()->tcSetAttr(&ttmode)) {
-            qCDebug(KonsoleDebug) << "Unable to set terminal attributes.";
+            sonicDebug() << "Unable to set terminal attributes.";
         }
     }
 }
@@ -174,7 +174,7 @@ bool Pty::flowControlEnabled() const
         pty()->tcGetAttr(&ttmode);
         return ((ttmode.c_iflag & IXON) != 0U);
     } else {
-        qCDebug(KonsoleDebug) << "Unable to get flow control status, terminal not connected.";
+        sonicDebug() << "Unable to get flow control status, terminal not connected.";
         return _xon;
     }
 }
@@ -194,7 +194,7 @@ void Pty::setUtf8Mode(bool enable)
         }
 
         if (!pty()->tcSetAttr(&ttmode)) {
-            qCDebug(KonsoleDebug) << "Unable to set terminal attributes.";
+            sonicDebug() << "Unable to set terminal attributes.";
         }
     }
 #else
@@ -212,7 +212,7 @@ void Pty::setEraseChar(char eChar)
         ttmode.c_cc[VERASE] = eChar;
 
         if (!pty()->tcSetAttr(&ttmode)) {
-            qCDebug(KonsoleDebug) << "Unable to set terminal attributes.";
+            sonicDebug() << "Unable to set terminal attributes.";
         }
     }
 }
@@ -224,7 +224,7 @@ char Pty::eraseChar() const
         pty()->tcGetAttr(&ttyAttributes);
         return ttyAttributes.c_cc[VERASE];
     } else {
-        qCDebug(KonsoleDebug) << "Unable to get erase char attribute, terminal not connected.";
+        sonicDebug() << "Unable to get erase char attribute, terminal not connected.";
         return _eraseChar;
     }
 }
@@ -312,15 +312,15 @@ void Pty::setWriteable(bool writeable)
     if (QT_STAT(pty()->ttyName(), &sbuf) == 0) {
         if (writeable) {
             if (::chmod(pty()->ttyName(), sbuf.st_mode | S_IWGRP) < 0) {
-                qCDebug(KonsoleDebug) << "Could not set writeable on " << pty()->ttyName();
+                sonicDebug() << "Could not set writeable on " << pty()->ttyName();
             }
         } else {
             if (::chmod(pty()->ttyName(), sbuf.st_mode & ~(S_IWGRP | S_IWOTH)) < 0) {
-                qCDebug(KonsoleDebug) << "Could not unset writeable on " << pty()->ttyName();
+                sonicDebug() << "Could not unset writeable on " << pty()->ttyName();
             }
         }
     } else {
-        qCDebug(KonsoleDebug) << "Could not stat " << pty()->ttyName();
+        sonicDebug() << "Could not stat " << pty()->ttyName();
     }
 }
 
@@ -370,11 +370,11 @@ int Pty::foregroundProcessGroup() const
         if (foregroundPid != -1) {
             return foregroundPid;
         } else {
-            qCWarning(KonsoleDebug, "Failed to get foreground process group id for %d: %s", master_fd, strerror(errno));
+            sonicWarning().noquote() << QString::asprintf("Failed to get foreground process group id for %d: %s", master_fd, strerror(errno));
             return 0;
         }
     }
-    qWarning(KonsoleDebug, "foregroundProcessGroup master_fd < 0");
+    sonicWarning() << "foregroundProcessGroup master_fd < 0";
 
     return 0;
 }
@@ -389,7 +389,7 @@ int Pty::flatpakSpawnProcessId() const
     if (KSandbox::isFlatpak()) {
         return processId();
     }
-    qFatal("Shouldn't be called, we are not in flatpak");
+    sonicFatal().noquote() << QString::asprintf("Shouldn't be called, we are not in flatpak");
     return processId();
 }
 

@@ -10,11 +10,11 @@
 #include "TerminalFonts.h"
 
 // Konsole
-#include "konsoledebug.h"
 #include "session/Session.h"
 #include "session/SessionController.h"
 #include "session/SessionManager.h"
 #include "terminalDisplay/TerminalDisplay.h"
+#include <Sonic/Logging/Log>
 
 // Qt
 #include <QFont>
@@ -65,13 +65,13 @@ void TerminalFont::setVTFont(const QFont &f)
     // will cause Konsole to crash later.
     QFontMetrics fontMetrics2(newFont);
     if (fontMetrics2.height() < 1) {
-        qCDebug(KonsoleDebug) << "The font " << newFont.toString() << " has an invalid height()";
+        sonicDebug() << "The font " << newFont.toString() << " has an invalid height()";
         // Ask for a generic font so at least it is usable.
         // Font listed in profile's dialog will not be updated.
         newFont = QFont(QStringLiteral("Monospace"));
 
         newFont.setStyleHint(QFont::TypeWriter, QFont::StyleStrategy(strategy));
-        qCDebug(KonsoleDebug) << "Font changed to " << newFont.toString();
+        sonicDebug() << "Font changed to " << newFont.toString();
     }
 
     // experimental optimization.  Konsole assumes that the terminal is using a
@@ -114,9 +114,9 @@ void TerminalFont::setVTFont(const QFont &f)
                                                       static_cast<int>(fontInfo.strikeOut()),
                                                       // Intentional newFont use - fixedPitch is bugged, see comment above
                                                       static_cast<int>(newFont.fixedPitch()));
-        qCDebug(KonsoleDebug) << "The font to use in the terminal can not be matched exactly on your system.";
-        qCDebug(KonsoleDebug) << " Selected: " << newFont.toString();
-        qCDebug(KonsoleDebug) << " System  : " << nonMatching;
+        sonicDebug() << "The font to use in the terminal can not be matched exactly on your system.";
+        sonicDebug() << " Selected: " << newFont.toString();
+        sonicDebug() << " System  : " << nonMatching;
     }
 
     qobject_cast<QWidget *>(m_parent)->setFont(newFont);

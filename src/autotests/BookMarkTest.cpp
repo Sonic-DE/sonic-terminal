@@ -9,6 +9,7 @@
 
 // Qt
 #include <QTest>
+#include <Sonic/Logging/Log>
 
 // KDE
 #include <KBookmarkManager>
@@ -65,7 +66,7 @@ void BookMarkTest::testBookMarkURLs()
     int i = 0;
     while (!bm.isNull()) {
         auto bm_url = QUrl::fromPercentEncoding(bm.url().toString().toUtf8());
-        qWarning()<< i << ":" <<bm.url().toString();
+        sonicWarning()<< i << ":" <<bm.url().toString();
         i++;
         bm = root.next(bm);
     }

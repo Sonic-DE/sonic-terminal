@@ -16,7 +16,6 @@
 
 #include <QFile>
 #include <QFileInfo>
-#include <QLoggingCategory>
 #include <QStandardPaths>
 #include <QTextStream>
 
@@ -30,7 +29,7 @@
 
 #include "sshconfigurationdata.h"
 
-#include "sshmanagerplugindebug.h"
+#include <Sonic/Logging/Log>
 
 namespace
 {
@@ -335,7 +334,7 @@ void SSHManagerModel::importFromSshConfigFile(const QString &file)
 {
     QFile sshConfig(file);
     if (!sshConfig.open(QIODevice::ReadOnly)) {
-        qCDebug(SshManagerPluginDebug) << "Can't open config file";
+        sonicDebug() << "Can't open config file";
         return;
     }
     QTextStream stream(&sshConfig);

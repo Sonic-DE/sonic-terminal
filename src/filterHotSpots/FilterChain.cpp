@@ -12,11 +12,11 @@
 #include "terminalDisplay/TerminalDisplay.h"
 #include "terminalDisplay/TerminalFonts.h"
 
-#include <QDebug>
 #include <QEvent>
 #include <QKeyEvent>
 #include <QPainter>
 #include <QRect>
+#include <Sonic/Logging/Log>
 
 #include <algorithm>
 
@@ -276,7 +276,7 @@ void FilterChain::paint(TerminalDisplay *td, QPainter &painter)
         }
 
         if (spot->startLine() < 0 || spot->endLine() < 0) {
-            qDebug() << "ERROR, invalid hotspot:";
+            sonicDebug() << "ERROR, invalid hotspot:";
             spot->debug();
         }
 

@@ -5,7 +5,7 @@
 */
 
 #include "DistroboxDetector.h"
-#include "src/konsoledebug.h"
+#include <Sonic/Logging/Log>
 
 #include <KLocalizedString>
 
@@ -118,16 +118,16 @@ std::optional<ContainerInfo> DistroboxDetector::detectFromCmdline(int pid) const
     }
 
     if (containerName.isEmpty()) {
-        qDebug(KonsoleDebug) << "Distrobox detector: container name not found in arguments. Checking HOSTNAME...";
+        sonicDebug() << "Distrobox detector: container name not found in arguments. Checking HOSTNAME...";
         containerName = getContainerHostname(args);
     }
 
     if (containerName.isEmpty()) {
-        qDebug(KonsoleDebug) << "Distrobox detector: container name still not found. Detection failed.";
+        sonicDebug() << "Distrobox detector: container name still not found. Detection failed.";
         return std::nullopt;
     }
 
-    qDebug(KonsoleDebug) << "Distrobox container detected (from HOSTNAME):" << containerName;
+    sonicDebug() << "Distrobox container detected (from HOSTNAME):" << containerName;
     return buildContainerInfo(containerName);
 }
 

@@ -117,6 +117,7 @@ set(konsole_LIBS
     KF6::I18n
     KF6::KIOWidgets
     KF6::NewStuffCore
+    Sonic::Logging
 )
 
 if(NOT WIN32)
@@ -148,19 +149,10 @@ set(konsoleprivate_core_SRCS
     ShellCommand.cpp
 )
 
-ecm_qt_declare_logging_category(
-    konsoleprivate_core_SRCS
-    HEADER konsoledebug.h
-    IDENTIFIER KonsoleDebug
-    CATEGORY_NAME org.kde.konsole
-    DESCRIPTION "Konsole"
-    EXPORT KONSOLE
-)
-
 add_library(konsoleprivate_core STATIC ${konsoleprivate_core_SRCS})
 # Needed to link this static lib to shared libs
 set_target_properties(konsoleprivate_core PROPERTIES POSITION_INDEPENDENT_CODE ON)
-target_link_libraries(konsoleprivate_core KF6::CoreAddons)
+target_link_libraries(konsoleprivate_core KF6::CoreAddons Sonic::Logging)
 
 set(konsolehelpers_SRCS
     LabelsAligner.cpp

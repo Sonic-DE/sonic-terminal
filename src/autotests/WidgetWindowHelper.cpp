@@ -28,6 +28,7 @@
 #include <QElapsedTimer>
 #include <QTest>
 #include <QTextStream>
+#include <Sonic/Logging/Log>
 
 #include <algorithm>
 #include <functional>
@@ -72,7 +73,7 @@ MainWindow* showWindow(const Profile::Ptr& profile, const QString& directory)
     window->resize(700, 500);
     window->show();
     if (!QTest::qWaitForWindowExposed(window) || !shellsRunning()) {
-        qCritical() << "window or shell didn't start";
+        sonicCritical() << "window or shell didn't start";
         return nullptr;
     }
     return window;
@@ -92,7 +93,7 @@ int save(const QStringList& args, const Profile::Ptr& profile)
     if (!shellsRunning() || !waitFor([window, placed] {
             return window->windowHandle()->geometry() == placed;
         })) {
-        qCritical() << "shells not running or window not placed";
+        sonicCritical() << "shells not running or window not placed";
         return 1;
     }
 
@@ -141,14 +142,14 @@ int main(int argc, char** argv)
     const bool saving = args.value(1) == QLatin1String("save") && args.size() == 7;
     const bool serving = args.value(1) == QLatin1String("serve") && args.size() == 4;
     if (!saving && !serving) {
-        qCritical() << "usage: WidgetWindowHelper save <session id> <session key> <profile> <dir> <dir>"
-                    << "| serve <profile> <dir>";
+        sonicCritical() << "usage: WidgetWindowHelper save <session id> <session key> <profile> <dir> <dir>"
+                        << "| serve <profile> <dir>";
         return 2;
     }
     const QString profileName = saving ? args.at(4) : args.at(2);
     const Profile::Ptr profile = ProfileManager::instance()->loadProfile(profileName);
     if (!profile) {
-        qCritical() << "no profile" << profileName;
+        sonicCritical() << "no profile" << profileName;
         return 1;
     }
     return saving ? save(args, profile) : serve(app, args, profile);

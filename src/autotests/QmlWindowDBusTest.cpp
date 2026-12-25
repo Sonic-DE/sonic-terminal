@@ -21,6 +21,7 @@
 #include <QRegularExpression>
 #include <QTemporaryDir>
 #include <QTest>
+#include <Sonic/Logging/Log>
 
 #include <memory>
 #include <utility>
@@ -314,7 +315,7 @@ void QmlWindowDBusTest::testSessionRestore()
     QRect savedGeometry;
     const QStringList lines = QString::fromLocal8Bit(writer.readAllStandardOutput()).split(u'\n', Qt::SkipEmptyParts);
     for (const QString& line : lines) {
-        qInfo() << "saved" << line;
+        sonicInfo() << "saved" << line;
         const QStringList words = line.split(u' ');
         if (words.constFirst() == QLatin1String("directory")) {
             savedDirectories.append(line.section(u' ', 1));

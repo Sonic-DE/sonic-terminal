@@ -8,7 +8,7 @@
 #include "ViewManager.h"
 
 #include "config-konsole.h"
-#include "konsoledebug.h"
+#include <Sonic/Logging/Log>
 
 // Qt
 #include <optional>
@@ -1325,7 +1325,7 @@ void ViewManager::saveLayout(QString fileName)
 
     if (!jsonSplit.isEmpty()) {
         file.write(QJsonDocument(jsonSplit).toJson());
-        qDebug() << "Maybe was saved";
+        sonicDebug() << "Maybe was saved";
     }
 }
 
@@ -1452,7 +1452,7 @@ void ViewManager::restoreSessions(const KConfigGroup &group)
         Session *session = SessionManager::instance()->idToSession(id);
 
         if (session == nullptr) {
-            qWarning() << "Unable to load session with id" << id;
+            sonicWarning() << "Unable to load session with id" << id;
             // Force a creation of a default session below
             ids.clear();
             break;

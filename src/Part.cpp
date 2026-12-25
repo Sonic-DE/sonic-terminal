@@ -26,7 +26,6 @@
 #include "Emulation.h"
 #include "KonsoleSettings.h"
 #include "ViewManager.h"
-#include "konsoledebug.h"
 #include "profile/ProfileManager.h"
 #include "quick/ProfileEditor.h"
 #include "quick/ProfileListModel.h"
@@ -35,6 +34,12 @@
 #include "session/SessionManager.h"
 #include "terminalDisplay/TerminalDisplay.h"
 #include "widgets/ViewContainer.h"
+
+#include <Sonic/Logging/Logging>
+
+// The terminal part loads into other programs, such as file managers.
+SONIC_LOGGING_COMPONENT("org.sonicde.terminal.part")
+SONIC_LOGGING_AUTO_INSTALL()
 
 using namespace Konsole;
 
@@ -243,11 +248,11 @@ void Part::createSession(const QString &profileName, const QString &directory)
         if (activeSession && activeSession->isInContainer()) {
             session->setContainerContext(activeSession->containerContext());
         } else {
-            qDebug(KonsoleDebug) << "Active session is not in a container, cannot inherit container context.";
+            sonicDebug() << "Active session is not in a container, cannot inherit container context.";
         }
     } else {
-        qDebug(KonsoleDebug) << "Not inheriting container context because"
-                             << (profile->inheritContainerContext() ? "no plugged controller." : "inheritance is disabled in profile.");
+        sonicDebug() << "Not inheriting container context because"
+                     << (profile->inheritContainerContext() ? "no plugged controller." : "inheritance is disabled in profile.");
     }
 
     // override the default directory specified in the profile
@@ -355,7 +360,7 @@ bool Part::openUrl(const QUrl &url)
 
     setUrl(url);
     Q_EMIT setWindowCaption(url.toDisplayString(QUrl::PreferLocalFile));
-    ////qDebug() << "Set Window Caption to " << url.pathOrUrl();
+    ////sonicDebug() << "Set Window Caption to " << url.pathOrUrl();
     Q_EMIT started(nullptr);
 
     if (url.isLocalFile()) {

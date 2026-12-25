@@ -1,5 +1,10 @@
 include(ECMAddTests)
 
+# Tests compile the character and decoder objects themselves, so they need a component of their own.
+add_library(konsole_autotests_logging STATIC sonic_logging_component.cpp)
+target_link_libraries(konsole_autotests_logging PUBLIC Sonic::Logging)
+link_libraries(konsole_autotests_logging)
+
 if(KONSOLE_HAVE_XKBCOMMON)
     add_compile_definitions(HAVE_XKBCOMMON)
 

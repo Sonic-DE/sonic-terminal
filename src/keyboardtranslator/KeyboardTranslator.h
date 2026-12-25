@@ -11,15 +11,14 @@
 
 // Qt
 #include <QList>
-#include <QLoggingCategory>
 #include <QMetaType>
 #include <QMultiHash>
 #include <QString>
 
+#include <Sonic/Logging/Log>
+
 class QIODevice;
 class QTextStream;
-
-Q_DECLARE_LOGGING_CATEGORY(KonsoleKeyTrDebug)
 
 namespace Konsole
 {

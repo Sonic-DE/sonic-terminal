@@ -22,7 +22,7 @@
 #include "EscapeSequenceUrlExtractor.h"
 #include "Screen.h"
 #include "ShouldApplyProperty.h"
-#include "konsoledebug.h"
+#include <Sonic/Logging/Log>
 
 #include "history/HistoryTypeFile.h"
 #include "history/HistoryTypeNone.h"
@@ -47,7 +47,7 @@ SessionManager::SessionManager()
 SessionManager::~SessionManager()
 {
     if (!_sessions.isEmpty()) {
-        qCDebug(KonsoleDebug) << "Konsole SessionManager destroyed with" << _sessions.count() << "session(s) still alive";
+        sonicDebug() << "Konsole SessionManager destroyed with" << _sessions.count() << "session(s) still alive";
         // ensure that the Session doesn't later try to call back and do things to the
         // SessionManager
         for (Session *session : std::as_const(_sessions)) {
@@ -390,7 +390,7 @@ Session *SessionManager::idToSession(int id)
         }
     }
     // this should not happen
-    qCDebug(KonsoleDebug) << "Failed to find session for ID" << id;
+    sonicDebug() << "Failed to find session for ID" << id;
     return nullptr;
 }
 

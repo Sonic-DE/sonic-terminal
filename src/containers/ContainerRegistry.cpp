@@ -8,7 +8,7 @@
 #include "ContainerInfo.h"
 #include "DistroboxDetector.h"
 #include "ToolboxDetector.h"
-#include "src/konsoledebug.h"
+#include <Sonic/Logging/Log>
 
 #include "config-konsole.h"
 
@@ -32,7 +32,7 @@ ContainerRegistry *ContainerRegistry::instance()
 
 ContainerRegistry::ContainerRegistry()
 {
-    qDebug(KonsoleDebug) << "ContainerRegistry created";
+    sonicDebug() << "ContainerRegistry created";
     // Check for Flatpak environment - disable container support if detected
     // Note: this can do a blocking operation that checks for a `/.flatpak-info`
     //       file, which is less than ideal to do in a constructor.
@@ -60,7 +60,7 @@ ContainerRegistry::ContainerRegistry()
 void ContainerRegistry::registerDetector(std::unique_ptr<IContainerDetector> detector)
 {
     if (detector) {
-        qDebug(KonsoleDebug) << "Registering container detector:" << detector->typeId();
+        sonicDebug() << "Registering container detector:" << detector->typeId();
         connect(detector.get(), &IContainerDetector::listContainersFinished, this, &ContainerRegistry::onDetectorFinished);
         connect(detector.get(), &IContainerDetector::containersChanged, this, &ContainerRegistry::refreshContainers);
         _detectors.push_back(std::move(detector));
@@ -143,7 +143,7 @@ std::optional<ContainerInfo> ContainerRegistry::containerInfoFromOsc777(const QS
     const QString &command = params[1];
 
     if (command == QLatin1String("pop")) {
-        qCDebug(KonsoleDebug) << "OSC 777 container pop";
+        sonicDebug() << "OSC 777 container pop";
         return ContainerInfo{};
     }
 
@@ -155,7 +155,7 @@ std::optional<ContainerInfo> ContainerRegistry::containerInfoFromOsc777(const QS
     const QString &containerName = params[2];
     const QString &containerType = params[3];
 
-    qCDebug(KonsoleDebug) << "OSC 777 container push:" << containerName << "type:" << containerType;
+    sonicDebug() << "OSC 777 container push:" << containerName << "type:" << containerType;
 
     // Find a detector with matching typeId to build a proper ContainerInfo
     for (const auto &detector : _detectors) {

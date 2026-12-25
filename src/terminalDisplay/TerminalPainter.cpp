@@ -23,7 +23,6 @@
 // Qt
 #include <QChar>
 #include <QColor>
-#include <QDebug>
 #include <QElapsedTimer>
 #include <QPainter>
 #include <QPainterPath>

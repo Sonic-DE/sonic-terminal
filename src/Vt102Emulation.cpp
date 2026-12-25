@@ -39,7 +39,7 @@
 #include <xkbcommon/xkbcommon.h>
 #endif
 
-#include <konsoledebug.h>
+#include <Sonic/Logging/Log>
 
 using Konsole::Vt102Emulation;
 
@@ -97,18 +97,18 @@ Vt102Emulation::Vt102Emulation()
 #ifdef HAVE_XKBCOMMON
     _xkbData.context = xkb_context_new(XKB_CONTEXT_NO_FLAGS);
     if (!_xkbData.context) {
-        qCDebug(KonsoleDebug) << "win32-input-mode: FAILED to create xkb_context.";
+        sonicDebug() << "win32-input-mode: FAILED to create xkb_context.";
         _win32InputModeAvailable = false;
     } else {
         struct xkb_rule_names rules = { nullptr, nullptr, "us", nullptr, nullptr };
         _xkbData.keymap_us = xkb_keymap_new_from_names(_xkbData.context, &rules, XKB_KEYMAP_COMPILE_NO_FLAGS);
         if (!_xkbData.keymap_us) {
-            qCDebug(KonsoleDebug) << "win32-input-mode: FAILED to create US keymap.";
+            sonicDebug() << "win32-input-mode: FAILED to create US keymap.";
             _win32InputModeAvailable = false;
         } else {
             _xkbData.state_us = xkb_state_new(_xkbData.keymap_us);
             if (!_xkbData.state_us) {
-                qCDebug(KonsoleDebug) << "win32-input-mode: FAILED to create xkb_state.";
+                sonicDebug() << "win32-input-mode: FAILED to create xkb_state.";
                 _win32InputModeAvailable = false;
             }
         }
@@ -2449,7 +2449,7 @@ void Vt102Emulation::processGraphicsToken(int tokenSize)
                 int bpp = keys['f'] / 8;
                 qint64 bc = bpp * keys['s'] * keys['v'];
                 if (bc < 0 || bc > 0xFFFFFFFFu) {
-                    qCWarning(KonsoleDebug) << "image byteCount overflow:" << bc;
+                    sonicWarning() << "image byteCount overflow:" << bc;
                     imageData.clear();
                     return;
                 }
@@ -2474,7 +2474,7 @@ void Vt102Emulation::processGraphicsToken(int tokenSize)
 
             if (keys['f'] == 24 || keys['f'] == 32) {
                 if (unsigned(out.size()) < byteCount) {
-                    qCWarning(KonsoleDebug) << "Not enough image data" << out.size() << "require" << byteCount;
+                    sonicWarning() << "Not enough image data" << out.size() << "require" << byteCount;
                     imageData.clear();
                     return;
                 }
@@ -3664,7 +3664,7 @@ void Vt102Emulation::reportDecodingError(int token)
         outputError.append(QLatin1Char((token >> 16) & 0xff));
     }
 
-    qCDebug(KonsoleDebug).noquote() << outputError;
+    sonicDebug().noquote() << outputError;
 
     resetTokenizer();
 

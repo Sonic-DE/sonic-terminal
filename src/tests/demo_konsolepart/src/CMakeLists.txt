@@ -13,4 +13,5 @@ target_link_libraries(demo_konsolepart
     Qt::Widgets
     KF6::XmlGui
     KF6::WindowSystem
+    Sonic::Logging
 )

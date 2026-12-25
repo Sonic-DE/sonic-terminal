@@ -13,7 +13,8 @@ SonicDE's terminal app, with tabs, split views and profiles for working on the c
 - The terminal opens maximized again if you closed it maximized with "Remember window size" on,
   and without a title bar and frame when "Remove window titlebar and frame" is on.
 - You can drag tabs along the tab bar to reorder them again.
-- Behind the scenes: the terminal builds without compiler warnings.
+- The terminal embedded in other apps, such as the file manager, now keeps its messages in SonicDE's usual log files.
+- Behind the scenes: the terminal builds without compiler warnings, and all of its messages go through SonicDE's own logging.
 
 ## 26.08.3.2 (2026-11-29)
 

@@ -10,7 +10,7 @@
 // Konsole
 #include "KonsoleSettings.h"
 #include "characters/Character.h"
-#include "konsoledebug.h"
+#include <Sonic/Logging/Log>
 
 // System
 #include <cerrno>
@@ -64,15 +64,15 @@ HistoryFile::HistoryFile()
         // Validate file location
         const QFileInfo fi(fileLocation);
         if (fileLocation.isEmpty() || !fi.exists() || !fi.isDir() || !fi.isWritable()) {
-            qCWarning(KonsoleDebug) << "Invalid scrollback folder " << fileLocation << "; using "
-                                    << QStandardPaths::writableLocation(QStandardPaths::CacheLocation);
+            sonicWarning() << "Invalid scrollback folder " << fileLocation << "; using "
+                           << QStandardPaths::writableLocation(QStandardPaths::CacheLocation);
             // Per Qt docs, this path is never empty; not sure if that
             // means it always exists.
             fileLocation = QStandardPaths::writableLocation(QStandardPaths::CacheLocation);
             const QFileInfo fi2(fileLocation);
             if (!fi2.exists()) {
                 if (!QDir().mkpath(fileLocation)) {
-                    qCWarning(KonsoleDebug) << "Unable to create scrollback folder " << fileLocation;
+                    sonicWarning() << "Unable to create scrollback folder " << fileLocation;
                 }
             }
         }
@@ -83,7 +83,7 @@ HistoryFile::HistoryFile()
     _tmpFile.setFileTemplate(tmpFormat);
     if (_tmpFile.open()) {
 #if defined(Q_OS_LINUX)
-        qCDebug(KonsoleDebug, "HistoryFile: /proc/%lld/fd/%d", qApp->applicationPid(), _tmpFile.handle());
+        sonicDebug().noquote() << QString::asprintf("HistoryFile: /proc/%lld/fd/%d", qApp->applicationPid(), _tmpFile.handle());
 #endif
         // On some systems QTemporaryFile creates unnamed file.
         // Do not interfere in such cases.
@@ -124,7 +124,7 @@ void HistoryFile::map()
     // if mmap'ing fails, fall back to the read-lseek combination
     if (_fileMap == nullptr) {
         _readWriteBalance = 0;
-        qCDebug(KonsoleDebug) << "mmap'ing history failed.  errno = " << errno;
+        sonicDebug() << "mmap'ing history failed.  errno = " << errno;
     }
 }
 

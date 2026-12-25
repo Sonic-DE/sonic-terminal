@@ -11,7 +11,7 @@
 #include <QLockFile>
 #include <QTextStream>
 
-#include <QDebug>
+#include <Sonic/Logging/Log>
 
 #include <KConfig>
 #include <KConfigGroup>
@@ -242,8 +242,8 @@ void SaveHistoryAutoTask::updateByteLineAnchors()
             char c;
 
             if (!_destinationFile.getChar(&c)) {
-                qDebug() << "LINE " << (i + 1) << " (" << lineNumChars << ") : " << line;
-                qDebug() << "INVALID";
+                sonicDebug() << "LINE " << (i + 1) << " (" << lineNumChars << ") : " << line;
+                sonicDebug() << "INVALID";
                 return;
             }
 
@@ -251,13 +251,13 @@ void SaveHistoryAutoTask::updateByteLineAnchors()
         }
 
         currentByte = _destinationFile.pos();
-        qDebug() << "LINE " << (i + 1) << " (" << lineNumChars << ") : " << line;
+        sonicDebug() << "LINE " << (i + 1) << " (" << lineNumChars << ") : " << line;
     }
 
     if (_destinationFile.atEnd())
-        qDebug() << "VALID";
+        sonicDebug() << "VALID";
     else
-        qDebug() << "INVALID";
+        sonicDebug() << "INVALID";
 }
 
 const QPointer<Session> &SaveHistoryAutoTask::session() const

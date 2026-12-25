@@ -15,6 +15,7 @@
 #include <QHash>
 #include <QStandardPaths>
 #include <QTimer>
+#include <Sonic/Logging/Log>
 
 // KDE
 #include <KActionCollection>
@@ -281,7 +282,7 @@ bool Application::processTabsFromFileArgs(MainWindow *window)
     const QString tabsFileName(m_parser->value(QStringLiteral("tabs-from-file")));
     QFile tabsFile(tabsFileName);
     if (!tabsFile.open(QFile::ReadOnly)) {
-        qWarning() << "ERROR: Cannot open tabs file " << tabsFileName.toLocal8Bit().data();
+        sonicWarning() << "ERROR: Cannot open tabs file " << tabsFileName.toLocal8Bit().data();
         return false;
     }
 
@@ -305,13 +306,13 @@ bool Application::processTabsFromFileArgs(MainWindow *window)
             createTabFromArgs(window, lineTokens);
             sessions++;
         } else {
-            qWarning() << "Each line should contain at least one of 'command' and 'profile'.";
+            sonicWarning() << "Each line should contain at least one of 'command' and 'profile'.";
         }
     }
     tabsFile.close();
 
     if (sessions < 1) {
-        qWarning() << "No valid lines found in " << tabsFileName.toLocal8Bit().data();
+        sonicWarning() << "No valid lines found in " << tabsFileName.toLocal8Bit().data();
         return false;
     }
 

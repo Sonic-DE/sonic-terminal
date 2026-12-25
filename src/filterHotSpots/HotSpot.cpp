@@ -7,8 +7,8 @@
 
 #include "HotSpot.h"
 
-#include <QDebug>
 #include <QMouseEvent>
+#include <Sonic/Logging/Log>
 
 #include "FileFilterHotspot.h"
 #include "terminalDisplay/TerminalDisplay.h"
@@ -172,9 +172,9 @@ void HotSpot::keyReleaseEvent(TerminalDisplay *td, QKeyEvent *ev)
 
 void HotSpot::debug()
 {
-    qDebug() << this;
-    qDebug() << type();
-    qDebug() << _startLine << _endLine << _startColumn << _endColumn;
+    sonicDebug() << this;
+    sonicDebug() << type();
+    sonicDebug() << _startLine << _endLine << _startColumn << _endColumn;
 }
 
 bool Konsole::HotSpot::hasDragOperation() const

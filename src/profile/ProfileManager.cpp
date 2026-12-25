@@ -29,7 +29,7 @@
 #include "ProfileWriter.h"
 #include "quick/FrameworkDialogScope.h"
 
-Q_LOGGING_CATEGORY(KonsoleProfileDebug, "org.kde.konsole.profile", QtDebugMsg)
+#include <Sonic/Logging/Log>
 
 using namespace Konsole;
 
@@ -168,7 +168,7 @@ Profile::Ptr ProfileManager::loadProfile(const QString &shortPath)
     PopStackOnExit<QString> popGuardOnExit(recursionGuard);
 
     if (recursionGuard.contains(path)) {
-        qCDebug(KonsoleProfileDebug) << "Ignoring attempt to load profile recursively from" << path;
+        sonicDebug() << "Ignoring attempt to load profile recursively from" << path;
         return _builtinProfile;
     }
     recursionGuard.push(path);
@@ -186,17 +186,17 @@ Profile::Ptr ProfileManager::loadProfile(const QString &shortPath)
         Profile::Ptr parentProfile = loadProfile(parentProfilePath);
         // To avoid crashes make sure to NOT set an invalid parent
         if (parentProfile == nullptr) {
-            qCDebug(KonsoleProfileDebug) << "Profile " << newProfile->name() << " has an invalid parent " << parentProfilePath;
+            sonicDebug() << "Profile " << newProfile->name() << " has an invalid parent " << parentProfilePath;
         } else {
             newProfile->setParent(parentProfile);
         }
     }
 
     if (!result) {
-        qCDebug(KonsoleProfileDebug) << "Could not load profile from " << path;
+        sonicDebug() << "Could not load profile from " << path;
         return Profile::Ptr();
     } else if (newProfile->name().isEmpty()) {
-        qCWarning(KonsoleProfileDebug) << path << " does not have a valid name, ignoring.";
+        sonicWarning() << path << " does not have a valid name, ignoring.";
         return Profile::Ptr();
     } else {
         addProfile(newProfile);
@@ -383,7 +383,7 @@ bool ProfileManager::deleteProfile(Profile::Ptr profile)
         // try to delete the config file
         if (profile->isPropertySet(Profile::Path) && QFile::exists(profile->path())) {
             if (!QFile::remove(profile->path())) {
-                qCDebug(KonsoleProfileDebug) << "Could not delete profile: " << profile->path() << "The file is most likely in a directory which is read-only.";
+                sonicDebug() << "Could not delete profile: " << profile->path() << "The file is most likely in a directory which is read-only.";
 
                 return false;
             }

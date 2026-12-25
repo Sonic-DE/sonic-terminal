@@ -7,8 +7,10 @@
 #include "demo_konsolepart.h"
 
 #include <QApplication>
-#include <QDebug>
 #include <QMenu>
+#include <Sonic/Logging/Log>
+
+SONIC_LOGGING_COMPONENT("org.sonicde.terminal.demo-part")
 #include <QMenuBar>
 
 #include <KPluginFactory>
@@ -48,9 +50,9 @@ demo_konsolepart::demo_konsolepart()
     bool blurEnabled = false;
     bool invoked = QMetaObject::invokeMethod(_terminalPart, "isBlurEnabled", Qt::DirectConnection, Q_RETURN_ARG(bool, blurEnabled));
     if (!invoked) {
-        qWarning() << "isBlurEnabled invocation failed; using default:" << blurEnabled;
+        sonicWarning() << "isBlurEnabled invocation failed; using default:" << blurEnabled;
     } else {
-        qWarning() << "blur enabled: " << blurEnabled;
+        sonicWarning() << "blur enabled: " << blurEnabled;
     }
     KWindowEffects::enableBlurBehind(windowHandle(), blurEnabled);
 }

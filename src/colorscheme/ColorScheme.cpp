@@ -24,7 +24,7 @@
 #include <random>
 
 // Konsole
-#include "colorschemedebug.h"
+#include <Sonic/Logging/Log>
 
 // define DEBUG_LOADING_TIME
 #ifdef DEBUG_LOADING_TIME
@@ -246,7 +246,7 @@ void ColorScheme::setColorTableEntry(int index, const QColor &entry)
         _table[index] = entry;
     } else {
         _table[index] = defaultTable[index];
-        qCDebug(ColorSchemeDebug) << "ColorScheme" << name() << "has an invalid color index" << index << ", using default table color";
+        sonicDebug() << "ColorScheme" << name() << "has an invalid color index" << index << ", using default table color";
     }
 }
 
@@ -419,7 +419,7 @@ bool ColorScheme::hasDarkBackground() const
 void ColorScheme::setOpacity(qreal opacity)
 {
     if (opacity < 0.0 || opacity > 1.0) {
-        qCDebug(ColorSchemeDebug) << "ColorScheme" << name() << "has an invalid opacity" << opacity << "using 1";
+        sonicDebug() << "ColorScheme" << name() << "has an invalid opacity" << opacity << "using 1";
         opacity = 1.0;
     }
     _opacity = opacity;
@@ -466,7 +466,7 @@ void ColorScheme::read(const KConfig &config)
     }
 
 #ifdef DEBUG_LOADING_TIME
-    qDebug() << name() << "loaded in" << t.elapsed() << "ms";
+    sonicDebug() << name() << "loaded in" << t.elapsed() << "ms";
 #endif
 }
 
@@ -487,16 +487,16 @@ void ColorScheme::readColorEntry(const KConfig &config, int index)
     const auto readAndCheckConfigEntry = [&](const char *key, double min, double max) -> double {
         const double value = configGroup.readEntry(key, min);
         if (min > value || value > max) {
-            qCDebug(ColorSchemeDebug) << QStringLiteral(
-                                             "Color scheme \"%1\": color index 2 has an invalid value: %3 = %4. "
-                                             "Allowed value range: %5 - %6. Using %7.")
-                                             .arg(name())
-                                             .arg(index)
-                                             .arg(QLatin1String(key))
-                                             .arg(value, 0, 'g', 1)
-                                             .arg(min, 0, 'g', 1)
-                                             .arg(max, 0, 'g', 1)
-                                             .arg(min, 0, 'g', 1);
+            sonicDebug() << QStringLiteral(
+                "Color scheme \"%1\": color index 2 has an invalid value: %3 = %4. "
+                "Allowed value range: %5 - %6. Using %7.")
+                                .arg(name())
+                                .arg(index)
+                                .arg(QLatin1String(key))
+                                .arg(value, 0, 'g', 1)
+                                .arg(min, 0, 'g', 1)
+                                .arg(max, 0, 'g', 1)
+                                .arg(min, 0, 'g', 1);
             return min;
         }
         return value;

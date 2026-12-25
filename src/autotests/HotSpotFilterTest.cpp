@@ -7,6 +7,7 @@
 #include "HotSpotFilterTest.h"
 #include "filterHotSpots/HotSpot.h"
 #include <QTest>
+#include <Sonic/Logging/Log>
 
 QTEST_GUILESS_MAIN(HotSpotFilterTest)
 
@@ -117,7 +118,7 @@ void HotSpotFilterTest::testUrlFilterRegex()
 
     const QRegularExpression &regex = Konsole::UrlFilter::FullUrlRegExp;
     const QRegularExpressionMatch match = regex.match(url);
-    // qDebug() << match;
+    // sonicDebug() << match;
 
     QCOMPARE(match.hasMatch(), matchResult);
     if (matchResult) {
@@ -176,7 +177,7 @@ void HotSpotFilterTest::testUrlFilter()
 
     const QRegularExpression &regex = Konsole::UrlFilter::FullUrlRegExp;
     const QRegularExpressionMatch match = regex.match(url);
-    // qDebug() << match;
+    // sonicDebug() << match;
 
     QCOMPARE(match.hasMatch(), matchResult);
     if (matchResult) {

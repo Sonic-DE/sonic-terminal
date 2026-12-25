@@ -25,6 +25,7 @@ target_link_libraries(konsolecontainers
     Qt::Widgets
     KF6::I18n
     KF6::CoreAddons  # For KSandbox
+    Sonic::Logging
 )
 
 if(HAVE_KAPSULE)

@@ -9,12 +9,13 @@
 
 // KDE
 #include <QTest>
+#include <Sonic/Logging/Log>
 
 using namespace Konsole;
 
 void SessionManagerTest::testWarnNotImplemented()
 {
-    qWarning() << "SessionManager tests not implemented";
+    sonicWarning() << "SessionManager tests not implemented";
 }
 
 void SessionManagerTest::init()

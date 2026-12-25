@@ -13,7 +13,6 @@
 
 #include <QApplication>
 #include <QClipboard>
-#include <QDebug>
 #include <QDrag>
 #include <QMimeData>
 #include <QMouseEvent>

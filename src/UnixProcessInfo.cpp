@@ -18,8 +18,8 @@
 #include <unistd.h>
 
 // Qt
-#include <QDebug>
 #include <QtGlobal>
+#include <Sonic/Logging/Log>
 
 #if defined(Q_OS_FREEBSD) || defined(Q_OS_OPENBSD) || defined(Q_OS_MACOS)
 #include <QSharedPointer>
@@ -86,7 +86,7 @@ void UnixProcessInfo::readUserName()
         setUserName(QLatin1String(passwdStruct.pw_name));
     } else {
         setUserName(QString());
-        qWarning() << "getpwuid_r returned error : " << getpwStatus;
+        sonicWarning() << "getpwuid_r returned error : " << getpwStatus;
     }
     delete[] getpwBuffer;
 }
@@ -123,14 +123,14 @@ QSharedPointer<struct kinfo_proc> UnixProcessInfo::getProcInfoStruct(int *manage
     size_t structLength;
 
     if (::sysctl(managementInfoBase, mibCount, NULL, &structLength, NULL, 0) == -1) {
-        qWarning() << "first sysctl() call failed with code " << errno;
+        sonicWarning() << "first sysctl() call failed with code " << errno;
         return nullptr;
     }
 
     QSharedPointer<struct kinfo_proc> kInfoProc(new struct kinfo_proc[structLength]);
 
     if (::sysctl(managementInfoBase, mibCount, kInfoProc.get(), &structLength, NULL, 0) == -1) {
-        qWarning() << "second sysctl() call failed with code " << errno;
+        sonicWarning() << "second sysctl() call failed with code " << errno;
         return nullptr;
     }
 

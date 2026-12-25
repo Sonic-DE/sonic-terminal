@@ -31,12 +31,12 @@
 #include <KShell>
 
 #include "KonsoleSettings.h"
-#include "konsoledebug.h"
 #include "profile/Profile.h"
 #include "quick/CompatWindows.h"
 #include "quick/FrameworkDialogScope.h"
 #include "session/SessionManager.h"
 #include "terminalDisplay/TerminalDisplay.h"
+#include <Sonic/Logging/Log>
 
 using namespace Konsole;
 
@@ -139,14 +139,14 @@ void FileFilterHotSpot::openWithEditorFromProfile(const QString &fullCmd, const 
     // PDF we should let the system default app open it.
     QMimeDatabase mdb;
     const auto mimeType = mdb.mimeTypeForFile(path);
-    qCDebug(KonsoleDebug) << "FileFilterHotSpot: mime type for" << path << ":" << mimeType;
+    sonicDebug() << "FileFilterHotSpot: mime type for" << path << ":" << mimeType;
 
     if (!mimeType.inherits(QStringLiteral("text/plain"))) {
         openWithSysDefaultApp(path);
         return;
     }
 
-    qCDebug(KonsoleDebug) << "fullCmd:" << fullCmd;
+    sonicDebug() << "fullCmd:" << fullCmd;
 
     KService::Ptr service(new KService(QString(), fullCmd, QString()));
 
@@ -290,7 +290,7 @@ void FileFilterHotSpot::thumbnailRequested()
     _previewJob = new KIO::PreviewJob(KFileItemList({fileItem()}), QSize(size, size));
     connect(_previewJob, &KIO::PreviewJob::gotPreview, this, &FileFilterHotSpot::showThumbnail);
     connect(_previewJob, &KIO::PreviewJob::failed, this, [] {
-        qCDebug(KonsoleDebug) << "Error generating the preview" << _previewJob->errorString();
+        sonicDebug() << "Error generating the preview" << _previewJob->errorString();
         QToolTip::hideText();
     });
 

@@ -50,11 +50,11 @@ namespace Konsole
  *      bool ok;
  *
  *      QString name = info->name(&ok);
- *      if ( ok ) qDebug() << "process name - " << name;
+ *      if ( ok ) sonicDebug() << "process name - " << name;
  *      int parentPid = info->parentPid(&ok);
- *      if ( ok ) qDebug() << "parent process - " << parentPid;
+ *      if ( ok ) sonicDebug() << "parent process - " << parentPid;
  *      int foregroundPid = info->foregroundPid(&ok);
- *      if ( ok ) qDebug() << "foreground process - " << foregroundPid;
+ *      if ( ok ) sonicDebug() << "foreground process - " << foregroundPid;
  *   }
  * @endcode
  */

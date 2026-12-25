@@ -13,15 +13,6 @@ ki18n_wrap_ui(konsole_colorscheme_SRCS
     ColorSchemeEditor.ui
 )
 
-ecm_qt_declare_logging_category(
-    konsole_colorscheme_SRCS
-    HEADER colorschemedebug.h
-    IDENTIFIER ColorSchemeDebug
-    CATEGORY_NAME org.kde.konsole.colorScheme
-    DESCRIPTION "Konsole - colorscheme"
-    EXPORT KONSOLE
-)
-
 add_library(konsolecolorscheme
     STATIC
     ${konsole_colorscheme_SRCS}

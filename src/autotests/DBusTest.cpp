@@ -15,6 +15,7 @@
 #include <QRandomGenerator>
 #include <QSignalSpy>
 #include <QStandardPaths>
+#include <Sonic/Logging/Log>
 
 using namespace Konsole;
 
@@ -199,7 +200,7 @@ void DBusTest::testSessions()
 
     QStringList prevEnv = listReply.value();
     // for (int i = 0; i < prevEnv.size(); ++i)
-    //    qDebug()<< prevEnv.at(i).toLocal8Bit().constData() << endl;
+    //    sonicDebug()<< prevEnv.at(i).toLocal8Bit().constData() << endl;
 
     voidReply = iface.call(QStringLiteral("setEnvironment"), QStringList());
     QVERIFY(voidReply.isValid());

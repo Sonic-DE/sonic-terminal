@@ -13,6 +13,7 @@
 // Qt
 #include <QFile>
 #include <QTextStream>
+#include <Sonic/Logging/Log>
 
 // Konsole decoders
 #include <HTMLDecoder.h>
@@ -574,9 +575,9 @@ void toDebug(const Character *s, int count, bool wrapped = false)
     QString out;
     std::for_each_n(s, count, [&out](const Character &i) { out += i.character; });
     if (wrapped) {
-        qDebug() << out << "*wrapped*";
+        sonicDebug() << out << "*wrapped*";
     } else {
-        qDebug() << out;
+        sonicDebug() << out;
     }
 }
 void toDebug(const QVector<Character> &s, bool wrapped = false)

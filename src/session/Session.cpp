@@ -65,10 +65,10 @@
 #include "history/HistoryTypeFile.h"
 #include "history/HistoryTypeNone.h"
 #include "history/compact/CompactHistoryType.h"
-#include "konsoledebug.h"
 #include "profile/Profile.h"
 #include "profile/ProfileManager.h"
 #include "quick/CompatWindows.h"
+#include <Sonic/Logging/Log>
 
 #include "terminalDisplay/TerminalDisplay.h"
 #include "terminalDisplay/TerminalScrollBar.h"
@@ -165,7 +165,7 @@ Session::~Session()
 void Session::openTeletype(int fd, bool runShell)
 {
     if (isRunning()) {
-        qWarning() << "Attempted to open teletype in a running session.";
+        sonicWarning() << "Attempted to open teletype in a running session.";
         return;
     }
 
@@ -436,7 +436,7 @@ QString Session::checkProgram(const QString& program)
     exec = KShell::tildeExpand(exec);
     const QString pexec = QStandardPaths::findExecutable(exec);
     if (pexec.isEmpty()) {
-        qCritical() << i18n("Could not find binary: ") << exec;
+        sonicCritical() << i18n("Could not find binary: ") << exec;
         return QString();
     }
 
@@ -486,7 +486,7 @@ static QStringList postProcessArgs(const QStringList& contextArgs, const QString
     arguments << args;
     return arguments;
 #else
-    qCritical() << "Should never get called on windows";
+    sonicCritical() << "Should never get called on windows";
     return {};
 #endif
 }
@@ -495,16 +495,16 @@ void Session::run()
 {
     // FIXME: run() is called twice in some instances
     if (isRunning()) {
-        qCDebug(KonsoleDebug) << "Attempted to re-run an already running session (" << processId() << ")";
+        sonicDebug() << "Attempted to re-run an already running session (" << processId() << ")";
         return;
     }
 
     // check that everything is in place to run the session
     if (_program.isEmpty()) {
-        qWarning() << "Program to run not set.";
+        sonicWarning() << "Program to run not set.";
     }
     if (_arguments.isEmpty()) {
-        qWarning() << "No command line arguments specified.";
+        sonicWarning() << "No command line arguments specified.";
     }
     if (_uniqueIdentifier.isNull()) {
         _uniqueIdentifier = QUuid::createUuid();
@@ -563,9 +563,9 @@ void Session::run()
 
     // If we have a container context to enter, wrap the command
     if (_containerContext.isValid() && ContainerRegistry::instance()->isEnabled()) {
-        qDebug(KonsoleDebug) << "Entering container context:" << _containerContext.name;
+        sonicDebug() << "Entering container context:" << _containerContext.name;
         QStringList entryCmd = ContainerRegistry::instance()->entryCommand(_containerContext);
-        qDebug(KonsoleDebug) << "Container entry command:" << entryCmd;
+        sonicDebug() << "Container entry command:" << entryCmd;
         if (!entryCmd.isEmpty()) {
             // Replace exec and arguments with container entry command
             // The container entry command will spawn the shell inside the container
@@ -574,8 +574,8 @@ void Session::run()
             _enteredViaContainerCommand = true;
         }
     } else {
-        qDebug(KonsoleDebug) << "Container context is " << (_containerContext.isValid() ? "valid" : "invalid") << "but container support is"
-                             << (ContainerRegistry::instance()->isEnabled() ? "enabled" : "disabled");
+        sonicDebug() << "Container context is " << (_containerContext.isValid() ? "valid" : "invalid") << "but container support is"
+                     << (ContainerRegistry::instance()->isEnabled() ? "enabled" : "disabled");
     }
 
     if (!_initialWorkingDir.isEmpty()) {
@@ -965,7 +965,7 @@ void Session::sendSignal(int signal)
     if (ok) {
         ::kill(pid, signal);
     } else {
-        qWarning() << "foreground process id not set, unable to send signal " << signal;
+        sonicWarning() << "foreground process id not set, unable to send signal " << signal;
     }
 #else
     // FIXME: Can we do this on windows?
@@ -1058,7 +1058,7 @@ bool Session::closeInNormalWay()
         return true;
     }
 
-    qWarning() << "Process " << processId() << " did not die with SIGHUP";
+    sonicWarning() << "Process " << processId() << " did not die with SIGHUP";
     _shellProcess->closePty();
     return (_shellProcess->waitForFinished(1000));
 #endif
@@ -1075,7 +1075,7 @@ bool Session::closeInForceWay()
     if (kill(SIGKILL)) {
         return true;
     } else {
-        qWarning() << "Process " << processId() << " did not die with SIGKILL";
+        sonicWarning() << "Process " << processId() << " did not die with SIGKILL";
         return false;
     }
 #endif
@@ -1803,8 +1803,8 @@ ContainerInfo Session::containerContext() const
 void Session::setContainerContext(const ContainerInfo& newContext)
 {
     if (newContext != _containerContext) {
-        qDebug(KonsoleDebug) << "Container context changed to:" << newContext.name << "("
-                             << (newContext.detector ? newContext.detector->typeId() : QStringLiteral("none")) << ")";
+        sonicDebug() << "Container context changed to:" << newContext.name << "("
+                     << (newContext.detector ? newContext.detector->typeId() : QStringLiteral("none")) << ")";
         ContainerInfo oldContext = _containerContext;
         _containerContext = newContext;
 
@@ -1848,7 +1848,7 @@ void Session::updateContainerContext()
     if (_containerContext.hostPid.has_value()) {
         if (_foregroundPid == _containerContext.hostPid.value()) {
             // Foreground PID returned to host shell - container exited (pop or crash)
-            qCDebug(KonsoleDebug) << "Foreground returned to host PID" << _foregroundPid << "- clearing OSC 777 container context";
+            sonicDebug() << "Foreground returned to host PID" << _foregroundPid << "- clearing OSC 777 container context";
             setContainerContext(ContainerInfo{});
         }
         // Don't do polling-based detection while in an OSC 777-detected container

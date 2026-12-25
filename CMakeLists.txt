@@ -33,7 +33,6 @@ include(ECMMarkNonGuiExecutable)
 include(ECMGenerateHeaders)
 include(GenerateExportHeader)
 include(FeatureSummary)
-include(ECMQtDeclareLoggingCategory)
 include(KDEClangFormat)
 include(KDEGitCommitHooks)
 include(CheckFunctionExists)
@@ -67,7 +66,7 @@ ecm_find_qmlmodule(org.kde.qqc2desktopstyle.private REQUIRED)
 # KeySequenceItem: the Profiles settings page's shortcuts.
 ecm_find_qmlmodule(org.kde.kquickcontrols REQUIRED)
 
-find_package(SonicLogging 6.31.0 REQUIRED)
+find_package(SonicLogging ${KF6_DEP_VERSION} REQUIRED)
 find_package(SonicIpc 6.31.0 REQUIRED)
 
 find_package(KF6 ${KF6_DEP_VERSION} REQUIRED
@@ -173,12 +172,6 @@ if(INSTALL_ICONS)
     include(ECMInstallIcons)
     ecm_install_icons( ICONS ${ICONS_SRCS} DESTINATION ${KDE_INSTALL_ICONDIR} )
 endif()
-
-ecm_qt_install_logging_categories(
-    EXPORT KONSOLE
-    FILE konsole.categories
-    DESTINATION "${KDE_INSTALL_LOGGINGCATEGORIESDIR}"
-)
 
 ki18n_install( po )
 if(KF6DocTools_FOUND)

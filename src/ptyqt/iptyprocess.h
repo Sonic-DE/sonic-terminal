@@ -5,7 +5,6 @@
 #ifndef IPTYPROCESS_H
 #define IPTYPROCESS_H
 
-#include <QDebug>
 #include <QIODevice>
 #include <QObject>
 #include <QString>

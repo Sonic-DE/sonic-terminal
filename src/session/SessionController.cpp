@@ -66,7 +66,7 @@
 #include "SaveHistoryTask.h"
 #include "ScreenWindow.h"
 #include "SearchHistoryTask.h"
-#include "konsoledebug.h"
+#include <Sonic/Logging/Log>
 
 #include "filterHotSpots/ColorFilter.h"
 #include "filterHotSpots/EscapeSequenceUrlFilter.h"
@@ -467,8 +467,8 @@ void SessionController::openUrl(const QUrl &url)
         FrameworkDialogScope scope(QStringLiteral("bookmark error"));
         KMessageBox::error(view()->window(), i18n("Konsole does not know how to open the bookmark: ") + url.toDisplayString());
 
-        qCDebug(KonsoleDebug) << "Unable to open bookmark at url" << url << ", I do not know"
-                              << " how to handle the protocol " << url.scheme();
+        sonicDebug() << "Unable to open bookmark at url" << url << ", I do not know"
+                     << " how to handle the protocol " << url.scheme();
     }
 }
 
@@ -1216,7 +1216,7 @@ void SessionController::closeSession()
         }
 
         if (!session()->closeInForceWay()) {
-            qCDebug(KonsoleDebug) << "Konsole failed to close a session in any way.";
+            sonicDebug() << "Konsole failed to close a session in any way.";
             return;
         }
     }
@@ -1823,7 +1823,7 @@ void SessionController::showHistoryOptions()
 }
 void SessionController::sessionResizeRequest(const QSize &size)
 {
-    ////qDebug() << "View resize requested to " << size;
+    ////sonicDebug() << "View resize requested to " << size;
     view()->setSize(size.width(), size.height());
 }
 void SessionController::scrollBackOptionsChanged(int mode, int lines)
@@ -2041,7 +2041,7 @@ bool SessionController::isCopyInputActive() const
 void SessionController::sessionAttributeChanged()
 {
     if (_sessionIconName != session()->iconName()) {
-        qCDebug(KonsoleDebug) << "sessionAttributeChanged: TP 1.1";
+        sonicDebug() << "sessionAttributeChanged: TP 1.1";
         updateSessionIcon();
     }
 
@@ -2168,7 +2168,7 @@ void SessionController::showDisplayContextMenu(const QPoint &position)
         appendHamburgerMenuIfNeeded(popup.data());
 
         // they are here.
-        // qDebug() << popup->actions().indexOf(contentActions[0]) << popup->actions().indexOf(contentActions[1]) << popup->actions()[3];
+        // sonicDebug() << popup->actions().indexOf(contentActions[0]) << popup->actions().indexOf(contentActions[1]) << popup->actions()[3];
         QAction *chosen = popup->exec(QCursor::pos());
 
         // check for validity of the pointer to the popup menu
@@ -2190,8 +2190,8 @@ void SessionController::showDisplayContextMenu(const QPoint &position)
             chosen->trigger();
         }
     } else {
-        qCDebug(KonsoleDebug) << "Unable to display popup menu for session" << session()->title(Session::NameRole)
-                              << ", no GUI factory available to build the popup.";
+        sonicDebug() << "Unable to display popup menu for session" << session()->title(Session::NameRole)
+                     << ", no GUI factory available to build the popup.";
     }
 }
 

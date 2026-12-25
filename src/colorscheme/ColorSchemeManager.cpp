@@ -10,7 +10,7 @@
 // Own
 #include "ColorSchemeManager.h"
 
-#include "colorschemedebug.h"
+#include <Sonic/Logging/Log>
 
 // Qt
 #include <QDir>
@@ -49,7 +49,7 @@ QList<std::shared_ptr<const ColorScheme>> ColorSchemeManager::allColorSchemes()
     }
 
     if (failed > 0) {
-        qCDebug(ColorSchemeDebug) << "failed to load " << failed << " color schemes.";
+        sonicDebug() << "failed to load " << failed << " color schemes.";
     }
 
     return ret;
@@ -69,14 +69,14 @@ std::shared_ptr<const ColorScheme> ColorSchemeManager::loadColorScheme(const QSt
     scheme->read(config);
 
     if (scheme->name().isEmpty()) {
-        qCDebug(ColorSchemeDebug) << "Color scheme in" << filePath << "does not have a valid name and was not loaded.";
+        sonicDebug() << "Color scheme in" << filePath << "does not have a valid name and was not loaded.";
         return nullptr;
     }
 
     if (!_colorSchemes.contains(name)) {
         _colorSchemes.insert(scheme->name(), scheme);
     } else {
-        // qDebug() << "color scheme with name" << scheme->name() << "has already been" <<
+        // sonicDebug() << "color scheme with name" << scheme->name() << "has already been" <<
         //         "found, replacing.";
 
         _colorSchemes[name] = scheme;
@@ -147,7 +147,7 @@ bool ColorSchemeManager::deleteColorScheme(const QString &name)
         _colorSchemes.remove(name);
         return true;
     }
-    qCDebug(ColorSchemeDebug) << "Failed to remove color scheme -" << path;
+    sonicDebug() << "Failed to remove color scheme -" << path;
     return false;
 }
 
@@ -161,7 +161,7 @@ std::shared_ptr<const ColorScheme> ColorSchemeManager::findColorScheme(const QSt
     // Konsole will create a sub-folder in that case (bko 315086)
     // More code will have to go in to prevent the users from doing that.
     if (name.contains(QLatin1String("/"))) {
-        qCDebug(ColorSchemeDebug) << name << " has an invalid character / in the name ... skipping";
+        sonicDebug() << name << " has an invalid character / in the name ... skipping";
         return defaultColorScheme();
     }
 
@@ -177,7 +177,7 @@ std::shared_ptr<const ColorScheme> ColorSchemeManager::findColorScheme(const QSt
     // look for this color scheme
     QString path = findColorSchemePath(name);
     if (path.isEmpty()) {
-        qCDebug(ColorSchemeDebug) << "Could not find color scheme - " << name;
+        sonicDebug() << "Could not find color scheme - " << name;
         return nullptr;
     }
     return loadColorScheme(path);

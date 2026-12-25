@@ -42,7 +42,7 @@ void KeyboardTranslatorManager::addTranslator(KeyboardTranslator *translator)
     _translators.insert(translator->name(), translator);
 
     if (!saveTranslator(translator)) {
-        qCDebug(KonsoleKeyTrDebug) << "Unable to save translator" << translator->name() << "to disk.";
+        sonicDebug() << "Unable to save translator" << translator->name() << "to disk.";
     }
 }
 
@@ -56,7 +56,7 @@ bool KeyboardTranslatorManager::deleteTranslator(const QString &name)
         _translators.remove(name);
         return true;
     }
-    qCDebug(KonsoleKeyTrDebug) << "Failed to remove translator - " << path;
+    sonicDebug() << "Failed to remove translator - " << path;
     return false;
 }
 
@@ -129,7 +129,7 @@ const KeyboardTranslator *KeyboardTranslatorManager::findTranslator(const QStrin
     if (translator != nullptr) {
         _translators[name] = translator;
     } else if (!name.isEmpty()) {
-        qCDebug(KonsoleKeyTrDebug) << "Unable to load translator" << name;
+        sonicDebug() << "Unable to load translator" << name;
     }
 
     return translator;
@@ -141,11 +141,11 @@ bool KeyboardTranslatorManager::saveTranslator(const KeyboardTranslator *transla
     QDir().mkpath(dir);
     const QString path = dir + translator->name() + QStringLiteral(".keytab");
 
-    ////qDebug() << "Saving translator to" << path;
+    ////sonicDebug() << "Saving translator to" << path;
 
     QFile destination(path);
     if (!destination.open(QIODevice::WriteOnly | QIODevice::Text)) {
-        qCDebug(KonsoleKeyTrDebug) << "Unable to save keyboard translation:" << destination.errorString();
+        sonicDebug() << "Unable to save keyboard translation:" << destination.errorString();
         return false;
     }
 

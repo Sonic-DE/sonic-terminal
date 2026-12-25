@@ -11,7 +11,7 @@
 #include "NullProcessInfo.h"
 #include "ProcessInfo.h"
 #include "UnixProcessInfo.h"
-#include "konsoledebug.h"
+#include <Sonic/Logging/Log>
 
 // Unix
 #ifndef Q_OS_WIN
@@ -647,7 +647,7 @@ private:
         const QString oldAppCGroupPath(getProcCGroup(selfPid));
 
         auto appUnitName = QStringLiteral("app-%1-%2.scope").arg(QGuiApplication::desktopFileName()).arg(selfPid);
-        qCDebug(KonsoleDebug) << "Creating scope" << appUnitName;
+        sonicDebug() << "Creating scope" << appUnitName;
 
         // create application unit
         VariantList properties;
@@ -1030,7 +1030,7 @@ protected:
 
         len = sizeof(buf);
         if (::sysctl(managementInfoBase, 3, buf, &len, NULL, 0) == -1) {
-            qWarning() << "sysctl() call failed with code" << errno;
+            sonicWarning() << "sysctl() call failed with code" << errno;
             return false;
         }
 
@@ -1110,7 +1110,7 @@ private:
 
             buf = nbuf;
             rc = ::sysctl(managementInfoBase, 4, buf, &len, NULL, 0);
-            qWarning() << "sysctl() call failed with code" << errno;
+            sonicWarning() << "sysctl() call failed with code" << errno;
         } while (rc == -1 && errno == ENOMEM);
 
         if (nbuf == NULL || rc == -1) {
@@ -1256,7 +1256,7 @@ private:
 
         // It is not clear on why this fails for some commands
         if (sysctl(managementInfoBase, 3, nullptr, &size, nullptr, 0) == -1) {
-            qWarning() << "OS_MACOS: unable to obtain argument size for " << pid;
+            sonicWarning() << "OS_MACOS: unable to obtain argument size for " << pid;
             return false;
         }
 
@@ -1265,7 +1265,7 @@ private:
         procargs.resize(argmax);
 
         if (sysctl(managementInfoBase, 3, &procargs[0], &size, nullptr, 0) == -1) {
-            qWarning() << "OS_MACOS: unable to obtain arguments for " << pid;
+            sonicWarning() << "OS_MACOS: unable to obtain arguments for " << pid;
             return false;
         } else {
             auto args = QString::fromStdString(procargs);

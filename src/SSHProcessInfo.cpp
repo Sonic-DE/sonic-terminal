@@ -19,7 +19,7 @@
 #endif // Q_OS_WIN
 
 // Qt
-#include <QDebug>
+#include <Sonic/Logging/Log>
 
 using namespace Konsole;
 
@@ -37,9 +37,9 @@ SSHProcessInfo::SSHProcessInfo(const ProcessInfo &process)
 
     if (!ok || name != QLatin1String("ssh")) {
         if (!ok) {
-            qWarning() << "Could not read process info";
+            sonicWarning() << "Could not read process info";
         } else {
-            qWarning() << "Process is not a SSH process";
+            sonicWarning() << "Process is not a SSH process";
         }
 
         return;
@@ -135,7 +135,7 @@ SSHProcessInfo::SSHProcessInfo(const ProcessInfo &process)
             }
         }
     } else {
-        qWarning() << "Could not read arguments";
+        sonicWarning() << "Could not read arguments";
 
         return;
     }

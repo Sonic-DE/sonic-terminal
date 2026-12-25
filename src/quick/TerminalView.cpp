@@ -34,6 +34,7 @@
 #include <QSurfaceFormat>
 #include <QTimer>
 #include <QVBoxLayout>
+#include <Sonic/Logging/Log>
 
 #include <KCursor>
 #include <KIO/DropJob>
@@ -741,10 +742,10 @@ static UCharDirection BiDiClass([[maybe_unused]] const void* context, UChar32 c)
 int TerminalView::loc(int x, int y) const
 {
     if (y < 0 || y > _lines) {
-        qDebug() << "Y: " << y << "Lines" << _lines;
+        sonicDebug() << "Y: " << y << "Lines" << _lines;
     }
     if (x < 0 || x > _columns) {
-        qDebug() << "X" << x << "Columns" << _columns;
+        sonicDebug() << "X" << x << "Columns" << _columns;
     }
 
     Q_ASSERT(y >= 0 && y < _lines);

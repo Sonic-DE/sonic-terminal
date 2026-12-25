@@ -12,7 +12,6 @@
 // Qt
 #include <QKeySequence>
 #include <QList>
-#include <QLoggingCategory>
 #include <QStringList>
 
 #include <KSharedConfig>
@@ -21,8 +20,6 @@
 
 // Konsole
 #include "Profile.h"
-
-Q_DECLARE_LOGGING_CATEGORY(KonsoleProfileDebug)
 
 namespace Konsole
 {

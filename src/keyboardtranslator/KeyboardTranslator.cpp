@@ -19,8 +19,6 @@
 // KDE
 #include <KLocalizedString>
 
-Q_LOGGING_CATEGORY(KonsoleKeyTrDebug, "org.kde.konsole.keytranslator", QtDebugMsg)
-
 using namespace Konsole;
 
 KeyboardTranslator::Entry::Entry()

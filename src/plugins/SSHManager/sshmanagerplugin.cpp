@@ -12,7 +12,6 @@
 #include "sshmanagermodel.h"
 
 #include "ProcessInfo.h"
-#include "konsoledebug.h"
 #include "quick/WindowController.h"
 #include "session/Session.h"
 #include "session/SessionController.h"
@@ -32,6 +31,10 @@
 #include "MainWindow.h"
 #include "quick/FrameworkDialogScope.h"
 #include "terminalDisplay/TerminalDisplay.h"
+
+#include <Sonic/Logging/Log>
+
+SONIC_LOGGING_COMPONENT("org.sonicde.terminal.sshmanager")
 
 K_PLUGIN_CLASS_WITH_JSON(SSHManagerPlugin, "konsole_sshmanager.json")
 
