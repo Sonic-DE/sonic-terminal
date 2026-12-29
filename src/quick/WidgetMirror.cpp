@@ -8,6 +8,8 @@
 #include <QEvent>
 #include <QPainter>
 
+#include <algorithm>
+
 namespace Konsole {
 StackingNotifier* StackingNotifier::instance()
 {
@@ -82,10 +84,28 @@ void WidgetMirror::mirror(QWidget* widget, QWidget* facade)
     if (_widget) {
         _widget->installEventFilter(this);
     }
+    watchAncestors();
     if (_facade) {
         _facade->installEventFilter(this);
     }
     update();
+}
+
+void WidgetMirror::watchAncestors()
+{
+    for (const QPointer<QWidget>& ancestor : std::as_const(_ancestors)) {
+        if (ancestor) {
+            ancestor->removeEventFilter(this);
+        }
+    }
+    _ancestors.clear();
+    if (!_widget || !_facade || _widget == _facade) {
+        return;
+    }
+    for (QWidget* parent = _widget->parentWidget(); parent && parent != _facade; parent = parent->parentWidget()) {
+        parent->installEventFilter(this);
+        _ancestors.append(parent);
+    }
 }
 
 bool WidgetMirror::eventFilter(QObject* watched, QEvent* event)
@@ -99,8 +119,15 @@ bool WidgetMirror::eventFilter(QObject* watched, QEvent* event)
     if (watched == _widget && event->type() == QEvent::ZOrderChange) {
         Q_EMIT StackingNotifier::instance()->changed(_facade);
     }
-    if (watched == _widget) {
+    const bool isAncestor = watched != _widget && std::any_of(_ancestors.cbegin(), _ancestors.cend(), [watched](const QPointer<QWidget>& ancestor) {
+        return ancestor == watched;
+    });
+    if (watched == _widget || isAncestor) {
         switch (event->type()) {
+        case QEvent::ParentChange:
+            watchAncestors();
+            update();
+            break;
         case QEvent::Move:
         case QEvent::Resize:
         case QEvent::Show:

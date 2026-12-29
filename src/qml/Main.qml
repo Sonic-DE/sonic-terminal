@@ -97,13 +97,15 @@ Kirigami.AbstractApplicationWindow {
             }
         }
 
+        // By count: keep the ToolBarLine alive across KXmlGui action updates so it doesn't
+        // push a transient pre-layout height into the hidden QToolBar.
         Repeater {
-            model: adapter.topLines
+            model: adapter.topLines.length
             delegate: ToolBarLine {
-                required property var modelData
+                required property int index
                 Layout.fillWidth: true
                 chrome: adapter
-                line: modelData
+                line: adapter.topLines[index] ?? []
                 position: QQC2.ToolBar.Header
             }
         }
@@ -113,12 +115,12 @@ Kirigami.AbstractApplicationWindow {
         spacing: 0
         visible: adapter.bottomLines.length > 0
         Repeater {
-            model: adapter.bottomLines
+            model: adapter.bottomLines.length
             delegate: ToolBarLine {
-                required property var modelData
+                required property int index
                 Layout.fillWidth: true
                 chrome: adapter
-                line: modelData
+                line: adapter.bottomLines[index] ?? []
                 position: QQC2.ToolBar.Footer
             }
         }
@@ -129,12 +131,12 @@ Kirigami.AbstractApplicationWindow {
         spacing: 0
 
         Repeater {
-            model: adapter.leftLines
+            model: adapter.leftLines.length
             delegate: ToolBarLine {
-                required property var modelData
+                required property int index
                 Layout.fillHeight: true
                 chrome: adapter
-                line: modelData
+                line: adapter.leftLines[index] ?? []
                 vertical: true
             }
         }
@@ -152,12 +154,12 @@ Kirigami.AbstractApplicationWindow {
         }
 
         Repeater {
-            model: adapter.rightLines
+            model: adapter.rightLines.length
             delegate: ToolBarLine {
-                required property var modelData
+                required property int index
                 Layout.fillHeight: true
                 chrome: adapter
-                line: modelData
+                line: adapter.rightLines[index] ?? []
                 vertical: true
             }
         }

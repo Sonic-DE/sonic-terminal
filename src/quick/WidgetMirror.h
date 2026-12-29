@@ -7,6 +7,7 @@
 
 #include "konsoleprivate_export.h"
 
+#include <QList>
 #include <QObject>
 #include <QPalette>
 #include <QPointer>
@@ -61,10 +62,12 @@ protected:
     bool eventFilter(QObject* watched, QEvent* event) override;
 
 private:
+    void watchAncestors();
     void update();
 
     QPointer<QWidget> _widget;
     QPointer<QWidget> _facade;
+    QList<QPointer<QWidget>> _ancestors;
     QRect _geometry;
     bool _shown = false;
     int _stackOrder = 0;

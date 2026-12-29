@@ -69,12 +69,12 @@ TerminalHost {
                 spacing: 0
                 z: 3
                 Repeater {
-                    model: adapter.topLines
+                    model: adapter.topLines.length
                     delegate: ToolBarLine {
-                        required property var modelData
+                        required property int index
                         Layout.fillWidth: true
                         chrome: adapter
-                        line: modelData
+                        line: adapter.topLines[index] ?? []
                         position: QQC2.ToolBar.Header
                         transparentBackground: true
                         hostContextMenu: true
@@ -91,12 +91,12 @@ TerminalHost {
                 spacing: 0
                 z: 3
                 Repeater {
-                    model: adapter.bottomLines
+                    model: adapter.bottomLines.length
                     delegate: ToolBarLine {
-                        required property var modelData
+                        required property int index
                         Layout.fillWidth: true
                         chrome: adapter
-                        line: modelData
+                        line: adapter.bottomLines[index] ?? []
                         position: QQC2.ToolBar.Footer
                         transparentBackground: true
                         hostContextMenu: true

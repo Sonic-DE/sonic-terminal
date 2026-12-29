@@ -35,15 +35,18 @@ QQC2.ToolBar {
     }
 
     // The hidden toolbars take this bar's extent, so the compat central widget lies where
-    // the QML central area is.
+    // the QML central area is. Deferred so mid-rebuild sizes don't shift centralWidget.
     function updateExtents() {
         for (const toolBar of bar.line) {
             bar.chrome.setExtent(toolBar.toolBar, bar.vertical ? bar.width : bar.height);
         }
     }
-    onHeightChanged: updateExtents()
-    onWidthChanged: updateExtents()
-    onLineChanged: updateExtents()
+    function scheduleExtents() {
+        Qt.callLater(updateExtents);
+    }
+    onHeightChanged: scheduleExtents()
+    onWidthChanged: scheduleExtents()
+    onLineChanged: scheduleExtents()
 
     contentItem: GridLayout {
         flow: bar.vertical ? GridLayout.TopToBottom : GridLayout.LeftToRight

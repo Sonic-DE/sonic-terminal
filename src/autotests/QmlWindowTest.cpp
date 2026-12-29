@@ -106,6 +106,7 @@ private Q_SLOTS:
     void testMinimizeKeepsTheWindow();
     void testStartsWithTheSavedWindowState();
     void testDraggingATabMovesIt();
+    void testTabBarTracksCentralWidgetPosition();
 
 private:
     static TerminalDisplay* displayOf(MainWindow* window);
@@ -968,6 +969,57 @@ void QmlWindowTest::testDraggingATabMovesIt()
     QTRY_COMPARE(container->widget(1), dragged);
     QCOMPARE(container->currentWidget(), dragged);
     QVERIFY(!indicator->isVisible());
+}
+
+void QmlWindowTest::testTabBarTracksCentralWidgetPosition()
+{
+    auto* container = qobject_cast<QTabWidget*>(_compatWindow->centralWidget());
+    QVERIFY(container);
+    QTabBar* tabBar = container->tabBar();
+    QQuickWindow* qml = _controller->qmlWindow();
+    auto* centralArea = qml->findChild<QQuickItem*>(QStringLiteral("centralArea"));
+    auto* qmlTabBar = qml->findChild<QQuickItem*>(QStringLiteral("tabBarControl"));
+    QVERIFY(centralArea);
+    QVERIFY(qmlTabBar);
+
+    // Let initial toolbar extents settle, then watch for any transient dip when adding a tab.
+    QTRY_COMPARE(int(centralArea->y()), 0);
+    const int settledContainerY = container->y();
+    QList<int> centralYs;
+    auto yConn = connect(centralArea, &QQuickItem::yChanged, this, [&] {
+        centralYs.append(int(centralArea->y()));
+    });
+
+    // Add the first extra tab (1 -> 2, first time the tab bar appears).
+    auto* newTabAction = _compatWindow->actionCollection()->action(QStringLiteral("new-tab"));
+    QVERIFY(newTabAction);
+    newTabAction->trigger();
+
+    QTRY_COMPARE(qmlTabBar->property("count").toInt(), 2);
+    QTRY_VERIFY(qmlTabBar->isVisible());
+
+    const QRect expectedBar(tabBar->mapTo(container, QPoint(0, 0)), tabBar->size());
+    QTRY_COMPARE(qmlTabBar->mapRectToItem(centralArea, qmlTabBar->boundingRect()).toRect(), expectedBar);
+    QCOMPARE(container->y(), settledContainerY);
+    QCOMPARE(centralYs, QList<int>{});
+    disconnect(yConn);
+
+    // Moving centralWidget (for example when the toolbar height settles) must move the QML
+    // tab bar with it, even though the hidden QTabBar itself receives no Move event.
+    const int oldContainerY = container->y();
+    QToolBar* visibleToolBar = nullptr;
+    for (QToolBar* toolBar : _compatWindow->findChildren<QToolBar*>(Qt::FindDirectChildrenOnly)) {
+        if (!toolBar->isHidden()) {
+            visibleToolBar = toolBar;
+            break;
+        }
+    }
+    QVERIFY(visibleToolBar);
+    visibleToolBar->setFixedHeight(visibleToolBar->height() + 12);
+    QTRY_COMPARE(container->y(), oldContainerY + 12);
+    QTRY_COMPARE(int(qmlTabBar->parentItem()->parentItem()->y()), -container->y());
+    QCOMPARE(int(qmlTabBar->parentItem()->y()), tabBar->mapTo(_compatWindow, QPoint(0, 0)).y());
+    QCOMPARE(qmlTabBar->mapRectToItem(centralArea, qmlTabBar->boundingRect()).toRect(), expectedBar);
 }
 
 QTEST_MAIN(QmlWindowTest)
